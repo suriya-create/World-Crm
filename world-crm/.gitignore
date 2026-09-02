@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 db.sqlite3
 staticfiles/
+staticfiles_build/
 media/
 .venv/
 venv/

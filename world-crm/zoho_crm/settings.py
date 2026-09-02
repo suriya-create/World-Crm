@@ -19,13 +19,46 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
+import os
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-m2=c07tf%%%66m(#o8mq%yz^pw05j=@5#tke#%yp@4$e=lg#f*'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-m2=c07tf%%%66m(#o8mq%yz^pw05j=@5#tke#%yp@4$e=lg#f*',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()
+]
+# Render sets this automatically for the app's own *.onrender.com domain.
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+# Vercel — VERCEL_URL is the unique URL for this specific deployment (auto-set by Vercel).
+# ".vercel.app" (leading dot = Django wildcard) covers the project's stable domain
+# (world-crm.vercel.app) plus every preview/git-branch subdomain automatically.
+VERCEL_URL = os.environ.get('VERCEL_URL')
+if VERCEL_URL:
+    ALLOWED_HOSTS.append(VERCEL_URL)
+if os.environ.get('VERCEL'):
+    ALLOWED_HOSTS.append('.vercel.app')
+
+# Vercel (and Render) sit behind a proxy that terminates HTTPS and forwards requests
+# to the app over HTTP — without this, Django thinks every request is insecure and
+# CSRF/redirect checks fail.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()
+]
+if os.environ.get('VERCEL'):
+    CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
 
 
 # Application definition
@@ -43,6 +76,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -74,23 +108,33 @@ WSGI_APPLICATION = 'zoho_crm.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-import os
+import dj_database_url
 
-# MySQL connection settings — override via environment variables in production.
-# Requires: pip install mysqlclient  (see requirements.txt)
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('DB_NAME', 'zoho_crm_db'),
-        'USER': os.environ.get('DB_USER', 'root'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'root'),
-        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
-        'PORT': os.environ.get('DB_PORT', '3306'),
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        },
+if os.environ.get('DATABASE_URL'):
+    # Production (e.g. Render) — Postgres, provided automatically via DATABASE_URL.
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=os.environ['DATABASE_URL'],
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    # Local development — MySQL. Override via environment variables if needed.
+    # Requires: pip install PyMySQL  (see requirements.txt)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ.get('DB_NAME', 'zoho_crm_db'),
+            'USER': os.environ.get('DB_USER', 'root'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', 'root'),
+            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+            'PORT': os.environ.get('DB_PORT', '3306'),
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+            },
+        }
+    }
 
 # Custom user model — see pages/models.py (table: users)
 AUTH_USER_MODEL = 'pages.User'
@@ -144,5 +188,15 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Where `collectstatic` gathers files for production deployment
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Where `collectstatic` gathers files for production deployment.
+# (This exact path — staticfiles_build/static — is also what Vercel's static
+# build step publishes at /static/ — see vercel.json / build_files.sh.)
+STATIC_ROOT = BASE_DIR / 'staticfiles_build' / 'static'
+
+# Whitenoise: serves static files directly from the Django app in production
+# (no separate web server / CDN needed) with compression + cache-busting hashes.
+STORAGES = {
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}

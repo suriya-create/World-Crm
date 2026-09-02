@@ -190,6 +190,49 @@ world-crm/
 └── tests/                 # Pytest test suite
 ```
 
+## Deployment (Vercel)
+
+Vercel is serverless, so Django needs a small adapter layer — already included:
+`api/index.py` (WSGI entry point), `vercel.json` (routing/build config), and
+`build_files.sh` (installs deps, collects static files, runs migrations).
+
+1. Push this repo to GitHub, import it on [vercel.com](https://vercel.com).
+2. Vercel needs a **Postgres database it can reach at build time** — create one on
+   [Neon](https://neon.tech) or [Supabase](https://supabase.com) (both have free
+   tiers), and copy its connection string.
+3. On the Vercel project → **Settings → Environment Variables**, add (for
+   Production *and* Preview):
+   - `DATABASE_URL` = the Postgres connection string
+   - `SECRET_KEY` = any long random string
+   - `DEBUG` = `False`
+   - `VERCEL` = `1` (lets settings.py auto-allow `*.vercel.app`)
+4. Redeploy. Vercel runs `build_files.sh` (installs deps, `collectstatic`,
+   `migrate`) then serves the app through `api/index.py`.
+5. Visit the deployment URL shown on the project's Deployments tab.
+
+**Note:** Vercel's free tier runs your app as short-lived serverless functions —
+fine for a portfolio demo, but sessions/state don't persist between cold starts
+the way they would on a normal server. For a more traditional always-on
+deployment, see the Render section below instead.
+
+## Deployment (Render)
+
+The app is production-ready for [Render](https://render.com) with Postgres:
+
+1. Push this repo to GitHub.
+2. On Render: **New → Web Service** → connect the repo.
+   - Build Command: `./build.sh`
+   - Start Command: `gunicorn zoho_crm.wsgi:application`
+3. **New → PostgreSQL** → create a free database, copy its **Internal Database URL**.
+4. On the web service → **Environment**, add:
+   - `DATABASE_URL` = the Postgres URL from step 3
+   - `SECRET_KEY` = any long random string
+   - `DEBUG` = `False`
+   - `ALLOWED_HOSTS` = `your-app-name.onrender.com`
+5. Deploy. Render runs `build.sh` (installs deps, collects static, migrates) automatically on every push.
+
+Locally, the project still uses MySQL by default (no `DATABASE_URL` set) — see the "Run it" section above.
+
 ## License
 
 This project is for educational/portfolio purposes. Not affiliated with or
