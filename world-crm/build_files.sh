@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs during Vercel's build step (needs DATABASE_URL etc. set as Vercel env vars).
+
+# Runs during Vercel's build step
 set -o errexit
 
 python3 -m pip install --break-system-packages -r requirements.txt
