@@ -241,7 +241,7 @@
       background: #fff;
       border: 1px solid #e6e8f0;
       border-radius: 12px;
-      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      box-shadow: 0 14px 32px rgba(20, 20, 40, .16);
       display: none;
       z-index: 500;
       padding: 14px;
@@ -284,7 +284,7 @@
       display: inline-block;
       vertical-align: middle;
       margin-right: 2px;
-      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
     }
 
     i.lang-flag-icon {
@@ -304,10 +304,10 @@
       background: #f5f6fb;
     }
 
-.search-panel-overlay {
+    .search-panel-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20,20,30,.35);
+      background: rgba(20, 20, 30, .35);
       z-index: 400;
       display: none;
     }
@@ -322,7 +322,7 @@
       right: 0;
       background: #fff;
       border-bottom: 1px solid #e6e8f0;
-      box-shadow: 0 14px 32px rgba(20,20,40,.12);
+      box-shadow: 0 14px 32px rgba(20, 20, 40, .12);
       padding: 20px 35px;
       z-index: 401;
       display: none;
@@ -370,7 +370,7 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      border: 1px solid rgba(0,0,0,0.08);
+      border: 1px solid rgba(0, 0, 0, 0.08);
       cursor: pointer;
     }
 
@@ -387,7 +387,7 @@
       background: #fff;
       border: 1px solid #e6e8f0;
       border-radius: 12px;
-      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      box-shadow: 0 14px 32px rgba(20, 20, 40, .16);
       display: none;
       overflow: hidden;
       z-index: 500;
@@ -5351,11 +5351,11 @@
     }
 
     .ceo-section h2 {
-      
+
       font-size: 36px;
       margin-bottom: 18px;
       text-align: center;
-      color:#fff;
+      color: #fff;
     }
 
     .ceo-section p.desc {
@@ -5531,8 +5531,46 @@
 
     <div class="top-bar-actions">
       <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
-      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
-      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
+      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn"
+          onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English
+            (India)</span></a>
+        <div class="lang-dropdown" id="langDropdown">
+          <div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English
+              (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon"
+                alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png"
+                class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img
+                src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#"
+              class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa
+              Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png"
+                class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img
+                src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#"
+              class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div>
+          <div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png"
+                class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img
+                src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#"
+              class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt="">
+              Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png"
+                class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img
+                src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#"
+              class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a
+              href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt="">
+              繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon"
+                alt=""> 한국어</a></div>
+        </div>
+      </div>
+      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img
+          src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn"
+          title="{{ user.full_name }}">
+        <div class="account-dropdown" id="accountDropdown">
+          <div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account">
+            <div>
+              <div class="account-dropdown-name">{{ user.full_name }}</div>
+              <div class="account-dropdown-sub">Access World CRM</div>
+            </div>
+          </div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a
+            href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a>
+        </div>
+      </div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
     </div>
   </div>
 
@@ -5663,7 +5701,9 @@
     <div class="nav-actions">
       <button class="btn-zia">Ask Zia ✦</button>
       {% if not user.is_authenticated %}
-      <button class="btn-nav-start" id="navBtn" onclick="document.querySelector('.signup-card').scrollIntoView({behavior:'smooth', block:'center'});">Get Started</button>
+      <button class="btn-nav-start" id="navBtn"
+        onclick="document.querySelector('.signup-card').scrollIntoView({behavior:'smooth', block:'center'});">Get
+        Started</button>
       {% endif %}
     </div>
   </nav>
@@ -5780,7 +5820,7 @@
 
         <div class="signup-card-image" id="signupCardImageWrap">
           <!-- Replace this src with your uploaded image once provided -->
-          
+
         </div>
       </div>
       {% else %}
@@ -6501,9 +6541,7 @@
 
       <!-- Agent card — World CRM product screenshot as background -->
       <div class="agent-card reveal">
-        <img class="agent-card-bg"
-          src="{% static 'pages/img/agent-card-bg.webp' %}"
-          alt="World CRM AI Interface" />
+        <img class="agent-card-bg" src="{% static 'pages/img/agent-card-bg.webp' %}" alt="World CRM AI Interface" />
       </div>
 
       <!-- Feature cards grid -->
@@ -6737,7 +6775,8 @@
     </p>
 
     <div class="video-card">
-      <img src="/zoho_crm_project/pages/images/ceo-portrait.jpeg" alt="CEO portrait">
+      {% load static %}
+      <img src="{% static 'pages/images/ceo-portrait.jpeg' %}" alt="CEO portrait">
       <div class="video-caption">
         <div class="who">A message from our CEO</div>
         <div class="role"><span
@@ -7226,129 +7265,130 @@
 
 
 
-<script>
-// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
-window.__topBarClosers = window.__topBarClosers || [];
-function closeOtherTopBarPanels(exceptFn) {
-  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
-}
+  <script>
+    // Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
+    window.__topBarClosers = window.__topBarClosers || [];
+    function closeOtherTopBarPanels(exceptFn) {
+      window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+    }
 
-(function () {
-  var btn = document.getElementById("accountIconBtn");
-  var dd = document.getElementById("accountDropdown");
-  if (!btn || !dd) return;
+    (function () {
+      var btn = document.getElementById("accountIconBtn");
+      var dd = document.getElementById("accountDropdown");
+      if (!btn || !dd) return;
 
-  function close() { dd.classList.remove("show"); }
-  window.__topBarClosers.push(close);
+      function close() { dd.classList.remove("show"); }
+      window.__topBarClosers.push(close);
 
-  btn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var willOpen = !dd.classList.contains("show");
-    closeOtherTopBarPanels(close);
-    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
-  });
-  document.addEventListener("click", function (e) {
-    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
-  });
-})();
-</script>
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = !dd.classList.contains("show");
+        closeOtherTopBarPanels(close);
+        if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
+      });
+      document.addEventListener("click", function (e) {
+        if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
+      });
+    })();
+  </script>
 
-<div class="search-panel-overlay" id="searchOverlay"></div>
-<div class="search-panel" id="searchPanel">
-  <div class="search-panel-inner">
-    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
-    <i class="fas fa-search"></i>
+  <div class="search-panel-overlay" id="searchOverlay"></div>
+  <div class="search-panel" id="searchPanel">
+    <div class="search-panel-inner">
+      <input type="text" class="search-panel-input" id="searchPanelInput"
+        placeholder="Search for product overviews, FAQs, and more...">
+      <i class="fas fa-search"></i>
+    </div>
   </div>
-</div>
 
-<script>
-(function () {
-  var icon = document.getElementById("searchToggleIcon");
-  var panel = document.getElementById("searchPanel");
-  var overlay = document.getElementById("searchOverlay");
-  var topBar = document.querySelector(".top-bar");
-  if (!icon || !panel || !overlay) return;
+  <script>
+    (function () {
+      var icon = document.getElementById("searchToggleIcon");
+      var panel = document.getElementById("searchPanel");
+      var overlay = document.getElementById("searchOverlay");
+      var topBar = document.querySelector(".top-bar");
+      if (!icon || !panel || !overlay) return;
 
-  function positionPanel() {
-    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
-    panel.style.top = rect.bottom + "px";
-    overlay.style.top = rect.bottom + "px";
-  }
+      function positionPanel() {
+        var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+        panel.style.top = rect.bottom + "px";
+        overlay.style.top = rect.bottom + "px";
+      }
 
-  function openSearch() {
-    positionPanel();
-    panel.classList.add("show");
-    overlay.classList.add("show");
-    icon.classList.remove("fa-search");
-    icon.classList.add("fa-times");
-    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
-  }
+      function openSearch() {
+        positionPanel();
+        panel.classList.add("show");
+        overlay.classList.add("show");
+        icon.classList.remove("fa-search");
+        icon.classList.add("fa-times");
+        setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+      }
 
-  function closeSearch() {
-    panel.classList.remove("show");
-    overlay.classList.remove("show");
-    icon.classList.remove("fa-times");
-    icon.classList.add("fa-search");
-  }
+      function closeSearch() {
+        panel.classList.remove("show");
+        overlay.classList.remove("show");
+        icon.classList.remove("fa-times");
+        icon.classList.add("fa-search");
+      }
 
-  window.__topBarClosers = window.__topBarClosers || [];
-  window.__topBarClosers.push(closeSearch);
+      window.__topBarClosers = window.__topBarClosers || [];
+      window.__topBarClosers.push(closeSearch);
 
-  icon.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var willOpen = !panel.classList.contains("show");
-    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
-    if (willOpen) openSearch();
-  });
-  overlay.addEventListener("click", closeSearch);
-  window.addEventListener("resize", positionPanel);
-})();
+      icon.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = !panel.classList.contains("show");
+        if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
+        if (willOpen) openSearch();
+      });
+      overlay.addEventListener("click", closeSearch);
+      window.addEventListener("resize", positionPanel);
+    })();
 
-(function () {
-  var langWrap = document.getElementById("langWrap");
-  var langBtn = document.getElementById("langBtn");
-  var langDd = document.getElementById("langDropdown");
-  var langLabel = document.getElementById("langBtnLabel");
-  if (!langBtn || !langDd || !langWrap) return;
+    (function () {
+      var langWrap = document.getElementById("langWrap");
+      var langBtn = document.getElementById("langBtn");
+      var langDd = document.getElementById("langDropdown");
+      var langLabel = document.getElementById("langBtnLabel");
+      if (!langBtn || !langDd || !langWrap) return;
 
-  function closeLang() { langDd.classList.remove("show"); }
-  function openLang() {
-    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
-    langDd.classList.add("show");
-  }
+      function closeLang() { langDd.classList.remove("show"); }
+      function openLang() {
+        if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
+        langDd.classList.add("show");
+      }
 
-  window.__topBarClosers = window.__topBarClosers || [];
-  window.__topBarClosers.push(closeLang);
+      window.__topBarClosers = window.__topBarClosers || [];
+      window.__topBarClosers.push(closeLang);
 
-  // Hover to open (desktop), click still works as a fallback/for touch devices.
-  var hoverCloseTimer = null;
-  langWrap.addEventListener("mouseenter", function () {
-    clearTimeout(hoverCloseTimer);
-    openLang();
-  });
-  langWrap.addEventListener("mouseleave", function () {
-    hoverCloseTimer = setTimeout(closeLang, 150);
-  });
+      // Hover to open (desktop), click still works as a fallback/for touch devices.
+      var hoverCloseTimer = null;
+      langWrap.addEventListener("mouseenter", function () {
+        clearTimeout(hoverCloseTimer);
+        openLang();
+      });
+      langWrap.addEventListener("mouseleave", function () {
+        hoverCloseTimer = setTimeout(closeLang, 150);
+      });
 
-  langBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (langDd.classList.contains("show")) closeLang(); else openLang();
-  });
-  document.addEventListener("click", function (e) {
-    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
-  });
+      langBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (langDd.classList.contains("show")) closeLang(); else openLang();
+      });
+      document.addEventListener("click", function (e) {
+        if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
+      });
 
-  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
-  var items = langDd.querySelectorAll(".lang-item");
-  for (var i = 0; i < items.length; i++) {
-    items[i].addEventListener("click", function (e) {
-      e.preventDefault();
-      if (langLabel) langLabel.innerHTML = this.innerHTML;
-      closeLang();
-    });
-  }
-})();
-</script>
+      // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
+      var items = langDd.querySelectorAll(".lang-item");
+      for (var i = 0; i < items.length; i++) {
+        items[i].addEventListener("click", function (e) {
+          e.preventDefault();
+          if (langLabel) langLabel.innerHTML = this.innerHTML;
+          closeLang();
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
