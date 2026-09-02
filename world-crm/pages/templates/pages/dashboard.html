@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRM Dashboard</title>
+<link rel="stylesheet" href="{% static 'pages/style.css' %}" />
+</head>
+<body>
+
+<div id="app" class="h-screen w-full flex flex-col overflow-hidden relative" style="background-color:#EEF1F9; color:#31394A;">
+
+  <!-- live viewport / breakpoint indicator -->
+  <div id="viewport-badge" class="fixed bottom-14 right-3 z-50 bg-gray-900/85 text-white text-[11px] px-2.5 py-1.5 rounded-md shadow-lg flex items-center gap-1.5 pointer-events-none select-none">
+    <span id="vp-size" class="font-semibold">0×0px</span>
+    <span class="text-gray-300">·</span>
+    <span id="vp-breakpoint" class="text-blue-300">Desktop</span>
+  </div>
+
+  <!-- mobile drawer backdrop -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+
+  <!-- mobile drawer -->
+  <div id="mobile-drawer" class="fixed inset-y-0 left-0 z-50 hidden lg:hidden shadow-2xl" style="display:none;">
+    <div class="flex h-full relative">
+      <div id="drawer-rail-slot"></div>
+      <div id="drawer-secondary-slot"></div>
+      <button id="drawer-close" class="absolute top-2 -right-9 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-gray-500 hover:text-gray-700">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-1 min-h-0">
+
+    <!-- ============ ICON RAIL (desktop) ============ -->
+    <div id="rail-slot" class="hidden md:flex"></div>
+
+    <div class="flex flex-col flex-1 min-w-0">
+
+      <!-- ============ TOP NAV ============ -->
+      <div class="w-full h-[42px] shrink-0 flex items-center justify-between px-4 relative" style="background-color:#34495E;">
+        <button id="mobile-menu-btn" class="lg:hidden text-gray-300 hover:text-white p-1.5 rounded hover:bg-white/10 mr-2 shrink-0">
+          <i data-lucide="menu" class="w-[19px] h-[19px]"></i>
+        </button>
+
+        <nav id="top-tabs" class="flex items-center h-full gap-6 overflow-x-auto">
+          <!-- tabs injected by JS -->
+        </nav>
+
+        <div class="flex items-center gap-0.5 shrink-0">
+
+          <!-- search -->
+          <div class="relative">
+            <button id="btn-search" class="topnav-icon-btn relative" title="Search">
+              <i data-lucide="search" class="w-[17px] h-[17px]"></i>
+            </button>
+            <div id="menu-search" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg p-2 w-64">
+              <input id="search-input" type="text" placeholder="Search everything..." class="w-full px-3 py-2 text-[13px] rounded-md border border-gray-200 outline-none text-gray-700" />
+            </div>
+          </div>
+
+          <button class="topnav-icon-btn" title="Ask AI"><i data-lucide="sparkles" class="w-[17px] h-[17px]"></i></button>
+
+          <!-- quick add -->
+          <div class="relative">
+            <button id="btn-add" class="topnav-icon-btn" title="Add"><i data-lucide="plus" class="w-[17px] h-[17px]"></i></button>
+            <div id="menu-add" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-48">
+              <button class="menu-item"><i data-lucide="users" class="w-[15px] h-[15px] text-gray-400"></i>New Lead</button>
+              <button class="menu-item"><i data-lucide="folder-kanban" class="w-[15px] h-[15px] text-gray-400"></i>New Deal</button>
+              <button class="menu-item"><i data-lucide="contact" class="w-[15px] h-[15px] text-gray-400"></i>New Contact</button>
+              <button class="menu-item"><i data-lucide="building-2" class="w-[15px] h-[15px] text-gray-400"></i>New Account</button>
+            </div>
+          </div>
+
+          <button class="topnav-icon-btn" title="Calendar"><i data-lucide="calendar" class="w-[17px] h-[17px]"></i></button>
+          <button class="topnav-icon-btn" title="Schedule"><i data-lucide="calendar-days" class="w-[17px] h-[17px]"></i></button>
+          <button class="topnav-icon-btn" title="Company"><i data-lucide="building-2" class="w-[17px] h-[17px]"></i></button>
+
+          <!-- notifications -->
+          <div class="relative">
+            <button id="btn-bell" class="topnav-icon-btn relative" title="Notifications">
+              <i data-lucide="bell" class="w-[17px] h-[17px]"></i>
+              <span class="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-red-500"></span>
+            </button>
+            <div id="menu-bell" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-72">
+              <div class="px-3.5 py-2 text-[13px] font-semibold text-gray-700 border-b border-gray-100">Notifications</div>
+              <div class="px-3.5 py-2 hover:bg-gray-50">
+                <div class="text-[13px] text-gray-700">New lead assigned to you</div>
+                <div class="text-[11px] text-gray-400">2m ago</div>
+              </div>
+              <div class="px-3.5 py-2 hover:bg-gray-50">
+                <div class="text-[13px] text-gray-700">Deal 'Acme Corp' moved to Negotiation</div>
+                <div class="text-[11px] text-gray-400">1h ago</div>
+              </div>
+              <div class="px-3.5 py-2 hover:bg-gray-50">
+                <div class="text-[13px] text-gray-700">Call reminder in 15 minutes</div>
+                <div class="text-[11px] text-gray-400">3h ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- settings -->
+          <div class="relative">
+            <button id="btn-gear" class="topnav-icon-btn" title="Settings"><i data-lucide="settings" class="w-[17px] h-[17px]"></i></button>
+            <div id="menu-gear" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-52">
+              <button class="menu-item"><i data-lucide="settings" class="w-[15px] h-[15px] text-gray-400"></i>General Settings</button>
+              <button class="menu-item"><i data-lucide="users" class="w-[15px] h-[15px] text-gray-400"></i>Users &amp; Control</button>
+              <button class="menu-item"><i data-lucide="folder-kanban" class="w-[15px] h-[15px] text-gray-400"></i>Customization</button>
+            </div>
+          </div>
+
+          <!-- avatar -->
+          <div class="relative ml-1">
+            <button id="btn-avatar" class="relative shrink-0">
+              <img src="{% static 'pages/img/account-icon.png' %}" alt="Profile" class="w-8 h-8 rounded-full object-cover">
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2" style="border-color:#34495E;"></span>
+            </button>
+            <div id="menu-avatar" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-52">
+              <div class="px-3.5 py-2 border-b border-gray-100">
+                <div class="text-[13px] font-semibold text-gray-700">{{ request.user.full_name|default:"Guest" }}</div>
+                <div class="text-[11px] text-gray-400">{{ request.user.email|default:"" }}</div>
+              </div>
+              <button class="menu-item"><i data-lucide="user-circle" class="w-[15px] h-[15px] text-gray-400"></i>My Profile</button>
+              <button class="menu-item"><i data-lucide="settings" class="w-[15px] h-[15px] text-gray-400"></i>Preferences</button>
+              <a href="{% url 'logout' %}" class="menu-item text-red-500 flex items-center gap-2"><i data-lucide="log-out" class="w-[15px] h-[15px] text-red-400"></i>Sign Out</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="flex flex-1 min-h-0">
+
+        <!-- ============ SECONDARY SIDEBAR (desktop) ============ -->
+        <div id="secondary-slot" class="hidden lg:flex"></div>
+
+        <!-- ============ MAIN CONTENT ============ -->
+        <main class="flex-1 min-w-0 overflow-y-auto">
+          <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-4 flex flex-col gap-4">
+            <h1 class="text-[18px] sm:text-[20px] font-bold" style="color:#31394A;">Home</h1>
+
+            <!-- Welcome card -->
+            <div class="bg-white rounded-lg shadow-sm border p-4 flex items-center justify-between flex-wrap gap-3" style="border-color:#E3E7F3;">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-slate-200 flex items-center justify-center shrink-0">
+                  <i data-lucide="building-2" class="w-5 h-5 text-slate-500"></i>
+                </div>
+                <h1 class="text-[18px] font-bold" style="color:#31394A;">Welcome K Suriya</h1>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-refresh" class="p-2 rounded-md text-gray-400 hover:bg-gray-100 hover:text-gray-600" title="Refresh">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+                <div class="relative">
+                  <button id="btn-home-dropdown" class="flex items-center gap-2 px-3 py-1.5 rounded-md border text-[13px] text-gray-700 hover:bg-gray-50" style="border-color:#E3E7F3;">
+                    <span id="current-home-label">K Suriya's Home</span>
+                    <i data-lucide="chevron-down" class="w-[14px] h-[14px] text-gray-400"></i>
+                  </button>
+                  <div id="menu-home" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-48">
+                    <button class="menu-item home-option" data-home="K Suriya's Home"><span class="flex-1 text-left">K Suriya's Home</span><i data-lucide="check" class="w-[14px] h-[14px] text-blue-500 check-icon"></i></button>
+                    <button class="menu-item home-option" data-home="Team Home"><span class="flex-1 text-left">Team Home</span><i data-lucide="check" class="w-[14px] h-[14px] text-blue-500 check-icon hidden"></i></button>
+                    <button class="menu-item home-option" data-home="Company Home"><span class="flex-1 text-left">Company Home</span><i data-lucide="check" class="w-[14px] h-[14px] text-blue-500 check-icon hidden"></i></button>
+                  </div>
+                </div>
+                <div class="relative">
+                  <button id="btn-welcome-more" class="p-2 rounded-md border text-gray-500 hover:bg-gray-50" style="border-color:#E3E7F3;">
+                    <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                  </button>
+                  <div id="menu-welcome-more" class="dropdown-menu hidden absolute right-0 top-10 z-50 bg-white rounded-lg border shadow-lg py-1.5 w-44">
+                    <button class="menu-item"><i data-lucide="settings" class="w-[15px] h-[15px] text-gray-400"></i>Customize Page</button>
+                    <button class="menu-item"><i data-lucide="plus" class="w-[15px] h-[15px] text-gray-400"></i>Add Widget</button>
+                    <button class="menu-item text-red-500"><i data-lucide="trash-2" class="w-[15px] h-[15px] text-red-400"></i>Remove Page</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stat cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" id="stat-cards">
+              <!-- injected by JS -->
+            </div>
+
+            <!-- Table cards -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 pb-4" id="table-cards">
+              <!-- injected by JS -->
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BOTTOM CHAT BAR ============ -->
+  <div class="relative">
+
+    <div id="bottom-panel" class="dropdown-menu hidden absolute bottom-9 left-0 w-72 bg-white border rounded-t-lg shadow-lg z-40 max-h-64 overflow-y-auto" style="border-color:#E3E7F3;">
+      <div class="px-4 py-2 border-b border-gray-100 text-[13px] font-semibold text-gray-700 sticky top-0 bg-white" id="bottom-panel-title"></div>
+      <div id="bottom-panel-items"></div>
+    </div>
+
+    <div id="chat-panel" class="dropdown-menu hidden absolute bottom-9 right-4 w-80 bg-white border rounded-t-lg shadow-lg z-40 max-h-56 overflow-y-auto" style="border-color:#E3E7F3;">
+      <div class="px-4 py-2 border-b border-gray-100 text-[13px] font-semibold text-gray-700 sticky top-0 bg-white flex items-center justify-between">
+        Smart Chat
+        <button id="chat-clear" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-[14px] h-[14px]"></i></button>
+      </div>
+      <div id="chat-messages"></div>
+    </div>
+
+    <div class="w-full shrink-0 bg-white border-t border-gray-200 flex items-stretch h-9">
+      <div class="flex items-center bg-amber-50 border-r border-gray-200">
+        <button id="tab-unread" class="relative flex items-center gap-2 px-4 h-full text-[13px] font-medium hover:bg-amber-100/70 text-gray-700">
+          <i data-lucide="message-square-text" class="w-[15px] h-[15px] text-gray-500"></i>
+          Unread Chats
+          <span id="unread-badge" class="absolute -top-1 left-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] flex items-center justify-center">1</span>
+        </button>
+      </div>
+      <button id="tab-channels" class="flex items-center gap-2 px-4 h-full text-[13px] hover:bg-gray-50 border-r border-gray-200 text-gray-600">
+        <i data-lucide="users" class="w-[15px] h-[15px] text-gray-500"></i>
+        Channels
+      </button>
+      <button id="tab-contacts" class="hidden sm:flex items-center gap-2 px-4 h-full text-[13px] hover:bg-gray-50 border-r border-gray-200 text-gray-600">
+        <i data-lucide="contact" class="w-[15px] h-[15px] text-gray-500"></i>
+        Contacts
+      </button>
+
+      <div class="flex-1 flex items-center px-4 gap-3 min-w-0">
+        <input id="chat-input" type="text" placeholder="Here is your Smart Chat (Ctrl+Space)" class="flex-1 min-w-0 text-[13px] outline-none bg-transparent placeholder:text-gray-400 text-gray-700" />
+        <div class="hidden md:flex items-center gap-1 shrink-0">
+          <button title="Attach file" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="paperclip" class="w-[15px] h-[15px]"></i></button>
+          <button title="Ask AI" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="bot" class="w-[15px] h-[15px]"></i></button>
+          <button title="Insert document" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="file-text" class="w-[15px] h-[15px]"></i></button>
+          <button title="Insert image" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="image" class="w-[15px] h-[15px]"></i></button>
+          <button title="Schedule send" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="clock" class="w-[15px] h-[15px]"></i></button>
+          <button title="Voice message" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="mic" class="w-[15px] h-[15px]"></i></button>
+          <button title="Mention someone" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="at-sign" class="w-[15px] h-[15px]"></i></button>
+          <button id="btn-chat-trash" title="Clear" class="p-1.5 rounded text-gray-400 hover:text-gray-600 hover:bg-gray-100"><i data-lucide="trash-2" class="w-[15px] h-[15px]"></i></button>
+          <button id="btn-chat-send" title="Send" class="p-1.5 rounded text-blue-500 hover:bg-blue-50"><i data-lucide="send" class="w-[15px] h-[15px]"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="{% static 'pages/script.js' %}"></script>
+</body>
+</html>

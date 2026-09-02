@@ -1,0 +1,1449 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World CRM – Sensational software. Sensible price.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#fff;color:#111;font-size:14px}
+a{text-decoration:none;color:inherit}
+button{font-family:'Inter',sans-serif;cursor:pointer}
+.mainnav{display:flex;align-items:center;padding:0 28px;height:56px;background:#fff;border-bottom:1px solid #ebebeb;position:sticky;top:0;z-index:200}
+.crm-brand{display:flex;align-items:center;gap:6px;margin-right:40px;text-decoration:none}
+.crm-icon{width:44px;height:24px;display:flex;align-items:center;justify-content:center}
+.crm-txt{display:flex;flex-direction:column;line-height:1;justify-content:center}
+.crm-txt .z{font-size:10px;color:#888;font-weight:500}
+.crm-txt .c{font-size:19px;font-weight:800;color:#111;letter-spacing:-0.5px}
+.nav-links{display:flex;align-items:center;flex:1;justify-content:end}
+.nav-links a{color:#111;font-size:15px;font-weight:500;padding:0 13px;height:56px;display:flex;align-items:center;gap:4px;border-bottom:2.5px solid transparent}
+.nav-links a.active{font-weight:700;border-bottom-color:#111}
+.nav-links .ch{font-size:16px}
+.zia-btn{border:1.5px solid #1a6fd4;color:#1a6fd4;background:#fff;padding:7px 18px;border-radius:22px;font-size:13px;font-weight:600;margin-left:16px}
+/* HERO */
+.hero{background:linear-gradient(120deg,rgba(255,180,180,.28) 0%,rgba(200,220,255,.22) 40%,rgba(180,240,220,.22) 70%,rgba(220,200,255,.18) 100%);padding:90px 28px 40px;text-align:center}
+.hero h1{font-size:54px;font-weight:800;color:#0b0c20;letter-spacing:-2px;line-height:1.05;margin-bottom:28px}
+.hero-badges{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.hbadge{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#222}
+.hbadge-icon{width:24px;height:24px;border-radius:50%;border:2px solid #1a6fd4;display:flex;align-items:center;justify-content:center}
+.hbadge-icon svg{width:12px;height:12px;stroke:#1a6fd4;stroke-width:2.5;fill:none}
+/* SWITCHER */
+.switcher-row{display:flex;justify-content:center;align-items:center;gap:16px;padding:4px 0;flex-wrap:wrap}
+.tab-group{background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;box-shadow:0 2px 18px rgba(0,0,0,.10)}
+.tab-pill{display:flex;align-items:center;gap:8px;padding:10px 24px;border-radius:8px;border:none;background:transparent;font-size:16px;font-weight:600;color:#555;cursor:pointer;transition:all .18s;white-space:nowrap}
+.tab-pill.active{background:#1a6fd4;color:#fff}
+.tab-pill svg{width:16px;height:16px;flex-shrink:0}
+.tab-div{width:1px;height:24px;background:#e0e0e0}
+.billing-toggle{background:#fff;border-radius:10px;padding:10px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 18px rgba(0,0,0,.10)}
+.bill-opt{font-size:15px;font-weight:600;cursor:pointer;color:#aaa;transition:color .15s;user-select:none}
+.bill-opt.active{color:#1a6fd4}
+.bill-sep{width:1px;height:20px;background:#e0e0e0}
+.ft-badge{display:none;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#1a6fd4;background:#fff;border-radius:50px;padding:10px 24px;box-shadow:0 2px 18px rgba(0,0,0,.10)}
+/* PRICING SECTION */
+.pricing-section{background:#fdf6ec;padding:44px 28px 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1120px;margin:0 auto}
+.pcard{background:#fff;border-radius:14px;padding:36px 28px 32px;border:1.5px solid #ece8e0;position:relative;transition:box-shadow .2s}
+.pcard:hover{box-shadow:0 8px 32px rgba(26,111,212,.10)}
+.pcard.popular{border:2.5px solid #111}
+.pop-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f5a623;color:#fff;font-size:14px;font-weight:700;padding:5px 18px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:21px;font-weight:700;color:#0d0d25;margin-bottom:3px;text-align:center}
+.plan-tag{font-size:13px;color:#888;margin-bottom:16px;text-align:center}
+.plan-price-row{display:flex;align-items:flex-start;justify-content:center;margin-bottom:3px}
+.plan-cur{font-size:20px;font-weight:600;color:#0d0d25;margin-top:12px;margin-right:2px}
+.plan-amt{font-size:64px;font-weight:700;color:#0d0d25;line-height:1;letter-spacing:-2px}
+.plan-note{font-size:12px;color:#888;text-align:center;margin-bottom:24px}
+.plan-btn-outline{display:block;width:100%;padding:13px 0;border:2px solid #1a6fd4;background:#fff;color:#1a6fd4;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:8px;text-transform:uppercase;text-align:center;margin-bottom:20px;transition:all .18s;cursor:pointer}
+.plan-btn-outline:hover{background:#e42527;color:#fff;border-color:#e42527}
+.plan-btn-red{display:block;width:100%;padding:13px 0;border:none;background:#e42527;color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:8px;text-transform:uppercase;text-align:center;margin-bottom:20px;cursor:pointer}
+.plan-section-label{font-size:14px;font-weight:600;color:#e05c1a;margin-bottom:10px}
+.plan-feats{list-style:none}
+.plan-feats li{font-size:13px;color:#333;padding:7px 0;display:flex;align-items:flex-start;gap:9px;border-bottom:1px solid #f5f0ea;line-height:1.45}
+.plan-feats li:last-child{border-bottom:none}
+.ck svg{width:13px;height:13px;stroke:#555;stroke-width:2.5;fill:none;flex-shrink:0;margin-top:2px}
+/* BUNDLES */
+.bundles-section{background:#fdf6ec;padding:44px 28px 36px;display:none}
+.bundles-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1120px;margin:0 auto}
+.bcard{background:#fff;border-radius:14px;padding:36px 36px 32px;border:1.5px solid #ece8e0}
+.bcard-name{font-size:22px;font-weight:700;color:#111;text-align:center;margin-bottom:10px}
+.bcard-price-row{display:flex;align-items:flex-start;justify-content:center;gap:2px;margin-bottom:3px}
+.bcard-cur{font-size:22px;font-weight:600;color:#111;margin-top:8px}
+.bcard-amt{font-size:60px;font-weight:700;color:#111;line-height:1;letter-spacing:-2px}
+.bcard-per{font-size:13px;color:#888;text-align:center;margin-bottom:24px}
+.bcard-label{font-size:13px;font-weight:600;color:#1a6fd4;margin-bottom:12px;display:flex;align-items:center}
+.bcard-label::after{content:'';flex:1;height:1px;background:#ddd;margin-left:12px}
+.bcard-feats{list-style:none}
+.bcard-feats li{font-size:14px;color:#222;padding:9px 0;display:flex;align-items:flex-start;gap:11px;border-bottom:1px solid #f5f0ea;line-height:1.45}
+.bcard-feats li:last-child{border-bottom:none}
+.bck svg{width:14px;height:14px;stroke:#555;stroke-width:2.2;fill:none;flex-shrink:0;margin-top:2px}
+/* FREE TOOLS */
+.freetools-section{background:#fdf6ec;padding:44px 28px 52px;display:none}
+.ft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1120px;margin:0 auto}
+.ft-card{background:#fff;border-radius:14px;padding:32px 20px 24px;border:1.5px solid #ece8e0;display:flex;flex-direction:column;align-items:center;text-align:center;transition:box-shadow .2s}
+.ft-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.ft-icon{width:60px;height:60px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ft-icon svg{width:52px;height:52px}
+.ft-name{font-size:16px;font-weight:700;color:#0d0d20;margin-bottom:8px}
+.ft-desc{font-size:13px;color:#555;line-height:1.55;margin-bottom:20px;flex:1}
+.ft-btn{display:inline-block;padding:10px 28px;border:2px solid #1a6fd4;background:#fff;color:#1a6fd4;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:7px;text-transform:uppercase;cursor:pointer;transition:all .18s}
+.ft-btn:hover{background:#1a6fd4;color:#fff}
+/* PRICING BOTTOM */
+.pricing-bottom{background:#fdf6ec;padding:0 28px 36px}
+.pb-row{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-top:1px solid #ece8e0;gap:16px}
+.pb-link{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:#111;cursor:pointer;white-space:nowrap;transition:color .15s}
+.pb-link:hover{color:#1a6fd4}
+.pb-circle{width:34px;height:34px;border-radius:50%;background:#1a6fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pb-circle svg{width:14px;height:14px;stroke:#fff;stroke-width:2.2;fill:none}
+.pb-tax{font-size:12px;color:#888;text-align:center;max-width:340px}
+/* EVERYONE */
+.everyone-section{background:#fdf6ec;padding:52px 28px 56px}
+.everyone-section h2{font-size:44px;font-weight:800;color:#0d0d20;text-align:center;letter-spacing:-1.5px;margin-bottom:36px}
+.everyone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1120px;margin:0 auto}
+.ecard{background:#fff;border-radius:16px;padding:40px 32px 34px;border:1px solid #ece8e0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ecard h3{font-size:24px;font-weight:800;color:#0d0d20;margin-bottom:12px;line-height:1.2}
+.ecard p{font-size:14px;color:#555;line-height:1.65;margin-bottom:24px;flex:1}
+.ecard-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 26px;background:#e53935;color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px;border-radius:6px;border:none;cursor:pointer;text-transform:uppercase}
+.ecard-btn:hover{background:#c62828}
+/* MIGRATE */
+.migrate-banner{background:#fdf6ec;padding:0 28px 48px}
+.migrate-inner{max-width:1120px;margin:0 auto;background:#fef0dc;border-radius:14px;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.migrate-inner p{font-size:17px;font-weight:700;color:#1a1a2e}
+.migrate-btn{border:2px solid #1a6fd4;background:#fff;color:#1a6fd4;font-size:12px;font-weight:800;letter-spacing:.7px;padding:11px 22px;border-radius:6px;cursor:pointer;text-transform:uppercase;flex-shrink:0}
+.migrate-btn:hover{background:#1a6fd4;color:#fff}
+/* LOGOS */
+.logos-section{background:#fdf6ec;padding:0 28px 60px}
+.logos-section h2{font-size:40px;font-weight:800;color:#0d0d20;text-align:center;letter-spacing:-1.2px;margin-bottom:32px}
+.logos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1120px;margin:0 auto}
+.logo-card{background:#fff;border-radius:12px;padding:14px 10px;display:flex;align-items:center;justify-content:center;min-height:68px;border:1px solid #f0ece4;text-align:center;font-size:12px;font-weight:700;color:#333;line-height:1.3}
+/* FAQ */
+.faq-section{background:#fdf6ec;padding:50px 28px 72px;position:relative}
+.faq-section h2{font-size:42px;font-weight:800;color:#0d0d20;text-align:center;letter-spacing:-1.4px;margin-bottom:40px}
+.faq-wrap{max-width:960px;margin:0 auto;position:relative}
+.faq-expand-all{position:absolute;right:-58px;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;color:#555;cursor:pointer;padding:10px 8px;border:1px solid #ddd;border-radius:6px;background:#fef7ec;user-select:none;white-space:nowrap}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-card{background:#fff;border-radius:12px;overflow:hidden}
+.faq-card-q{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;cursor:pointer;gap:14px}
+.faq-card-q span{font-size:17px;font-weight:600;color:#0d0d20;line-height:1.35}
+.faq-icon{width:28px;height:28px;border-radius:50%;border:1.5px solid #bbb;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.faq-icon svg{width:14px;height:14px;stroke:#555;stroke-width:2;fill:none}
+.faq-card.open .faq-icon svg.plus{display:none}
+.faq-card:not(.open) .faq-icon svg.minus{display:none}
+.faq-card-a{display:none;padding:0 26px 22px;font-size:14px;color:#444;line-height:1.7}
+.faq-card-a a{color:#1a6fd4}
+.faq-card.open .faq-card-a{display:block}
+/* FOOTER */
+.site-footer{background:#2d2d2d;color:#ccc;padding:52px 40px 0}
+.footer-top{display:grid;grid-template-columns:320px 1fr 1fr 1fr;gap:28px;padding-bottom:40px}
+.footer-webinar{background:linear-gradient(135deg,#1a3cff,#0a1acc 60%,#1a3cff);border-radius:12px;padding:28px 24px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.wb-tag{font-size:20px;font-weight:900;color:#fdd835;margin-bottom:8px}
+.wb-sub{font-size:13px;color:#e0e8ff;line-height:1.55;margin-bottom:18px}
+.wb-btn{background:#e53935;color:#fff;border:none;border-radius:22px;padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content}
+.wb-btn svg{width:13px;height:13px;stroke:#fff;stroke-width:2.5;fill:none}
+.footer-col h4{font-size:12px;font-weight:800;color:#fff;letter-spacing:.8px;text-transform:uppercase;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:#aaa;transition:color .15s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #444;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-email{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#f5c842}
+.footer-socials{display:flex;align-items:center;gap:8px}
+.si{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;text-decoration:none}
+.si.li{background:#0077b5;color:#fff}
+.si.tw{background:#111;color:#fff}
+.si.ig{background:radial-gradient(circle at 30% 107%,#fdf497,#fd5949 45%,#d6249f 60%,#285AEB);color:#fff}
+.si.yt{background:red;color:#fff}
+.si.fb{background:#1877f2;color:#fff}
+.footer-privacy{border-top:1px solid #444;padding:24px 0;text-align:center}
+.footer-privacy p{font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+.cert-badges{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cert-badge{width:68px;height:68px;border-radius:50%;border:2px solid #555;display:flex;align-items:center;justify-content:center;background:#3a3a3a;flex-direction:column;text-align:center;padding:8px}
+.cert-badge .cbt{font-size:7px;font-weight:800;color:#e0c97c;line-height:1.1}
+.cert-badge .cbs{font-size:5px;color:#bbb;line-height:1.2;margin-top:2px}
+.cert-badge.aicpa{border-color:#1a6fd4;background:#1a3a6d}
+.cert-badge.aicpa .cbt{color:#fff;font-size:9px}
+.cert-badge.gdpr{background:#003090;border-color:#0040c0}
+.cert-badge.gdpr .cbt{color:#fdd835;font-size:8px}
+.cert-badge.hipaa{background:#3a6b8a;border-color:#5a9abf}
+.cert-badge.hipaa .cbt{color:#7dd4f8}
+.footer-legal{border-top:1px solid #444;padding:16px 0;text-align:center}
+.footer-legal-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.footer-legal-links a{font-size:11px;color:#999;padding:3px 10px;border-right:1px solid #666}
+.footer-legal-links a:last-child{border-right:none}
+.footer-legal-links a:hover{color:#fff}
+.footer-legal-links a.blue{color:#5b9cf6}
+.footer-copy{font-size:11px;color:#888}
+/* CHAT */
+.chat-widget{position:fixed;bottom:22px;right:22px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 20px rgba(0,0,0,.14);z-index:999;max-width:210px}
+.chat-text p{font-size:11px;color:#333;line-height:1.4}
+.chat-text strong{font-size:12px;color:#111;font-weight:700;display:block;margin-bottom:1px}
+.chat-icon{width:38px;height:38px;background:#1a6fd4;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.chat-icon svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none}
+@media(max-width:1024px){.pricing-grid{grid-template-columns:repeat(2,1fr)}.ft-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr}.bundles-grid{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}.everyone-grid{grid-template-columns:1fr}.logos-grid{grid-template-columns:repeat(3,1fr)}.footer-top{grid-template-columns:1fr 1fr}.pb-row{flex-direction:column;text-align:center}.faq-expand-all{display:none}}
+@media(max-width:480px){.hero h1{font-size:34px}.logos-grid{grid-template-columns:repeat(2,1fr)}}
+/* ── TOP UTILITY BAR (shared across pages) ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  padding: 12px 35px;
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top-bar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.top-bar-spelled {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  line-height: 1;
+}
+.top-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+.top-bar-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #010101;
+  text-decoration: none;
+}
+.top-bar-links li a i {
+  font-size: 11px;
+  margin-left: 3px;
+  color: #111;
+}
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.top-bar-icon {
+  color: #444;
+  font-size: 17px;
+  cursor: pointer;
+}
+.top-bar-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.top-bar-lang-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 38px;
+      right: 0;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      z-index: 500;
+      padding: 14px;
+      gap: 24px;
+      width: 460px;
+    }
+
+    .lang-dropdown.show {
+      display: flex;
+    }
+
+    .lang-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-item {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #2a2e3d;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-item {
+      font-family: 'Inter', "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", -apple-system, sans-serif;
+    }
+
+    .lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+    }
+
+    i.lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #6b7280;
+      box-shadow: none;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .lang-item:hover {
+      background: #f5f6fb;
+    }
+
+.search-panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,20,30,.35);
+      z-index: 400;
+      display: none;
+    }
+
+    .search-panel-overlay.show {
+      display: block;
+    }
+
+    .search-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid #e6e8f0;
+      box-shadow: 0 14px 32px rgba(20,20,40,.12);
+      padding: 20px 35px;
+      z-index: 401;
+      display: none;
+    }
+
+    .search-panel.show {
+      display: block;
+    }
+
+    .search-panel-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-panel-input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #d8dae6;
+      border-radius: 10px;
+      padding: 0 46px 0 18px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .search-panel-input:focus {
+      border-color: #4f46e5;
+    }
+
+    .search-panel-inner i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9aa0b4;
+    }
+
+
+.top-bar-account-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border: 1px solid rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+
+    .top-bar-account-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .account-dropdown {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      overflow: hidden;
+      z-index: 500;
+      text-align: left;
+    }
+
+    .account-dropdown.show {
+      display: block;
+    }
+
+    .account-dropdown-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #eef0f7;
+    }
+
+    .account-dropdown-head img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .account-dropdown-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1b1f2b;
+    }
+
+    .account-dropdown-sub {
+      font-size: 11.5px;
+      color: #7a8091;
+      margin-top: 2px;
+    }
+
+    .account-dropdown-link {
+      display: block;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a3f52;
+      border-bottom: 1px solid #eef0f7;
+      text-decoration: none;
+    }
+
+    .account-dropdown-link:last-child {
+      border-bottom: none;
+    }
+
+    .account-dropdown-link:hover {
+      background: #f5f6fb;
+    }
+
+    .account-dropdown-link.signout {
+      color: #d5382a;
+    }
+
+    .top-bar-signin {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e53935;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .top-bar-links,
+  .top-bar-lang {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MAIN NAVIGATION (shared across pages)
+   ============================================================ */
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.main-nav.scrolled {
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+.main-nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+}
+.main-nav .logo-svg {
+  width: 40px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+}
+.main-nav .logo-label {
+  line-height: 1;
+  margin-left: 8px;
+}
+.main-nav .logo-world {
+  font-size: 18px;
+  color: #111;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: block;
+}
+.main-nav .logo-crm {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.3px;
+  display: block;
+}
+.main-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.main-nav .nav-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  padding: 8px 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.main-nav .nav-links a.active {
+  font-weight: 700;
+  border-bottom-color: #111;
+}
+.main-nav .nav-links li a .chev {
+  font-size: 12px;
+  color: #111;
+}
+.main-nav .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.main-nav .btn-zia {
+  background: #fff;
+  border: 1.5px solid #c084fc;
+  color: #7c3aed;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .main-nav .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .main-nav { padding: 0 20px; height: 60px; }
+}
+/* NAV DROPDOWNS — hover open, World style */
+.main-nav .nav-item { position: relative; }
+.main-nav .nav-item > a {
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-nav .nav-item.has-drop > a .chev i {
+  transition: transform .2s ease;
+  display: inline-block;
+}
+.main-nav .nav-item.has-drop:hover > a .chev i {
+  transform: rotate(180deg);
+}
+.main-nav .nav-item.has-drop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+}
+.main-nav .nav-drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 560px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 5px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px 20px 16px;
+  display: none;
+  gap: 0;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 500;
+  pointer-events: none;
+}
+.main-nav .nav-drop::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-top: 1px solid #e4e4e4;
+  border-left: 1px solid #e4e4e4;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 20px;
+}
+.main-nav .nav-item.has-drop:hover .nav-drop {
+  display: flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+.main-nav .nd-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 160px;
+  flex: 1;
+  padding-right: 16px;
+}
+.main-nav .nd-col:last-child { padding-right: 0; }
+.main-nav .nd-col + .nd-col {
+  border-left: 1px solid #f0f0f0;
+  padding-left: 16px;
+}
+.main-nav .nd-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: black;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.main-nav .nd-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d2d2d;
+  padding: 7px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.main-nav .nd-link i {
+  font-size: 13px;
+  color: black;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.main-nav .nd-link:hover {
+  background: #f0f5ff;
+  color: #226DB4;
+}
+@media (max-width: 420px) {
+  .main-nav .nav-drop { min-width: 90vw; }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="{% url 'home' %}" class="top-bar-logo">
+        <svg viewBox="0 0 92 46" fill="none" width="38" height="19">
+          <rect x="3" y="8" width="26" height="26" rx="8" stroke="#e53935" stroke-width="4" />
+          <rect x="23" y="8" width="26" height="26" rx="8" stroke="#43a047" stroke-width="4" />
+          <rect x="43" y="8" width="26" height="26" rx="8" stroke="#1e88e5" stroke-width="4" />
+          <rect x="63" y="8" width="26" height="26" rx="8" stroke="#fdbb2d" stroke-width="4" />
+        </svg>
+        <span class="top-bar-spelled">W&nbsp;O&nbsp;R&nbsp;L&nbsp;D</span>
+      </a>
+
+      <ul class="top-bar-links">
+        <li><a href="#">Bigin</a></li>
+        <li><a href="#">CRM Plus</a></li>
+        <li><a href="#">Desk</a></li>
+        <li><a href="#">Campaigns</a></li>
+        <li><a href="#">FSM</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">All Products <i class="fas fa-chevron-down"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="top-bar-actions">
+      <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
+      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
+      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
+    </div>
+  </div>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="{% url 'home' %}" class="logo">
+      <svg class="logo-svg" viewBox="0 0 54 36" fill="none">
+        <path
+          d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
+          stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+      </svg>
+      <div class="logo-label">
+        <span class="logo-world">World</span>
+        <span class="logo-crm">CRM</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Features -->
+      <li class="nav-item has-drop" data-drop="features">
+        <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-features">
+          <div class="nd-col">
+            <div class="nd-head">Sales</div>
+            <a href="#" class="nd-link"><i class="fas fa-funnel-dollar"></i> Pipeline Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-robot"></i> AI Predictions</a>
+            <a href="#" class="nd-link"><i class="fas fa-bolt"></i> Workflow Automation</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope"></i> Email Intelligence</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Marketing</div>
+            <a href="#" class="nd-link"><i class="fas fa-bullhorn"></i> Campaign Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-users"></i> Lead Segmentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-bar"></i> Marketing Analytics</a>
+            <a href="#" class="nd-link"><i class="fas fa-share-nodes"></i> Social Media</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-headset"></i> Customer Portal</a>
+            <a href="#" class="nd-link"><i class="fas fa-ticket"></i> Case Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-comment-dots"></i> Live Chat</a>
+            <a href="#" class="nd-link"><i class="fas fa-star"></i> Customer Satisfaction</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Pricing — no dropdown -->
+      <li class="nav-item"><a href="{% url 'pricing' %}" class="active">Pricing</a></li>
+
+      <!-- Platform -->
+      <li class="nav-item has-drop" data-drop="platform">
+        <a href="#">Platform <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-platform">
+          <div class="nd-col">
+            <div class="nd-head">Build & Extend</div>
+            <a href="#" class="nd-link"><i class="fas fa-code"></i> Developer APIs</a>
+            <a href="#" class="nd-link"><i class="fas fa-puzzle-piece"></i> Custom Modules</a>
+            <a href="#" class="nd-link"><i class="fas fa-palette"></i> Canvas Design Studio</a>
+            <a href="#" class="nd-link"><i class="fas fa-plug"></i> Marketplace</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Intelligence</div>
+            <a href="#" class="nd-link"><i class="fas fa-wand-magic-sparkles"></i> Zia AI</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-line"></i> Analytics & BI</a>
+            <a href="#" class="nd-link"><i class="fas fa-shield-halved"></i> Security & Compliance</a>
+            <a href="#" class="nd-link"><i class="fas fa-mobile-screen"></i> Mobile CRM</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Customers -->
+      <li class="nav-item has-drop" data-drop="customers">
+        <a href="#">Customers <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-customers">
+          <div class="nd-col">
+            <div class="nd-head">Success Stories</div>
+            <a href="#" class="nd-link"><i class="fas fa-building"></i> Enterprise Case Studies</a>
+            <a href="#" class="nd-link"><i class="fas fa-store"></i> SMB Success Stories</a>
+            <a href="#" class="nd-link"><i class="fas fa-globe"></i> Global Customers</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Community</div>
+            <a href="#" class="nd-link"><i class="fas fa-comments"></i> Customer Forum</a>
+            <a href="#" class="nd-link"><i class="fas fa-trophy"></i> Awards & Recognition</a>
+            <a href="#" class="nd-link"><i class="fas fa-handshake"></i> Partner Network</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Resources -->
+      <li class="nav-item has-drop" data-drop="resources">
+        <a href="#">Resources <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-resources">
+          <div class="nd-col">
+            <div class="nd-head">Learn</div>
+            <a href="#" class="nd-link"><i class="fas fa-book"></i> Documentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-graduation-cap"></i> Training & Certification</a>
+            <a href="#" class="nd-link"><i class="fas fa-video"></i> Webinars</a>
+            <a href="#" class="nd-link"><i class="fas fa-rss"></i> Blog</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-circle-question"></i> Help Center</a>
+            <a href="#" class="nd-link"><i class="fas fa-user-tie"></i> Find a Partner</a>
+            <a href="#" class="nd-link"><i class="fas fa-file-alt"></i> Release Notes</a>
+            <a href="#" class="nd-link"><i class="fas fa-calculator"></i> ROI Calculator</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Free Tools -->
+      <li class="nav-item has-drop" data-drop="freetools">
+        <a href="#">Free Tools <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-freetools">
+          <div class="nd-col">
+            <div class="nd-head">Free Tools</div>
+            <a href="#" class="nd-link"><i class="fas fa-gift"></i> Free CRM</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope-open-text"></i> Email Templates</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-pie"></i> Sales Forecasting</a>
+            <a href="#" class="nd-link"><i class="fas fa-dollar-sign"></i> Price Quote Tool</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-zia">Ask Zia ✦</button>
+    </div>
+  </nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Sensational software. Sensible price.</h1>
+  <div class="hero-badges">
+    <div class="hbadge"><div class="hbadge-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>Scalable platform</div>
+    <div class="hbadge"><div class="hbadge-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>Flexible contracts</div>
+    <div class="hbadge"><div class="hbadge-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>Minimal learning curve</div>
+    <div class="hbadge"><div class="hbadge-icon"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></div>Reliable support</div>
+  </div>
+  <div class="switcher-row">
+    <div class="tab-group">
+      <button class="tab-pill active" data-tab="crm">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M9 3.5A5.5 5.5 0 1 1 3.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><polyline points="3.5,5.5 3.5,9 7,9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        CRM
+      </button>
+      <div class="tab-div"></div>
+      <button class="tab-pill" data-tab="bundles">
+        <svg viewBox="0 0 18 18" fill="none"><polygon points="9,2 16,5.5 16,12.5 9,16 2,12.5 2,5.5" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="5.5" x2="16" y2="5.5" stroke="currentColor" stroke-width="1.4"/><line x1="9" y1="2" x2="9" y2="16" stroke="currentColor" stroke-width="1.4"/></svg>
+        Bundles
+      </button>
+      <div class="tab-div"></div>
+      <button class="tab-pill" data-tab="freetools">
+        <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="8.5" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 8.5V6a3 3 0 016 0v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="13" r="1.2" fill="currentColor"/></svg>
+        Free Tools
+      </button>
+    </div>
+    <div class="billing-toggle" id="billingToggle">
+      <span class="bill-opt active" id="billAnnually" onclick="setBilling('annually')">Annually</span>
+      <div class="bill-sep"></div>
+      <span class="bill-opt" id="billMonthly" onclick="setBilling('monthly')">Monthly</span>
+    </div>
+    <div class="ft-badge" id="ftBadge">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="#1a6fd4" opacity=".9"/></svg>
+      100% free forever
+    </div>
+  </div>
+</section>
+
+<!-- CRM PANEL -->
+<section class="pricing-section" id="panel-crm">
+  <div class="pricing-grid">
+    <!-- Standard -->
+    <div class="pcard">
+      <div class="plan-name">Standard</div>
+      <div class="plan-tag">Beginner-friendly</div>
+      <div class="plan-price-row"><span class="plan-cur">₹</span><span class="plan-amt" id="crm-price-standard">800</span></div>
+      <div class="plan-note">/user/month</div>
+      <button class="plan-btn-outline">START FREE TRIAL</button>
+      <div class="plan-section-label">All the essentials:</div>
+      <ul class="plan-feats">
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Workflows &amp; assignment rules</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>AI agents <sup style="color:#7b5cf6;font-size:10px">✦</sup></li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Cadences</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Reports &amp; dashboards</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Sales forecasting</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Self service kiosks</li>
+      </ul>
+    </div>
+    <!-- Professional -->
+    <div class="pcard">
+      <div class="plan-name">Professional</div>
+      <div class="plan-tag">Automation and AI</div>
+      <div class="plan-price-row"><span class="plan-cur">₹</span><span class="plan-amt" id="crm-price-professional">1,400</span></div>
+      <div class="plan-note">/user/month</div>
+      <button class="plan-btn-outline">START FREE TRIAL</button>
+      <div class="plan-section-label">Everything in <span style="color:#1a6fd4">Standard</span> +</div>
+      <ul class="plan-feats">
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>CPQ</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Email intelligence</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Process automation</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Widgets</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Inventory management</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Google Ads integration</li>
+      </ul>
+    </div>
+    <!-- Enterprise -->
+    <div class="pcard popular">
+      <div class="pop-badge">Most Popular</div>
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-tag">Deep customizability</div>
+      <div class="plan-price-row"><span class="plan-cur">₹</span><span class="plan-amt" id="crm-price-enterprise">2,400</span></div>
+      <div class="plan-note">/user/month</div>
+      <button class="plan-btn-red">START FREE TRIAL</button>
+      <div class="plan-section-label">Everything in <span style="color:#1a6fd4">Professional</span> +</div>
+      <ul class="plan-feats">
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>AI sales assistant</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Journey orchestration</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Territory management</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Custom functions</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Wizards</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Customer portals</li>
+      </ul>
+    </div>
+    <!-- Ultimate -->
+    <div class="pcard">
+      <div class="plan-name">Ultimate</div>
+      <div class="plan-tag">Bespoke solutions</div>
+      <div class="plan-price-row"><span class="plan-cur">₹</span><span class="plan-amt" id="crm-price-ultimate">2,600</span></div>
+      <div class="plan-note">/user/month</div>
+      <button class="plan-btn-outline">START FREE TRIAL</button>
+      <div class="plan-section-label">Everything in <span style="color:#1a6fd4">Enterprise</span> +</div>
+      <ul class="plan-feats">
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Enhanced feature limits</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Consulting</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Migration assistance</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Custom AI/ML</li>
+        <li><span class="ck"><svg viewBox="0 0 14 14"><polyline points="2,7 6,11 12,3"/></svg></span>Data preparation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES PANEL -->
+<section class="bundles-section" id="panel-bundles">
+  <div class="bundles-grid">
+    <div class="bcard">
+      <div class="bcard-name">Starter</div>
+      <div class="bcard-price-row"><span class="bcard-cur">₹</span><span class="bcard-amt" id="bundle-price-starter">1,200</span></div>
+      <div class="bcard-per">/user/month</div>
+      <button class="plan-btn-outline">START FREE TRIAL</button>
+      <div class="bcard-label">Key Features</div>
+      <ul class="bcard-feats">
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Sales forecasting</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Team module</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>2500 workflow rules</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>5 CRM Marketplace extensions</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Ticket management</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Agent productivity</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>5 customer support channels</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Unlimited emails</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>1 chatbot · 25K bot sessions</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Visitor insights (50K/month)</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Unlimited projects</li>
+      </ul>
+    </div>
+    <div class="bcard">
+      <div class="bcard-name">Enterprise</div>
+      <div class="bcard-price-row"><span class="bcard-cur">₹</span><span class="bcard-amt" id="bundle-price-enterprise">2,900</span></div>
+      <div class="bcard-per">/user/month</div>
+      <button class="plan-btn-red">START FREE TRIAL</button>
+      <div class="bcard-label">Everything in Starter +</div>
+      <ul class="bcard-feats">
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>10 GB data storage (up to 200 users) / 30 GB for 200+</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>5 GB + 1 GB/user file storage per org</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>100 Blueprints per org</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>200K website visitors tracked/month</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>1 Brand (11 social channels)</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>10 customer service channels</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Unlimited projects</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Unlimited emails up to 100K contacts</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>250+ survey templates</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>Unlimited reports and dashboards</li>
+        <li><span class="bck"><svg viewBox="0 0 15 15"><polyline points="2,8 6,12 13,3"/></svg></span>75+ built-in visualizations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FREE TOOLS PANEL -->
+<section class="freetools-section" id="panel-freetools">
+  <div class="ft-grid">
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M14 6C10.7 6 8 8.7 8 12v24c0 3.3 2.7 6 6 6h20c3.3 0 6-2.7 6-6V12c0-3.3-2.7-6-6-6H14z" stroke="#1a6fd4" stroke-width="2"/><circle cx="24" cy="18" r="5" stroke="#1a6fd4" stroke-width="2"/><path d="M12 38c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="#1a6fd4" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World CRM</div><div class="ft-desc">Manage leads, track deals, automate follow-ups.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" stroke="#43a047" stroke-width="2"/><path d="M16 22h16M16 28h10" stroke="#43a047" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World Desk</div><div class="ft-desc">Close support tickets and boost customer satisfaction.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><polygon points="6,10 42,10 30,26 30,40 18,36 18,26" stroke="#43a047" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg></div><div class="ft-name">World Bigin</div><div class="ft-desc">Close deals, nurture customers, never miss a follow-up.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="3" stroke="#1a6fd4" stroke-width="2"/><path d="M16 18h16M16 24h16M16 30h10" stroke="#1a6fd4" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World Sign</div><div class="ft-desc">Sign, send, and manage documents digitally.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="3" stroke="#43a047" stroke-width="2"/><path d="M16 20h16M16 26h10" stroke="#43a047" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World Forms</div><div class="ft-desc">Build forms, collect data, and automate workflows.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="18" width="16" height="16" rx="2" transform="rotate(-45 16 26)" stroke="#1a6fd4" stroke-width="2" fill="none"/><rect x="24" y="18" width="16" height="16" rx="2" transform="rotate(-45 32 26)" stroke="#e53935" stroke-width="2" fill="none"/></svg></div><div class="ft-name">World Creator</div><div class="ft-desc">Build and deploy custom applications faster.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" stroke="#1a6fd4" stroke-width="2"/><path d="M16 20h16M16 26h16" stroke="#1a6fd4" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World Bookings</div><div class="ft-desc">Schedule appointments and meetings effortlessly.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="16" cy="14" r="4" stroke="#e53935" stroke-width="2"/><circle cx="32" cy="14" r="4" stroke="#43a047" stroke-width="2"/><circle cx="24" cy="26" r="4" stroke="#1a6fd4" stroke-width="2"/><path d="M10 36c0-3.3 2.7-6 6-6" stroke="#e53935" stroke-width="1.8" stroke-linecap="round"/><path d="M38 36c0-3.3-2.7-6-6-6" stroke="#43a047" stroke-width="1.8" stroke-linecap="round"/><path d="M18 40c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#1a6fd4" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="ft-name">World Survey</div><div class="ft-desc">Create surveys, uncover insights, drive decisions.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="8" y="10" width="32" height="28" rx="4" stroke="#43a047" stroke-width="2"/><path d="M16 22h16M16 28h10" stroke="#43a047" stroke-width="2" stroke-linecap="round"/></svg></div><div class="ft-name">World LandingPage</div><div class="ft-desc">Create landing pages, capture leads, convert visitors.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M10 20v8h6l12 8V12L16 20H10z" stroke="#e53935" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg></div><div class="ft-name">World Campaigns</div><div class="ft-desc">Create personalized email campaigns that convert.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 8l14 5v10c0 8-6 14-14 17C16 37 10 31 10 23V13L24 8z" stroke="#1a6fd4" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M18 24l4 4 8-8" stroke="#1a6fd4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ft-name">World Thrive</div><div class="ft-desc">Build loyalty programs for customer growth.</div><button class="ft-btn">START FREE</button></div>
+    <div class="ft-card"><div class="ft-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="10" stroke="#1a6fd4" stroke-width="2.2" fill="none"/><path d="M24 12l2.5 8h8l-6.5 5 2.5 8L24 28l-6.5 5 2.5-8L13.5 20h8z" fill="#1a6fd4" opacity=".85"/></svg></div><div class="ft-name">Zia Agents</div><div class="ft-desc">Build and deploy AI agents for free.</div><button class="ft-btn">START FREE</button></div>
+  </div>
+</section>
+
+<!-- PRICING BOTTOM -->
+<div class="pricing-bottom" id="pricingBottom">
+  <div class="pb-row">
+    <div class="pb-link" onclick="window.location.href='{% url 'calculator' %}'">
+      Check your price estimate here
+      <div class="pb-circle"><svg viewBox="0 0 16 16"><path d="M2 8h12M8 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="pb-tax">Local taxes (VAT, GST, etc.) will be charged in addition to the prices mentioned.</div>
+    <div class="pb-link" onclick="window.location.href='{% url 'compare' %}'">Compare World CRM features across all editions<div class="pb-circle"><svg viewBox="0 0 16 16"><path d="M2 8h12M8 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</div>
+
+<!-- EVERYONE -->
+<section class="everyone-section">
+  <h2>We have something for everyone</h2>
+  <div class="everyone-grid">
+    <div class="ecard">
+      <h3>World CRM<br>Free Edition</h3>
+      <p>Leads, deals, workflows, reports, and a mobile app — your complete CRM starter kit. Free forever for 3 users.</p>
+      <button class="ecard-btn">START FREE</button>
+    </div>
+    <div class="ecard">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none"><polygon points="4,6 36,6 24,22 24,36 16,32 16,22" fill="#43a047" opacity=".9"/><polygon points="4,6 36,6 24,22 16,22" fill="#2e7d32"/></svg>
+        <div style="line-height:1"><div style="font-size:22px;font-weight:800;color:#111">Bigin</div><div style="font-size:11px;color:#888">by World CRM</div></div>
+      </div>
+      <p>Simple CRM for small businesses moving from spreadsheets to manage their sales pipeline.</p>
+      <button class="ecard-btn">EXPLORE</button>
+    </div>
+    <div class="ecard">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+        <div style="width:42px;height:42px;border:2px solid #1a6fd4;border-radius:10px;display:flex;align-items:center;justify-content:center">
+          <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><path d="M13 2L14.5 10 22 13 14.5 16 13 24 11.5 16 4 13 11.5 10Z" fill="#1a6fd4" opacity=".9"/></svg>
+        </div>
+        <div style="line-height:1"><div style="font-size:11px;color:#888">World</div><div style="font-size:22px;font-weight:800;color:#111">Zia Agents</div></div>
+      </div>
+      <p>Create, customize, and deploy AI agents across World apps. Supercharge your productivity with agents that work 24x7.</p>
+      <button class="ecard-btn">CREATE AGENTS</button>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATE -->
+<div class="migrate-banner">
+  <div class="migrate-inner">
+    <p>Looking to switch CRMs? We make it easy</p>
+    <button class="migrate-btn" onclick="window.location.href='{% url 'request' %}'">MIGRATE NOW</button>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<section class="logos-section">
+  <h2>Join 300,000+ other businesses</h2>
+  <div class="logos-grid">
+    <div class="logo-card" style="color:#555;font-size:15px;font-weight:800">agoda</div>
+    <div class="logo-card" style="font-size:11px;color:#555">BERNARD<br>HEALTH</div>
+    <div class="logo-card" style="color:#c00;font-size:14px;font-weight:900">SUZUKI</div>
+    <div class="logo-card" style="color:#2e7d32;font-size:11px;font-weight:800">▲ FUNDSINDIA</div>
+    <div class="logo-card" style="font-size:11px;font-weight:900;color:#111">LIQUI<br>MOLY</div>
+    <div class="logo-card" style="color:#e53935;font-size:13px;font-weight:900;font-style:italic">catch<span style="font-size:9px;color:#555">.com.au</span></div>
+    <div class="logo-card" style="font-size:14px;font-weight:800;color:#111">vevo</div>
+    <div class="logo-card" style="font-size:16px;font-weight:900;color:#6ab04c;font-style:italic">JiVE</div>
+    <div class="logo-card" style="color:#1a6fd4;font-size:11px;font-weight:700">⊙ insights®</div>
+    <div class="logo-card" style="color:#1a4080;font-size:8px;font-weight:700;line-height:1.4">JAMES COOK<br>UNIVERSITY</div>
+    <div class="logo-card" style="color:#e53935;font-size:12px;font-weight:900">cvgt🌐</div>
+    <div class="logo-card" style="color:#6ab04c;font-size:15px;font-weight:900;font-style:italic">Valeo</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-wrap">
+    <div class="faq-expand-all" id="expandAllBtn">Expand All</div>
+    <div class="faq-list">
+      <div class="faq-card open">
+        <div class="faq-card-q"><span>Can I get a demo of World CRM?</span><div class="faq-icon"><svg class="minus" viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg><svg class="plus" viewBox="0 0 15 15"><line x1="7.5" y1="2" x2="7.5" y2="13"/><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg></div></div>
+        <div class="faq-card-a">Yes. Contact <a href="mailto:sales@zohocorp.com">sales@zohocorp.com</a> to schedule a free one-hour web-conference demo.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-card-q"><span>Is my data safe?</span><div class="faq-icon"><svg class="minus" viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg><svg class="plus" viewBox="0 0 15 15"><line x1="7.5" y1="2" x2="7.5" y2="13"/><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg></div></div>
+        <div class="faq-card-a">Yes. World CRM is ISO 27001, SOC 2 Type II, and GDPR compliant. Data is encrypted in transit and at rest.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-card-q"><span>What types of payment do you accept?</span><div class="faq-icon"><svg class="minus" viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg><svg class="plus" viewBox="0 0 15 15"><line x1="7.5" y1="2" x2="7.5" y2="13"/><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg></div></div>
+        <div class="faq-card-a">Visa, MasterCard, American Express, PayPal, and bank transfers for annual plans.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-card-q"><span>Does World CRM have a free edition?</span><div class="faq-icon"><svg class="minus" viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg><svg class="plus" viewBox="0 0 15 15"><line x1="7.5" y1="2" x2="7.5" y2="13"/><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg></div></div>
+        <div class="faq-card-a">Yes! World CRM Free Edition supports up to 3 users — leads, contacts, deals, tasks, and a mobile app, completely free forever.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-card-q"><span>Can I switch plans?</span><div class="faq-icon"><svg class="minus" viewBox="0 0 15 15"><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg><svg class="plus" viewBox="0 0 15 15"><line x1="7.5" y1="2" x2="7.5" y2="13"/><line x1="2" y1="7.5" x2="13" y2="7.5"/></svg></div></div>
+        <div class="faq-card-a">Absolutely. Upgrades take effect immediately. Downgrades take effect at the end of your billing cycle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-webinar">
+      <div class="wb-tag">Live Webinars</div>
+      <div class="wb-sub">Register for engaging live sessions with our CRM experts</div>
+      <button class="wb-btn">SAVE A SEAT <svg viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="footer-col">
+      <h4>Explore CRM</h4>
+      <ul>
+        <li><a href="#">CRM Essentials</a></li><li><a href="#">CRM for Free</a></li><li><a href="#">CRM for SMB</a></li><li><a href="#">AI-Powered CRM</a></li><li><a href="#">Google Workspace CRM</a></li><li><a href="#">Social CRM</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">What is CRM?</a></li><li><a href="#">Help Center</a></li><li><a href="#">Find a Partner</a></li><li><a href="#">Customer Forum</a></li><li><a href="#">Release Notes</a></li><li><a href="#">Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Started</h4>
+      <ul>
+        <li><a href="#">Request Demo</a></li><li><a href="#">Why World CRM?</a></li><li><a href="#">Compare CRMs</a></li><li><a href="{% url 'calculator' %}">Get Price Quote</a></li><li><a href="#">Contact Sales</a></li><li><a href="#">ROI Calculator</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-email">
+      <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#f5c842" stroke-width="1.8"/><polyline points="2,4 10,12 18,4" stroke="#f5c842" stroke-width="1.8"/></svg>
+      sales@zohocorp.com
+    </div>
+    <div class="footer-socials">
+      <a href="#" class="si li">in</a>
+      <a href="#" class="si tw">✕</a>
+      <a href="#" class="si ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#fff" stroke-width="2"/></svg></a>
+      <a href="#" class="si yt"><svg width="16" height="12" viewBox="0 0 18 14"><rect width="18" height="14" rx="3" fill="red"/><polygon points="7,3 7,11 13,7" fill="#fff"/></svg></a>
+      <a href="#" class="si fb">f</a>
+    </div>
+  </div>
+  <div class="footer-privacy">
+    <p>Choose Privacy. Choose World.</p>
+    <div class="cert-badges">
+      <div class="cert-badge"><div class="cbt">bsi.</div><div class="cbs">ISO/IEC 27001</div></div>
+      <div class="cert-badge"><div class="cbt">bsi.</div><div class="cbs">ISO/IEC 27017</div></div>
+      <div class="cert-badge aicpa"><div class="cbt">AICPA<br>SOC</div></div>
+      <div class="cert-badge gdpr"><div class="cbt">★★★<br>GDPR</div></div>
+      <div class="cert-badge hipaa"><div class="cbt">HIPAA</div><div class="cbs">Compliant</div></div>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <div class="footer-legal-links">
+      <a href="#">Contact Us</a><a href="#">Security</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#" class="blue">GDPR Compliance</a>
+    </div>
+    <div class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<div class="chat-widget">
+  <div class="chat-text"><strong>We're Online!</strong><p>How may I help you today?</p></div>
+  <div class="chat-icon"><svg viewBox="0 0 20 20"><path d="M4 4h12a2 2 0 012 2v7a2 2 0 01-2 2H6l-4 3V6a2 2 0 012-2z"/></svg></div>
+</div>
+
+<script>
+// ── PRICING DATA ──
+const PRICES = {
+  crm: {
+    standard:     { annually: 800,  monthly: 1000 },
+    professional: { annually: 1400, monthly: 1700 },
+    enterprise:   { annually: 2400, monthly: 3000 },
+    ultimate:     { annually: 2600, monthly: 3200 }
+  },
+  bundles: {
+    starter:    { annually: 1200, monthly: 1500 },
+    enterprise: { annually: 2900, monthly: 3500 }
+  }
+};
+
+function fmt(n) {
+  return n.toLocaleString('en-IN');
+}
+
+// ── BILLING STATE ──
+let currentBilling = 'annually';
+
+function setBilling(mode) {
+  currentBilling = mode;
+
+  // Update toggle UI
+  document.getElementById('billAnnually').classList.toggle('active', mode === 'annually');
+  document.getElementById('billMonthly').classList.toggle('active', mode === 'monthly');
+
+  // Update CRM prices
+  Object.keys(PRICES.crm).forEach(plan => {
+    const el = document.getElementById('crm-price-' + plan);
+    if (el) el.textContent = fmt(PRICES.crm[plan][mode]);
+  });
+
+  // Update Bundle prices
+  Object.keys(PRICES.bundles).forEach(plan => {
+    const el = document.getElementById('bundle-price-' + plan);
+    if (el) el.textContent = fmt(PRICES.bundles[plan][mode]);
+  });
+
+  // Sync calculator if open
+  try {
+    localStorage.setItem('world_billing', mode);
+  } catch(e) {}
+}
+
+// ── TAB SWITCHING ──
+const pills = document.querySelectorAll('.tab-pill');
+const panels = {
+  crm:       document.getElementById('panel-crm'),
+  bundles:   document.getElementById('panel-bundles'),
+  freetools: document.getElementById('panel-freetools')
+};
+const pricingBottom   = document.getElementById('pricingBottom');
+const billingToggle   = document.getElementById('billingToggle');
+const ftBadge         = document.getElementById('ftBadge');
+
+function showTab(tab) {
+  Object.values(panels).forEach(p => p.style.display = 'none');
+  if (tab === 'freetools') {
+    panels.freetools.style.display = 'block';
+    billingToggle.style.display    = 'none';
+    ftBadge.style.display          = 'flex';
+    pricingBottom.style.display    = 'none';
+  } else {
+    panels[tab].style.display   = 'block';
+    billingToggle.style.display = 'flex';
+    ftBadge.style.display       = 'none';
+    pricingBottom.style.display = 'block';
+  }
+}
+
+pills.forEach(btn => {
+  btn.addEventListener('click', function() {
+    pills.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    showTab(this.dataset.tab);
+  });
+});
+
+// ── OPEN CALCULATOR (same folder) ──
+function openCalculator() {
+  const url = 'world-crm-calculator.html?billing=' + currentBilling;
+  window.open(url, '_blank');
+}
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-card-q').forEach(q => {
+  q.addEventListener('click', () => q.closest('.faq-card').classList.toggle('open'));
+});
+const expandBtn = document.getElementById('expandAllBtn');
+let allExpanded = false;
+expandBtn.addEventListener('click', function() {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.faq-card').forEach(c => c.classList.toggle('open', allExpanded));
+  this.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+});
+
+// ── INIT ──
+setBilling('annually');
+showTab('crm');
+/* ── Navbar: white always; on scroll → .scrolled adds shadow ── */
+(function initNavScroll() {
+  var nav = document.getElementById('mainNav');
+  if (!nav) return;
+  function update() {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+</script>
+<script>
+// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
+window.__topBarClosers = window.__topBarClosers || [];
+function closeOtherTopBarPanels(exceptFn) {
+  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+}
+
+(function () {
+  var btn = document.getElementById("accountIconBtn");
+  var dd = document.getElementById("accountDropdown");
+  if (!btn || !dd) return;
+
+  function close() { dd.classList.remove("show"); }
+  window.__topBarClosers.push(close);
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains("show");
+    closeOtherTopBarPanels(close);
+    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
+  });
+  document.addEventListener("click", function (e) {
+    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
+  });
+})();
+</script>
+
+<div class="search-panel-overlay" id="searchOverlay"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-panel-inner">
+    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
+    <i class="fas fa-search"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  var icon = document.getElementById("searchToggleIcon");
+  var panel = document.getElementById("searchPanel");
+  var overlay = document.getElementById("searchOverlay");
+  var topBar = document.querySelector(".top-bar");
+  if (!icon || !panel || !overlay) return;
+
+  function positionPanel() {
+    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+    panel.style.top = rect.bottom + "px";
+    overlay.style.top = rect.bottom + "px";
+  }
+
+  function openSearch() {
+    positionPanel();
+    panel.classList.add("show");
+    overlay.classList.add("show");
+    icon.classList.remove("fa-search");
+    icon.classList.add("fa-times");
+    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+  }
+
+  function closeSearch() {
+    panel.classList.remove("show");
+    overlay.classList.remove("show");
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeSearch);
+
+  icon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !panel.classList.contains("show");
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
+    if (willOpen) openSearch();
+  });
+  overlay.addEventListener("click", closeSearch);
+  window.addEventListener("resize", positionPanel);
+})();
+
+(function () {
+  var langWrap = document.getElementById("langWrap");
+  var langBtn = document.getElementById("langBtn");
+  var langDd = document.getElementById("langDropdown");
+  var langLabel = document.getElementById("langBtnLabel");
+  if (!langBtn || !langDd || !langWrap) return;
+
+  function closeLang() { langDd.classList.remove("show"); }
+  function openLang() {
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
+    langDd.classList.add("show");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeLang);
+
+  // Hover to open (desktop), click still works as a fallback/for touch devices.
+  var hoverCloseTimer = null;
+  langWrap.addEventListener("mouseenter", function () {
+    clearTimeout(hoverCloseTimer);
+    openLang();
+  });
+  langWrap.addEventListener("mouseleave", function () {
+    hoverCloseTimer = setTimeout(closeLang, 150);
+  });
+
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (langDd.classList.contains("show")) closeLang(); else openLang();
+  });
+  document.addEventListener("click", function (e) {
+    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
+  });
+
+  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
+  var items = langDd.querySelectorAll(".lang-item");
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      if (langLabel) langLabel.innerHTML = this.innerHTML;
+      closeLang();
+    });
+  }
+})();
+</script>
+</body>
+</html>

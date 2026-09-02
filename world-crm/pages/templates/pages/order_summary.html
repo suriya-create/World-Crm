@@ -1,0 +1,1566 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Summary – World CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#f9fafb;color:#1a1a2e;font-size:15px;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font-family:'Inter',sans-serif;cursor:pointer;border:none;outline:none}
+input,select{font-family:'Inter',sans-serif;outline:none}
+svg{display:block;flex-shrink:0}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* NAV */
+.mainnav{display:flex;align-items:center;padding:0 40px;height:64px;background:#fff;border-bottom:1px solid #e2e5ec;position:sticky;top:0;z-index:400}
+.crm-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.crm-txt{display:flex;flex-direction:column;line-height:1}
+.crm-txt .z{font-size:11px;color:#8a8f9c;font-weight:500;letter-spacing:.4px}
+.crm-txt .c{font-size:22px;font-weight:900;color:#111;letter-spacing:-.6px}
+.nav-right{display:flex;align-items:center;gap:8px;font-size:13px;color:#1e8e3e;font-weight:600;margin-left:auto}
+.nav-right svg{width:16px;height:16px;stroke:#1e8e3e;stroke-width:2;fill:none}
+
+/* HERO */
+.order-hero{background:#fff;border-bottom:1px solid #e2e5ec;padding:40px 40px 36px}
+.hero-inner{max-width:1200px;margin:0 auto}
+.hero-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.hero-breadcrumb span,.hero-breadcrumb a{font-size:12.5px;color:#8a8f9c;font-weight:500}
+.hero-breadcrumb a{cursor:pointer}
+.hero-breadcrumb a:hover{color:#1a6fd4;text-decoration:underline}
+.hero-breadcrumb svg{width:12px;height:12px;stroke:#b3b8c4;stroke-width:2;fill:none}
+.hero-breadcrumb .current{color:#1a1a2e;font-weight:600}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#eef3ff;border:1px solid #cfe0ff;border-radius:20px;padding:6px 16px;font-size:12px;font-weight:700;color:#1a6fd4;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.hero-badge svg{width:13px;height:13px;stroke:#1a6fd4;stroke-width:2;fill:none}
+.hero-title{font-size:34px;font-weight:900;color:#0d1b3e;letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
+.hero-title span{color:#e05c00}
+.hero-desc{font-size:15px;color:#63697a;line-height:1.65;max-width:500px;margin-bottom:24px}
+.hero-tags{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.htag{display:flex;align-items:center;gap:8px;font-size:13px;color:#454a58;font-weight:500}
+.htag-dot{width:22px;height:22px;border-radius:50%;background:#eef3ff;border:1.5px solid #cfe0ff;display:flex;align-items:center;justify-content:center}
+.htag-dot svg{width:10px;height:10px;stroke:#1a6fd4;stroke-width:2.5;fill:none}
+.hero-plan-box{background:#f7f9fd;border:1px solid #e2e5ec;border-radius:14px;padding:24px 26px;min-width:240px;flex-shrink:0}
+.hpb-label{font-size:11px;font-weight:700;color:#8a8f9c;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.hpb-name{font-size:21px;font-weight:800;color:#0d1b3e;margin-bottom:4px}
+.hpb-billing{font-size:12px;color:#8a8f9c;margin-bottom:16px}
+.hpb-price{font-size:38px;font-weight:900;color:#1a6fd4;letter-spacing:-1.5px;line-height:1}
+.hpb-price sup{font-size:18px;font-weight:700;vertical-align:top;margin-top:6px;display:inline-block}
+.hpb-per{font-size:12px;color:#8a8f9c;margin-top:6px}
+.hpb-users{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#eef3ff;border-radius:18px;padding:6px 14px;font-size:12.5px;font-weight:700;color:#1a6fd4}
+.hpb-users svg{width:13px;height:13px;stroke:#1a6fd4;stroke-width:2;fill:none}
+
+/* LAYOUT */
+.page-outer{max-width:1200px;margin:0 auto;padding:36px 40px 80px}
+.order-grid{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start}
+
+/* SECTION CARDS */
+.sec-card{background:#fff;border-radius:12px;border:1px solid #e2e5ec;overflow:hidden;margin-bottom:20px}
+.sec-card-head{padding:20px 28px;border-bottom:1px solid #eef0f5;display:flex;align-items:center;justify-content:space-between}
+.sch-left{display:flex;align-items:center;gap:14px}
+.sch-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sch-ico svg{width:21px;height:21px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sch-ico.blue{background:#eef3ff}.sch-ico.blue svg{stroke:#1a6fd4}
+.sch-ico.orange{background:#fff4ec}.sch-ico.orange svg{stroke:#e05c00}
+.sch-ico.green{background:#e8f5ea}.sch-ico.green svg{stroke:#1e8e3e}
+.sch-title{font-size:16px;font-weight:800;color:#0d1b3e}
+.sch-sub{font-size:12px;color:#8a8f9c;margin-top:2px}
+.edit-btn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1a6fd4;background:#eef3ff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer}
+.edit-btn:hover{background:#dce8ff}
+.edit-btn svg{width:13px;height:13px;stroke:#1a6fd4;stroke-width:2;fill:none}
+
+/* PLAN DISPLAY */
+.plan-display{padding:22px 28px;border-bottom:1px solid #f2f3f8;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pd-left{display:flex;align-items:center;gap:16px}
+.pd-icon{width:52px;height:52px;border-radius:12px;background:#1a6fd4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pd-icon svg{width:26px;height:26px;stroke:#fff;stroke-width:1.8;fill:none}
+.pd-name{font-size:19px;font-weight:800;color:#0d1b3e;line-height:1.1}
+.pd-tag{font-size:12.5px;color:#8a8f9c;margin-top:3px;display:flex;align-items:center;gap:6px}
+.pd-tag-dot{width:6px;height:6px;border-radius:50%;background:#1e8e3e;display:inline-block}
+.pd-right{text-align:right}
+.pd-price{font-size:30px;font-weight:900;color:#0d1b3e;letter-spacing:-1px}
+.pd-price sup{font-size:15px;font-weight:700;vertical-align:top;margin-top:5px;display:inline-block}
+.pd-per{font-size:12px;color:#8a8f9c;margin-top:3px}
+.pd-badge{display:inline-block;background:#e05c00;color:#fff;font-size:10.5px;font-weight:800;padding:4px 12px;border-radius:10px;letter-spacing:.5px;margin-top:6px}
+
+/* LINE ITEMS */
+.line-item{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 28px;border-bottom:1px solid #f2f3f8;gap:16px}
+.line-item:last-child{border-bottom:none}
+.li-left{display:flex;align-items:flex-start;gap:14px;flex:1}
+.li-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.li-ico svg{width:18px;height:18px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.li-name{font-size:14px;font-weight:700;color:#0d1b3e}
+.li-desc{font-size:12px;color:#8a8f9c;margin-top:3px;line-height:1.5}
+.li-right{text-align:right;flex-shrink:0}
+.li-amt{font-size:16px;font-weight:800;color:#0d1b3e}
+.li-per{font-size:11px;color:#a4a9b6;margin-top:2px}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:22px 28px}
+.feat-item{display:flex;align-items:flex-start;gap:11px}
+.feat-check{width:22px;height:22px;border-radius:50%;background:#e8f5ea;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.feat-check svg{width:11px;height:11px;stroke:#1e8e3e;stroke-width:3;fill:none}
+.feat-text{font-size:13.5px;color:#3c4150;line-height:1.4;font-weight:500}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px 28px}
+.fg-full{grid-column:1/-1}
+.field-wrap{display:flex;flex-direction:column;gap:6px}
+.field-label{font-size:12px;font-weight:700;color:#5a5f6d;letter-spacing:.3px;text-transform:uppercase}
+.field-input{height:46px;padding:0 16px;border:1.5px solid #d7dbe6;border-radius:8px;font-size:14.5px;color:#1a1a2e;background:#fff;appearance:none;-webkit-appearance:none}
+.field-input:focus{border-color:#1a6fd4}
+.field-input.sel{padding-right:36px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='9'%3E%3Cpath d='M1 1l5.5 6L12 1' stroke='%238a8f9c' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* PAYMENT */
+.pay-section-inner{padding:24px 28px}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.pay-opt{border:1.5px solid #d7dbe6;border-radius:10px;padding:16px 14px;text-align:center;cursor:pointer;user-select:none;position:relative}
+.pay-opt:hover{border-color:#1a6fd4}
+.pay-opt.sel{border-color:#1a6fd4;background:#eef3ff}
+.pay-opt.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;color:#1a6fd4}
+.pay-ico{width:44px;height:32px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.pay-ico svg{width:36px;height:26px;stroke:#1a6fd4;stroke-width:1.6;fill:none}
+.pay-opt-name{font-size:13px;font-weight:700;color:#0d1b3e}
+.pay-opt-sub{font-size:11px;color:#8a8f9c;margin-top:3px}
+.method-form{display:none}
+.method-form.show{display:block}
+.method-form .form-grid{padding:0;margin-top:16px}
+.upi-hint,.bank-hint{font-size:12px;color:#8a8f9c;margin-top:8px}
+
+/* RIGHT SIDEBAR */
+.sticky-panel{position:sticky;top:80px}
+.payment-card{background:#fff;border-radius:12px;border:1px solid #e2e5ec;overflow:hidden}
+.pc-head{background:#0d1b3e;padding:24px 26px 20px}
+.pc-head h3{font-size:16px;font-weight:800;color:#fff;margin-bottom:5px}
+.pc-head p{font-size:12.5px;color:#b9c2d6}
+.pc-body{padding:22px 26px}
+.pc-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f2f3f8}
+.pc-row:last-of-type{border-bottom:none}
+.pc-label{font-size:13.5px;color:#63697a}
+.pc-val{font-size:14px;font-weight:700;color:#0d1b3e}
+.pc-divider{height:1px;background:#e4e7f0;margin:16px 0}
+.pc-total-label{font-size:13px;color:#8a8f9c;text-align:center;margin-bottom:8px}
+.pc-total{font-size:42px;font-weight:900;color:#1a6fd4;text-align:center;letter-spacing:-1.5px;line-height:1}
+.pc-total sup{font-size:20px;font-weight:700;vertical-align:top;margin-top:8px;display:inline-block}
+.pc-save-badge{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.pc-save-inner{background:#e8f5ea;color:#1e8e3e;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:16px;display:inline-flex;align-items:center;gap:6px}
+.pc-save-inner svg{width:13px;height:13px;stroke:#1e8e3e;stroke-width:2;fill:none}
+.pc-tax{font-size:11.5px;color:#a4a9b6;text-align:center;margin:10px 0 20px;line-height:1.55}
+.pay-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:16px;background:#e42527;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;line-height:1}
+.pay-btn:hover{background:#c41f21}
+.pay-btn:disabled{opacity:.7;cursor:not-allowed}
+.pay-btn svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;flex-shrink:0}
+.pay-btn span{display:inline-flex;align-items:center;line-height:1}
+.pay-security{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12px;color:#8a8f9c;font-weight:500}
+.pay-security svg{width:14px;height:14px;stroke:#8a8f9c;stroke-width:2;fill:none}
+.trial-link{display:block;text-align:center;font-size:13px;color:#1a6fd4;font-weight:600;margin-top:14px;padding:10px;border-radius:8px}
+.trial-link:hover{background:#f0f5ff}
+
+/* TRUST */
+.trust-block{margin-top:18px}
+.trust-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-radius:10px;margin-bottom:9px;border:1px solid #e2e5ec}
+.ti-ico{width:34px;height:34px;border-radius:8px;background:#eef3ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ti-ico svg{width:17px;height:17px;stroke:#1a6fd4;stroke-width:2;fill:none}
+.ti-text{font-size:12.5px;color:#3c4150;font-weight:500;line-height:1.4}
+.ti-text strong{display:block;font-size:13px;font-weight:700;color:#0d1b3e;margin-bottom:1px}
+.cert-mini-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.cert-mini{width:46px;height:46px;border-radius:50%;border:1.5px solid #d7dbe6;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fff}
+.cert-mini .cm-t{font-size:6px;font-weight:800;color:#b8983a;line-height:1.2;text-align:center}
+.cert-mini .cm-s{font-size:4.5px;color:#8a8f9c;line-height:1.3;text-align:center}
+
+/* SPINNER */
+.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+
+/* SUCCESS MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,27,62,.55);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:48px 40px;text-align:center;max-width:480px;width:100%}
+.modal-check{width:80px;height:80px;border-radius:50%;background:#1e8e3e;display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.modal-check svg{width:40px;height:40px;stroke:#fff;stroke-width:2.5;fill:none}
+.modal-box h2{font-size:26px;font-weight:900;color:#0d1b3e;letter-spacing:-.5px;margin-bottom:10px}
+.modal-box .modal-plan{font-size:15px;color:#63697a;margin-bottom:14px}
+.modal-box .modal-amt{font-size:40px;font-weight:900;color:#1a6fd4;letter-spacing:-1.5px;margin-bottom:8px}
+.modal-box p{font-size:14.5px;color:#63697a;line-height:1.7;margin-bottom:28px}
+.modal-btn{display:inline-flex;align-items:center;gap:9px;padding:14px 32px;background:#1a6fd4;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.4px}
+.modal-btn:hover{background:#155aad}
+
+@media(max-width:960px){.order-grid{grid-template-columns:1fr}.sticky-panel{position:static}.pay-methods{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.form-grid{grid-template-columns:1fr;padding:18px 20px}.sec-card-head,.line-item{padding-left:20px;padding-right:20px}.feat-grid{grid-template-columns:1fr;padding:18px 20px}.order-hero{padding:28px 20px 26px}.page-outer{padding:22px 16px 60px}.hero-top{flex-direction:column}.hero-plan-box{width:100%}.nav-steps{display:none}.pay-methods{grid-template-columns:1fr}}
+/* ── TOP UTILITY BAR (shared across pages) ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  padding: 12px 35px;
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top-bar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.top-bar-spelled {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  line-height: 1;
+}
+.top-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+.top-bar-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #010101;
+  text-decoration: none;
+}
+.top-bar-links li a i {
+  font-size: 11px;
+  margin-left: 3px;
+  color: #111;
+}
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.top-bar-icon {
+  color: #444;
+  font-size: 17px;
+  cursor: pointer;
+}
+.top-bar-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.top-bar-lang-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 38px;
+      right: 0;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      z-index: 500;
+      padding: 14px;
+      gap: 24px;
+      width: 460px;
+    }
+
+    .lang-dropdown.show {
+      display: flex;
+    }
+
+    .lang-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-item {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #2a2e3d;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-item {
+      font-family: 'Inter', "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", -apple-system, sans-serif;
+    }
+
+    .lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+    }
+
+    i.lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #6b7280;
+      box-shadow: none;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .lang-item:hover {
+      background: #f5f6fb;
+    }
+
+.search-panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,20,30,.35);
+      z-index: 400;
+      display: none;
+    }
+
+    .search-panel-overlay.show {
+      display: block;
+    }
+
+    .search-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid #e6e8f0;
+      box-shadow: 0 14px 32px rgba(20,20,40,.12);
+      padding: 20px 35px;
+      z-index: 401;
+      display: none;
+    }
+
+    .search-panel.show {
+      display: block;
+    }
+
+    .search-panel-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-panel-input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #d8dae6;
+      border-radius: 10px;
+      padding: 0 46px 0 18px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .search-panel-input:focus {
+      border-color: #4f46e5;
+    }
+
+    .search-panel-inner i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9aa0b4;
+    }
+
+
+.top-bar-account-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border: 1px solid rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+
+    .top-bar-account-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .account-dropdown {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      overflow: hidden;
+      z-index: 500;
+      text-align: left;
+    }
+
+    .account-dropdown.show {
+      display: block;
+    }
+
+    .account-dropdown-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #eef0f7;
+    }
+
+    .account-dropdown-head img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .account-dropdown-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1b1f2b;
+    }
+
+    .account-dropdown-sub {
+      font-size: 11.5px;
+      color: #7a8091;
+      margin-top: 2px;
+    }
+
+    .account-dropdown-link {
+      display: block;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a3f52;
+      border-bottom: 1px solid #eef0f7;
+      text-decoration: none;
+    }
+
+    .account-dropdown-link:last-child {
+      border-bottom: none;
+    }
+
+    .account-dropdown-link:hover {
+      background: #f5f6fb;
+    }
+
+    .account-dropdown-link.signout {
+      color: #d5382a;
+    }
+
+    .top-bar-signin {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e53935;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .top-bar-links,
+  .top-bar-lang {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MAIN NAVIGATION (shared across pages)
+   ============================================================ */
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.main-nav.scrolled {
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+.main-nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+}
+.main-nav .logo-svg {
+  width: 40px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+}
+.main-nav .logo-label {
+  line-height: 1;
+  margin-left: 8px;
+}
+.main-nav .logo-world {
+  font-size: 18px;
+  color: #111;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: block;
+}
+.main-nav .logo-crm {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.3px;
+  display: block;
+}
+.main-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.main-nav .nav-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  padding: 8px 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.main-nav .nav-links li a .chev {
+  font-size: 12px;
+  color: #111;
+}
+.main-nav .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.main-nav .btn-zia {
+  background: #fff;
+  border: 1.5px solid #c084fc;
+  color: #7c3aed;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .main-nav .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .main-nav { padding: 0 20px; height: 60px; }
+}
+/* NAV DROPDOWNS — hover open, World style */
+.main-nav .nav-item { position: relative; }
+.main-nav .nav-item > a {
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-nav .nav-item.has-drop > a .chev i {
+  transition: transform .2s ease;
+  display: inline-block;
+}
+.main-nav .nav-item.has-drop:hover > a .chev i {
+  transform: rotate(180deg);
+}
+.main-nav .nav-item.has-drop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+}
+.main-nav .nav-drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 560px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 5px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px 20px 16px;
+  display: none;
+  gap: 0;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 500;
+  pointer-events: none;
+}
+.main-nav .nav-drop::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-top: 1px solid #e4e4e4;
+  border-left: 1px solid #e4e4e4;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 20px;
+}
+.main-nav .nav-item.has-drop:hover .nav-drop {
+  display: flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+.main-nav .nd-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 160px;
+  flex: 1;
+  padding-right: 16px;
+}
+.main-nav .nd-col:last-child { padding-right: 0; }
+.main-nav .nd-col + .nd-col {
+  border-left: 1px solid #f0f0f0;
+  padding-left: 16px;
+}
+.main-nav .nd-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: black;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.main-nav .nd-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d2d2d;
+  padding: 7px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.main-nav .nd-link i {
+  font-size: 13px;
+  color: black;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.main-nav .nd-link:hover {
+  background: #f0f5ff;
+  color: #226DB4;
+}
+@media (max-width: 420px) {
+  .main-nav .nav-drop { min-width: 90vw; }
+}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="{% url 'home' %}" class="top-bar-logo">
+        <svg viewBox="0 0 92 46" fill="none" width="38" height="19">
+          <rect x="3" y="8" width="26" height="26" rx="8" stroke="#e53935" stroke-width="4" />
+          <rect x="23" y="8" width="26" height="26" rx="8" stroke="#43a047" stroke-width="4" />
+          <rect x="43" y="8" width="26" height="26" rx="8" stroke="#1e88e5" stroke-width="4" />
+          <rect x="63" y="8" width="26" height="26" rx="8" stroke="#fdbb2d" stroke-width="4" />
+        </svg>
+        <span class="top-bar-spelled">W&nbsp;O&nbsp;R&nbsp;L&nbsp;D</span>
+      </a>
+
+      <ul class="top-bar-links">
+        <li><a href="#">Bigin</a></li>
+        <li><a href="#">CRM Plus</a></li>
+        <li><a href="#">Desk</a></li>
+        <li><a href="#">Campaigns</a></li>
+        <li><a href="#">FSM</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">All Products <i class="fas fa-chevron-down"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="top-bar-actions">
+      <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
+      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
+      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
+    </div>
+  </div>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="{% url 'home' %}" class="logo">
+      <svg class="logo-svg" viewBox="0 0 54 36" fill="none">
+        <path
+          d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
+          stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+      </svg>
+      <div class="logo-label">
+        <span class="logo-world">World</span>
+        <span class="logo-crm">CRM</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Features -->
+      <li class="nav-item has-drop" data-drop="features">
+        <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-features">
+          <div class="nd-col">
+            <div class="nd-head">Sales</div>
+            <a href="#" class="nd-link"><i class="fas fa-funnel-dollar"></i> Pipeline Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-robot"></i> AI Predictions</a>
+            <a href="#" class="nd-link"><i class="fas fa-bolt"></i> Workflow Automation</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope"></i> Email Intelligence</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Marketing</div>
+            <a href="#" class="nd-link"><i class="fas fa-bullhorn"></i> Campaign Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-users"></i> Lead Segmentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-bar"></i> Marketing Analytics</a>
+            <a href="#" class="nd-link"><i class="fas fa-share-nodes"></i> Social Media</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-headset"></i> Customer Portal</a>
+            <a href="#" class="nd-link"><i class="fas fa-ticket"></i> Case Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-comment-dots"></i> Live Chat</a>
+            <a href="#" class="nd-link"><i class="fas fa-star"></i> Customer Satisfaction</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Pricing — no dropdown -->
+      <li class="nav-item"><a href="{% url 'pricing' %}">Pricing</a></li>
+
+      <!-- Platform -->
+      <li class="nav-item has-drop" data-drop="platform">
+        <a href="#">Platform <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-platform">
+          <div class="nd-col">
+            <div class="nd-head">Build & Extend</div>
+            <a href="#" class="nd-link"><i class="fas fa-code"></i> Developer APIs</a>
+            <a href="#" class="nd-link"><i class="fas fa-puzzle-piece"></i> Custom Modules</a>
+            <a href="#" class="nd-link"><i class="fas fa-palette"></i> Canvas Design Studio</a>
+            <a href="#" class="nd-link"><i class="fas fa-plug"></i> Marketplace</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Intelligence</div>
+            <a href="#" class="nd-link"><i class="fas fa-wand-magic-sparkles"></i> Zia AI</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-line"></i> Analytics & BI</a>
+            <a href="#" class="nd-link"><i class="fas fa-shield-halved"></i> Security & Compliance</a>
+            <a href="#" class="nd-link"><i class="fas fa-mobile-screen"></i> Mobile CRM</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Customers -->
+      <li class="nav-item has-drop" data-drop="customers">
+        <a href="#">Customers <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-customers">
+          <div class="nd-col">
+            <div class="nd-head">Success Stories</div>
+            <a href="#" class="nd-link"><i class="fas fa-building"></i> Enterprise Case Studies</a>
+            <a href="#" class="nd-link"><i class="fas fa-store"></i> SMB Success Stories</a>
+            <a href="#" class="nd-link"><i class="fas fa-globe"></i> Global Customers</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Community</div>
+            <a href="#" class="nd-link"><i class="fas fa-comments"></i> Customer Forum</a>
+            <a href="#" class="nd-link"><i class="fas fa-trophy"></i> Awards & Recognition</a>
+            <a href="#" class="nd-link"><i class="fas fa-handshake"></i> Partner Network</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Resources -->
+      <li class="nav-item has-drop" data-drop="resources">
+        <a href="#">Resources <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-resources">
+          <div class="nd-col">
+            <div class="nd-head">Learn</div>
+            <a href="#" class="nd-link"><i class="fas fa-book"></i> Documentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-graduation-cap"></i> Training & Certification</a>
+            <a href="#" class="nd-link"><i class="fas fa-video"></i> Webinars</a>
+            <a href="#" class="nd-link"><i class="fas fa-rss"></i> Blog</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-circle-question"></i> Help Center</a>
+            <a href="#" class="nd-link"><i class="fas fa-user-tie"></i> Find a Partner</a>
+            <a href="#" class="nd-link"><i class="fas fa-file-alt"></i> Release Notes</a>
+            <a href="#" class="nd-link"><i class="fas fa-calculator"></i> ROI Calculator</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Free Tools -->
+      <li class="nav-item has-drop" data-drop="freetools">
+        <a href="#">Free Tools <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-freetools">
+          <div class="nd-col">
+            <div class="nd-head">Free Tools</div>
+            <a href="#" class="nd-link"><i class="fas fa-gift"></i> Free CRM</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope-open-text"></i> Email Templates</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-pie"></i> Sales Forecasting</a>
+            <a href="#" class="nd-link"><i class="fas fa-dollar-sign"></i> Price Quote Tool</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-zia">Ask Zia ✦</button>
+    </div>
+  </nav>
+
+<!-- HERO -->
+<div class="order-hero">
+  <div class="hero-inner">
+    <div class="hero-breadcrumb">
+      <a href="{% url 'home' %}">World CRM</a>
+      <svg viewBox="0 0 8 12"><path d="M1 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="{% url 'pricing' %}">Pricing</a>
+      <svg viewBox="0 0 8 12"><path d="M1 1l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="current">Order Summary</span>
+    </div>
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge"><svg viewBox="0 0 14 14"><path d="M7 1l6 3v5c0 3-6 4.5-6 4.5S1 12 1 9V4l6-3z"/></svg>WORLD CRM LICENSE</div>
+        <h1 class="hero-title">Your CRM <span>Estimate</span><br>is Ready</h1>
+        <p class="hero-desc">Review your selected plan, add-ons, and pricing below. Complete your details to activate your World CRM subscription.</p>
+        <div class="hero-tags">
+          <div class="htag"><div class="htag-dot"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2"/></svg></div>15-day free trial included</div>
+          <div class="htag"><div class="htag-dot"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2"/></svg></div>Cancel anytime</div>
+          <div class="htag"><div class="htag-dot"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2"/></svg></div>30-day money-back</div>
+        </div>
+      </div>
+      <div class="hero-plan-box">
+        <div class="hpb-label">Selected Plan</div>
+        <div class="hpb-name" id="heroPlanName">World CRM Standard</div>
+        <div class="hpb-billing" id="heroBilling">Billed annually</div>
+        <div class="hpb-price"><sup>₹</sup><span id="heroPricePerUser">800</span></div>
+        <div class="hpb-per">per user / month</div>
+        <div class="hpb-users">
+          <svg viewBox="0 0 16 16"><circle cx="6" cy="5" r="3"/><path d="M1 14c0-4 2.3-6 5-6"/><circle cx="12" cy="7" r="2.5"/><path d="M9 14c0-3 1.3-5 3-5s3 2 3 5"/></svg>
+          <span id="heroUsers">0 users</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-outer">
+  <div class="order-grid">
+
+    <!-- LEFT -->
+    <div>
+
+      <!-- PLAN DETAILS -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <div class="sch-left">
+            <div class="sch-ico blue"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 .5-.05.98-.15 1.44H19a3 3 0 010 6H5a3 3 0 010-6h.15A7.02 7.02 0 015 9a7 7 0 017-7z"/></svg></div>
+            <div><div class="sch-title">Plan Details</div><div class="sch-sub">Your selected World CRM subscription</div></div>
+          </div>
+          <button class="edit-btn" onclick="goToConfigure()"><svg viewBox="0 0 14 14"><path d="M2 9.5V12h2.5L12 4.5 9.5 2 2 9.5z"/></svg>Edit</button>
+        </div>
+        <div class="plan-display">
+          <div class="pd-left">
+            <div class="pd-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 .5-.05.98-.15 1.44H19a3 3 0 010 6H5a3 3 0 010-6h.15A7.02 7.02 0 015 9a7 7 0 017-7z" stroke="#fff"/></svg></div>
+            <div>
+              <div class="pd-name" id="planDisplayName">World CRM Standard</div>
+              <div class="pd-tag"><span class="pd-tag-dot"></span><span id="planDisplayTag">Beginner-friendly · Billed annually</span></div>
+              <div class="pd-badge" id="planBadge" style="display:none">Most Popular</div>
+            </div>
+          </div>
+          <div class="pd-right">
+            <div class="pd-price"><sup>₹</sup><span id="planDisplayPrice">800</span></div>
+            <div class="pd-per">per user / month</div>
+          </div>
+        </div>
+        <div class="line-item">
+          <div class="li-left">
+            <div class="li-ico" style="background:#eef3ff"><svg viewBox="0 0 24 24" stroke="#1a6fd4"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-4 2.7-6 6-6h6c3.3 0 6 2 6 6"/></svg></div>
+            <div><div class="li-name" id="liLicenseName">CRM License — 0 users</div><div class="li-desc" id="liLicenseDesc">₹0 × 0 users × 12 months</div></div>
+          </div>
+          <div class="li-right"><div class="li-amt" id="liLicenseAmt">₹0</div><div class="li-per" id="liLicensePer">per annum</div></div>
+        </div>
+        <div class="line-item" id="liTeamRow" style="display:none">
+          <div class="li-left">
+            <div class="li-ico" style="background:#fff4ec"><svg viewBox="0 0 24 24" stroke="#e05c00"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+            <div><div class="li-name">Team Users Add-on</div><div class="li-desc" id="liTeamDesc">Collaborate across departments</div></div>
+          </div>
+          <div class="li-right"><div class="li-amt" id="liTeamAmt">₹0</div><div class="li-per">included</div></div>
+        </div>
+        <div class="line-item" id="liSupportRow" style="display:none">
+          <div class="li-left">
+            <div class="li-ico" style="background:#fff4ec"><svg viewBox="0 0 24 24" stroke="#e05c00"><path d="M3 11a9 9 0 1018 0"/><rect x="2" y="11" width="4" height="6" rx="2"/><rect x="18" y="11" width="4" height="6" rx="2"/></svg></div>
+            <div><div class="li-name" id="liSupportName">Support Add-on</div><div class="li-desc">Priority phone &amp; email support</div></div>
+          </div>
+          <div class="li-right"><div class="li-amt" id="liSupportAmt">₹0</div><div class="li-per">included</div></div>
+        </div>
+        <div class="line-item" id="liStorageRow" style="display:none">
+          <div class="li-left">
+            <div class="li-ico" style="background:#e8f5ea"><svg viewBox="0 0 24 24" stroke="#1e8e3e"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <div><div class="li-name">Extra Data Storage</div><div class="li-desc">Additional cloud storage allocation</div></div>
+          </div>
+          <div class="li-right"><div class="li-amt" id="liStorageAmt">₹0</div><div class="li-per">included</div></div>
+        </div>
+        <div class="line-item" id="liBackupRow" style="display:none">
+          <div class="li-left">
+            <div class="li-ico" style="background:#e8f5ea"><svg viewBox="0 0 24 24" stroke="#1e8e3e"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9L12 3z"/></svg></div>
+            <div><div class="li-name">Daily Data Backup</div><div class="li-desc">Automated backups · 30-day retention</div></div>
+          </div>
+          <div class="li-right"><div class="li-amt" id="liBackupAmt">₹0</div><div class="li-per">included</div></div>
+        </div>
+      </div>
+
+      <!-- WHAT'S INCLUDED -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <div class="sch-left">
+            <div class="sch-ico green"><svg viewBox="0 0 24 24" stroke="#1e8e3e"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+            <div><div class="sch-title">What's Included</div><div class="sch-sub">Key features available in your selected plan</div></div>
+          </div>
+        </div>
+        <div class="feat-grid" id="featGrid"></div>
+      </div>
+
+      <!-- BILLING INFO -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <div class="sch-left">
+            <div class="sch-ico orange"><svg viewBox="0 0 24 24" stroke="#e05c00"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div><div class="sch-title">Billing Information</div><div class="sch-sub">Your account and contact details</div></div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field-wrap"><label class="field-label">First Name *</label><input type="text" class="field-input" id="billFirstName" placeholder="Enter first name"></div>
+          <div class="field-wrap"><label class="field-label">Last Name *</label><input type="text" class="field-input" id="billLastName" placeholder="Enter last name"></div>
+          <div class="field-wrap"><label class="field-label">Work Email *</label><input type="email" class="field-input" id="billWorkEmail" placeholder="you@company.com"></div>
+          <div class="field-wrap"><label class="field-label">Company Name *</label><input type="text" class="field-input" id="billCompanyName" placeholder="Your organisation"></div>
+          <div class="field-wrap"><label class="field-label">Country *</label><select class="field-input sel" id="billCountry"><option>India</option><option>United States</option><option>United Kingdom</option><option>Australia</option><option>Singapore</option><option>Canada</option><option>UAE</option><option>Germany</option></select></div>
+          <div class="field-wrap"><label class="field-label">GST / Tax Number</label><input type="text" class="field-input" id="billGst" placeholder="22AAAAA0000A1Z5 (optional)"></div>
+          <div class="field-wrap fg-full"><label class="field-label">Billing Address</label><input type="text" class="field-input" id="billAddress" placeholder="Street address, city, state, PIN"></div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <div class="sch-left">
+            <div class="sch-ico blue"><svg viewBox="0 0 24 24" stroke="#1a6fd4"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+            <div><div class="sch-title">Payment Method</div><div class="sch-sub">All transactions are encrypted &amp; secure</div></div>
+          </div>
+        </div>
+        <div class="pay-section-inner">
+          <div class="pay-methods">
+            <div class="pay-opt sel" id="optCard" onclick="selPay('card')">
+              <div class="pay-ico"><svg viewBox="0 0 36 26"><rect x="1" y="1" width="34" height="24" rx="3"/><line x1="1" y1="9" x2="35" y2="9"/><rect x="4" y="14" width="8" height="4" rx="1"/></svg></div>
+              <div class="pay-opt-name">Credit / Debit Card</div>
+              <div class="pay-opt-sub">Visa, Mastercard, Amex</div>
+            </div>
+            <div class="pay-opt" id="optUpi" onclick="selPay('upi')">
+              <div class="pay-ico"><svg viewBox="0 0 36 26"><rect x="1" y="1" width="34" height="24" rx="3" fill="none"/><text x="18" y="17" text-anchor="middle" font-size="11" font-weight="800" fill="#1a6fd4" stroke="none" style="font-family:Inter,sans-serif">UPI</text></svg></div>
+              <div class="pay-opt-name">UPI</div>
+              <div class="pay-opt-sub">GPay, PhonePe, BHIM</div>
+            </div>
+            <div class="pay-opt" id="optBank" onclick="selPay('bank')">
+              <div class="pay-ico"><svg viewBox="0 0 36 26" fill="none"><path d="M3 12L18 2 33 12M5 12v10M31 12v10M1 22h34M10 12v10M18 12v10M26 12v10" stroke="#1a6fd4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="pay-opt-name">Net Banking</div>
+              <div class="pay-opt-sub">All major banks</div>
+            </div>
+          </div>
+
+          <!-- CARD FORM -->
+          <div class="method-form show" id="cardForm">
+            <div class="form-grid" style="padding:0">
+              <div class="field-wrap fg-full"><label class="field-label">Card Number *</label><input type="text" class="field-input" id="cardNumberInput" placeholder="1234  5678  9012  3456" maxlength="22"></div>
+              <div class="field-wrap"><label class="field-label">Expiry Date *</label><input type="text" class="field-input" id="cardExpiryInput" placeholder="MM / YY" maxlength="7"></div>
+              <div class="field-wrap"><label class="field-label">CVV *</label><input type="text" class="field-input" id="cardCvvInput" placeholder="•••" maxlength="4"></div>
+              <div class="field-wrap fg-full"><label class="field-label">Cardholder Name *</label><input type="text" class="field-input" id="cardNameInput" placeholder="Name as on card"></div>
+            </div>
+          </div>
+
+          <!-- UPI FORM -->
+          <div class="method-form" id="upiForm">
+            <div class="form-grid" style="padding:0">
+              <div class="field-wrap fg-full">
+                <label class="field-label">UPI ID *</label>
+                <input type="text" class="field-input" id="upiIdInput" placeholder="yourname@upi">
+              </div>
+            </div>
+            <div class="upi-hint">You'll receive a payment request on your UPI app. Approve it to complete checkout.</div>
+          </div>
+
+          <!-- NET BANKING FORM -->
+          <div class="method-form" id="bankForm">
+            <div class="form-grid" style="padding:0">
+              <div class="field-wrap fg-full">
+                <label class="field-label">Select Your Bank *</label>
+                <select class="field-input sel" id="bankSelect">
+                  <option value="">Choose bank</option>
+                  <option>State Bank of India</option>
+                  <option>HDFC Bank</option>
+                  <option>ICICI Bank</option>
+                  <option>Axis Bank</option>
+                  <option>Kotak Mahindra Bank</option>
+                  <option>Punjab National Bank</option>
+                  <option>Bank of Baroda</option>
+                  <option>Yes Bank</option>
+                </select>
+              </div>
+            </div>
+            <div class="bank-hint">You'll be redirected to your bank's secure login page to complete payment.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sticky-panel">
+      <div class="payment-card">
+        <div class="pc-head"><h3>Payment Summary</h3><p>Final breakdown of your order</p></div>
+        <div class="pc-body">
+          <div class="pc-row"><span class="pc-label">Plan subtotal</span><span class="pc-val" id="pcSubtotal">₹0</span></div>
+          <div class="pc-row" id="pcAddonsRow" style="display:none"><span class="pc-label">Add-ons</span><span class="pc-val" id="pcAddons">₹0</span></div>
+          <div class="pc-row"><span class="pc-label">GST (18%)</span><span class="pc-val" id="pcTax">₹0</span></div>
+          <div class="pc-divider"></div>
+          <div class="pc-total-label" id="pcPeriodLabel">Total payable per annum</div>
+          <div class="pc-total"><sup>₹</sup><span id="pcTotal">0</span></div>
+          <div class="pc-save-badge" id="pcSaving" style="display:none">
+            <span class="pc-save-inner"><svg viewBox="0 0 14 14"><polyline points="1,7 5,11 13,3"/></svg>You save <span id="pcSaveAmt">₹0</span> vs monthly</span>
+          </div>
+          <div class="pc-tax">Local taxes (GST) included above.<br>Invoice will be sent to your email.</div>
+          <button class="pay-btn" id="payBtn" onclick="processPay()">
+            <svg viewBox="0 0 20 20"><rect x="1" y="3" width="18" height="14" rx="2"/><line x1="1" y1="8" x2="19" y2="8"/></svg>
+            <span>PAY NOW</span>
+          </button>
+          <div class="pay-security">
+            <svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>
+            256-bit SSL · PCI-DSS Certified
+          </div>
+          <a class="trial-link" href="#">Start 15-day free trial instead →</a>
+        </div>
+      </div>
+
+      <div class="trust-block">
+        <div class="trust-item"><div class="ti-ico"><svg viewBox="0 0 18 18"><path d="M9 1l7 3.5v6c0 4.5-7 7-7 7s-7-2.5-7-7V4.5L9 1z"/><path d="M5.5 9l2.5 2.5 4.5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ti-text"><strong>30-Day Money-Back Guarantee</strong>Full refund, no questions asked</div></div>
+        <div class="trust-item"><div class="ti-ico"><svg viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="3"/><path d="M6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ti-text"><strong>Cancel Anytime</strong>No lock-in, no cancellation fees</div></div>
+        <div class="trust-item"><div class="ti-ico"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="ti-text"><strong>99.9% Uptime SLA</strong>Enterprise-grade reliability</div></div>
+        <div class="trust-item"><div class="ti-ico"><svg viewBox="0 0 18 18"><path d="M9 1C5.1 1 2 4.1 2 8c0 1.6.5 3.1 1.4 4.3L2 17l4.7-1.4C7.9 16.5 8.5 17 9 17c3.9 0 7-3.1 7-7S12.9 1 9 1z"/></svg></div><div class="ti-text"><strong>24×7 Expert Support</strong>Phone, email &amp; live chat</div></div>
+        <div class="cert-mini-row">
+          <div class="cert-mini"><span class="cm-t">bsi.</span><span class="cm-s">ISO 27001</span></div>
+          <div class="cert-mini"><span class="cm-t">bsi.</span><span class="cm-s">ISO 27017</span></div>
+          <div class="cert-mini" style="background:#1a3a70;border-color:#1a6fd4"><span class="cm-t" style="color:#fff;font-size:7px">AICPA</span><span class="cm-s" style="color:#cfd6e6">SOC</span></div>
+          <div class="cert-mini" style="background:#002fa0;border-color:#003fd4"><span class="cm-t" style="color:#fdd835;font-size:7px">GDPR</span></div>
+          <div class="cert-mini" style="background:#2a5a80;border-color:#4a8ab0"><span class="cm-t" style="color:#90caf9;font-size:7px">HIPAA</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-check"><svg viewBox="0 0 44 44"><path d="M8 22l9 9 19-18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Payment Successful! 🎉</h2>
+    <div class="modal-plan" id="modalPlanLabel">World CRM Standard · Annually</div>
+    <div class="modal-amt"><sup style="font-size:20px;vertical-align:top;margin-top:8px;display:inline-block">₹</sup><span id="modalTotal">0</span></div>
+    <p>Your World CRM subscription is now <strong>active</strong>. A confirmation email with your invoice has been sent. Your team can start using World CRM immediately.</p>
+    <button class="modal-btn" id="downloadBillBtn" onclick="downloadBill()" style="background:#fff;color:#0067ff;border:1.5px solid #0067ff;margin-bottom:10px;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0067ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m0 0-3-3m3 3 3-3M2 13h12"/></svg>
+      Download Bill (PDF)
+    </button>
+    <button class="modal-btn" onclick="window.location.replace('{% url 'dashboard' %}')">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M8 3l5 5-5 5"/></svg>
+      Back to World CRM
+    </button>
+  </div>
+</div>
+
+<script>
+function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+
+const p = new URLSearchParams(window.location.search);
+const PLAN_NAMES={standard:'World CRM Standard',professional:'World CRM Professional',enterprise:'World CRM Enterprise',ultimate:'World CRM Ultimate','bundle-starter':'Bundles Starter','bundle-enterprise':'Bundles Enterprise'};
+const PLAN_TAGS={standard:'Beginner-friendly',professional:'Automation & AI',enterprise:'Deep customisability',ultimate:'Bespoke solutions','bundle-starter':'All-in-one Starter','bundle-enterprise':'All-in-one Enterprise'};
+const PLAN_FEATS={
+  standard:['Workflows & Assignment Rules','AI Agents (Zia)','Cadences & Sequences','Reports & Dashboards','Sales Forecasting','Self-Service Kiosks','Email Parsing','Web Forms & Lead Capture'],
+  professional:['Everything in Standard','CPQ (Configure Price Quote)','Email Intelligence','Blueprint Process Automation','Widgets & Custom Views','Inventory Management','Google Ads Integration','Custom Reports (Unlimited)'],
+  enterprise:['Everything in Professional','Zia AI Sales Assistant','Journey Orchestration','Territory Management','Custom Functions & Webhooks','Customer Portals','Multi-Currency Support','Sandbox Environment'],
+  ultimate:['Everything in Enterprise','Enhanced Limits (5×)','World Analytics Advanced','Custom AI/ML Models','Data Preparation & Enrichment','Dedicated Onboarding','Migration Assistance','Priority 24×7 Support'],
+  'bundle-starter':['Sales Forecasting','Team Module','2,500 Workflow Rules','Ticket Management','5 Customer Support Channels','Unlimited Emails','1 Chatbot · 25K Bot Sessions','Unlimited Projects'],
+  'bundle-enterprise':['10 GB Data Storage','5 GB + 1 GB/user File Storage','100 Blueprints per Org','200K Visitors/Month Tracked','1 Brand · 11 Social Channels','10 Customer Service Channels','250+ Survey Templates','75+ Built-in Visualizations']
+};
+const MONTHLY_PRICES={standard:1000,professional:1700,enterprise:3000,ultimate:3200,'bundle-starter':1500,'bundle-enterprise':3500};
+
+const plan=p.get('plan')||'standard';
+const billing=p.get('billing')||'yearly';
+const estView=p.get('estView')||'yearly';
+const users=parseInt(p.get('users'))||0;
+const teamUsers=parseInt(p.get('teamUsers'))||0;
+const support=parseInt(p.get('support'))||0;
+const storage=parseInt(p.get('storage'))||0;
+const backup=parseInt(p.get('backup'))||0;
+const pricePerUser=parseInt(p.get('pricePerUser'))||0;
+const baseAmt=parseInt(p.get('baseAmt'))||0;
+const isYearly=estView==='yearly';
+const months=isYearly?12:1;
+const planLabel=PLAN_NAMES[plan]||'World CRM Standard';
+const billLabel=isYearly?'Billed annually':'Billed monthly';
+
+// Hero
+document.getElementById('heroPlanName').textContent=planLabel;
+document.getElementById('heroBilling').textContent=billLabel;
+document.getElementById('heroPricePerUser').textContent=fmt(pricePerUser);
+document.getElementById('heroUsers').textContent=users+' user'+(users!==1?'s':'');
+
+// Plan display
+document.getElementById('planDisplayName').textContent=planLabel;
+document.getElementById('planDisplayTag').textContent=(PLAN_TAGS[plan]||'')+' · '+billLabel;
+document.getElementById('planDisplayPrice').textContent=fmt(pricePerUser);
+if(plan==='enterprise')document.getElementById('planBadge').style.display='inline-block';
+
+// License line
+document.getElementById('liLicenseName').textContent='CRM License — '+users+' user'+(users!==1?'s':'');
+document.getElementById('liLicenseDesc').textContent='₹'+fmt(pricePerUser)+' × '+users+' users × '+months+' month'+(months!==1?'s':'');
+document.getElementById('liLicenseAmt').textContent='₹'+fmt(baseAmt);
+document.getElementById('liLicensePer').textContent=isYearly?'per annum':'per month';
+
+let addonsTotal=0;
+if(teamUsers>0){const a=teamUsers*200*months;addonsTotal+=a;document.getElementById('liTeamRow').style.display='flex';document.getElementById('liTeamDesc').textContent=teamUsers+' team users × ₹200 × '+months+' mo';document.getElementById('liTeamAmt').textContent='₹'+fmt(a)}
+if(support>0){const a=users*support*months;addonsTotal+=a;document.getElementById('liSupportRow').style.display='flex';document.getElementById('liSupportName').textContent=(support===500?'Premium 24×5':support===900?'Enterprise 24×7':'Support')+' Support';document.getElementById('liSupportAmt').textContent='₹'+fmt(a)}
+if(storage>0){const a=storage*months;addonsTotal+=a;document.getElementById('liStorageRow').style.display='flex';document.getElementById('liStorageAmt').textContent='₹'+fmt(a)}
+if(backup>0){const a=backup*months;addonsTotal+=a;document.getElementById('liBackupRow').style.display='flex';document.getElementById('liBackupAmt').textContent='₹'+fmt(a)}
+
+// Features
+const feats=PLAN_FEATS[plan]||PLAN_FEATS.standard;
+document.getElementById('featGrid').innerHTML=feats.map(f=>`<div class="feat-item"><div class="feat-check"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="feat-text">${f}</div></div>`).join('');
+
+// Summary
+const tax=Math.round((baseAmt+addonsTotal)*0.18);
+const grandTotal=baseAmt+addonsTotal+tax;
+const saving=isYearly?Math.max(0,(MONTHLY_PRICES[plan]||pricePerUser)*users*months-baseAmt):0;
+
+document.getElementById('pcSubtotal').textContent='₹'+fmt(baseAmt);
+if(addonsTotal>0){document.getElementById('pcAddonsRow').style.display='flex';document.getElementById('pcAddons').textContent='₹'+fmt(addonsTotal)}
+document.getElementById('pcTax').textContent='₹'+fmt(tax);
+document.getElementById('pcTotal').textContent=fmt(grandTotal);
+document.getElementById('pcPeriodLabel').textContent=isYearly?'Total payable per annum':'Total payable per month';
+if(saving>0&&isYearly){document.getElementById('pcSaving').style.display='flex';document.getElementById('pcSaveAmt').textContent='₹'+fmt(saving)}
+
+// Payment method switching (card / upi / bank)
+let currentMethod='card';
+function selPay(type){
+  currentMethod=type;
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));
+  document.querySelectorAll('.method-form').forEach(f=>f.classList.remove('show'));
+  if(type==='card'){document.getElementById('optCard').classList.add('sel');document.getElementById('cardForm').classList.add('show')}
+  if(type==='upi'){document.getElementById('optUpi').classList.add('sel');document.getElementById('upiForm').classList.add('show')}
+  if(type==='bank'){document.getElementById('optBank').classList.add('sel');document.getElementById('bankForm').classList.add('show')}
+}
+
+function getCookie(name){
+  const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+  return v ? v.pop() : '';
+}
+
+function processPay(){
+  {% if not user.is_authenticated %}
+  // Guests can view pricing/estimate freely, but need an account to actually check out.
+  alert('Please sign in or create a free account to complete your purchase — your plan and estimate will be saved.');
+  window.location.href = "{% url 'signin' %}?next=" + encodeURIComponent(window.location.pathname + window.location.search);
+  return;
+  {% endif %}
+  // basic validation per method so clicking Pay Now always gives clear feedback
+  if(currentMethod==='upi'){
+    const val=document.getElementById('upiIdInput').value.trim();
+    if(!val||!val.includes('@')){
+      alert('Please enter a valid UPI ID (e.g. yourname@upi) before proceeding.');
+      document.getElementById('upiIdInput').focus();
+      return;
+    }
+  }
+  if(currentMethod==='bank'){
+    const val=document.getElementById('bankSelect').value;
+    if(!val){
+      alert('Please select your bank before proceeding.');
+      document.getElementById('bankSelect').focus();
+      return;
+    }
+  }
+
+  // Billing information — required fields
+  const billing = {
+    first_name: document.getElementById('billFirstName').value.trim(),
+    last_name: document.getElementById('billLastName').value.trim(),
+    work_email: document.getElementById('billWorkEmail').value.trim(),
+    company_name: document.getElementById('billCompanyName').value.trim(),
+    country: document.getElementById('billCountry').value,
+    gst_tax_number: document.getElementById('billGst').value.trim(),
+    billing_address: document.getElementById('billAddress').value.trim(),
+  };
+  const requiredBilling = ['first_name','last_name','work_email','company_name','country','billing_address'];
+  for (const key of requiredBilling) {
+    if (!billing[key]) {
+      alert('Please fill in all required billing fields before proceeding.');
+      return;
+    }
+  }
+
+  const payment = { method: currentMethod };
+  if (currentMethod === 'card') {
+    payment.card_number = document.getElementById('cardNumberInput').value.trim();
+    payment.expiry_date = document.getElementById('cardExpiryInput').value.trim();
+    payment.cvv = document.getElementById('cardCvvInput').value.trim();
+    payment.cardholder_name = document.getElementById('cardNameInput').value.trim();
+    if (!payment.card_number || !payment.expiry_date || !payment.cvv || !payment.cardholder_name) {
+      alert('Please fill in all required card details before proceeding.');
+      return;
+    }
+  } else if (currentMethod === 'upi') {
+    payment.upi_id = document.getElementById('upiIdInput').value.trim();
+  } else if (currentMethod === 'bank') {
+    payment.bank = document.getElementById('bankSelect').value;
+  }
+
+  const order = {
+    plan_name: planLabel,
+    billing_cycle: isYearly ? 'annually' : 'monthly',
+    total_amount: grandTotal,
+    currency: 'INR',
+  };
+
+  const btn=document.getElementById('payBtn');
+  btn.innerHTML='<div class="spinner"></div><span>PROCESSING...</span>';
+  btn.disabled=true;
+
+  fetch("{% url 'checkout' %}", {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': getCookie('csrftoken'),
+    },
+    body: JSON.stringify({ billing, payment, order }),
+  })
+  .then(res => res.json().then(data => ({ ok: res.ok, data })))
+  .then(({ ok, data }) => {
+    if (ok && data.ok) {
+      document.getElementById('modalPlanLabel').textContent=planLabel+' · '+(isYearly?'Annually':'Monthly');
+      document.getElementById('modalTotal').textContent=fmt(grandTotal);
+      window._lastOrderForBill = {
+        orderId: data.id || data.order_id || ('ORD-' + Date.now()),
+        planLabel, billingCycle: isYearly ? 'Annually' : 'Monthly',
+        grandTotal, subtotal: (baseAmt + addonsTotal), gstAmount: tax,
+        billing, paymentMethod: currentMethod, payment,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+      };
+      document.getElementById('successModal').classList.add('show');
+    } else {
+      alert(data.error || 'Payment could not be processed. Please try again.');
+      btn.innerHTML='<span>PAY NOW · ₹'+fmt(grandTotal)+'</span>';
+      btn.disabled=false;
+    }
+  })
+  .catch(() => {
+    alert('Network error — please check your connection and try again.');
+    btn.innerHTML='<span>PAY NOW · ₹'+fmt(grandTotal)+'</span>';
+    btn.disabled=false;
+  });
+}
+
+function downloadBill() {
+  const d = window._lastOrderForBill;
+  if (!d || !window.jspdf) {
+    alert('Bill details are not available yet. Please complete payment first.');
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const maskedCard = (d.payment && d.payment.card_number) ? ('•••• •••• •••• ' + d.payment.card_number.replace(/\s/g,'').slice(-4)) : null;
+
+  doc.setFontSize(18);
+  doc.setFont(undefined, 'bold');
+  doc.text('World CRM', 14, 20);
+  doc.setFontSize(11);
+  doc.setFont(undefined, 'normal');
+  doc.text('Payment Receipt / Invoice', 14, 27);
+
+  doc.setDrawColor(220);
+  doc.line(14, 32, 196, 32);
+
+  doc.setFontSize(10);
+  doc.text('Order ID: ' + d.orderId, 14, 40);
+  doc.text('Date: ' + d.date, 14, 46);
+  doc.text('Plan: ' + d.planLabel + ' (' + d.billingCycle + ')', 14, 52);
+
+  doc.setFont(undefined, 'bold');
+  doc.text('Billing Information', 14, 64);
+  doc.setFont(undefined, 'normal');
+  const b = d.billing || {};
+  const billLines = [
+    [b.first_name, b.last_name].filter(Boolean).join(' ') || '-',
+    b.work_email || '-',
+    b.company_name || '-',
+    b.country || '-',
+    b.gst_tax_number ? ('GSTIN: ' + b.gst_tax_number) : null,
+    b.billing_address || '-',
+  ].filter(Boolean);
+  billLines.forEach((line, i) => doc.text(String(line), 14, 71 + i * 6));
+
+  let y = 71 + billLines.length * 6 + 10;
+  doc.setFont(undefined, 'bold');
+  doc.text('Payment Method', 14, y);
+  doc.setFont(undefined, 'normal');
+  y += 7;
+  const methodLabel = { card: 'Credit / Debit Card', upi: 'UPI', bank: 'Net Banking' }[d.paymentMethod] || d.paymentMethod;
+  doc.text('Method: ' + methodLabel, 14, y); y += 6;
+  if (maskedCard) { doc.text('Card: ' + maskedCard, 14, y); y += 6; }
+  if (d.payment && d.payment.upi_id) { doc.text('UPI ID: ' + d.payment.upi_id, 14, y); y += 6; }
+  if (d.payment && d.payment.bank) { doc.text('Bank: ' + d.payment.bank, 14, y); y += 6; }
+
+  y += 8;
+  doc.setDrawColor(220);
+  doc.line(14, y, 196, y);
+  y += 10;
+
+  doc.setFont(undefined, 'bold');
+  doc.text('Amount Summary', 14, y); y += 8;
+  doc.setFont(undefined, 'normal');
+  doc.text('Subtotal', 14, y); doc.text('Rs. ' + fmt(d.subtotal), 180, y, { align: 'right' }); y += 6;
+  doc.text('GST / Tax', 14, y); doc.text('Rs. ' + fmt(d.gstAmount), 180, y, { align: 'right' }); y += 6;
+  doc.setFont(undefined, 'bold');
+  doc.text('Total Paid', 14, y); doc.text('Rs. ' + fmt(d.grandTotal), 180, y, { align: 'right' }); y += 10;
+
+  doc.setFontSize(9);
+  doc.setFont(undefined, 'normal');
+  doc.setTextColor(140);
+  doc.text('This is a system-generated receipt. Thank you for choosing World CRM.', 14, y + 10);
+
+  doc.save('World-CRM-Invoice-' + d.orderId + '.pdf');
+}
+
+function goToConfigure(){
+  if(document.referrer && document.referrer.indexOf(window.location.host)!==-1){
+    history.back();
+  } else {
+    window.location.href="{% url 'pricing' %}"+window.location.search;
+  }
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.placeholder&&e.target.placeholder.includes('1234')){
+    let v=e.target.value.replace(/\D/g,'').substring(0,16);
+    e.target.value=v.replace(/(.{4})/g,'$1  ').trim();
+  }
+  if(e.target.placeholder==='MM / YY'){
+    let v=e.target.value.replace(/\D/g,'');
+    if(v.length>=2)v=v.substring(0,2)+' / '+v.substring(2,4);
+    e.target.value=v;
+  }
+});
+/* ── Navbar: white always; on scroll → .scrolled adds shadow ── */
+(function initNavScroll() {
+  var nav = document.getElementById('mainNav');
+  if (!nav) return;
+  function update() {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+</script>
+<script>
+// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
+window.__topBarClosers = window.__topBarClosers || [];
+function closeOtherTopBarPanels(exceptFn) {
+  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+}
+
+(function () {
+  var btn = document.getElementById("accountIconBtn");
+  var dd = document.getElementById("accountDropdown");
+  if (!btn || !dd) return;
+
+  function close() { dd.classList.remove("show"); }
+  window.__topBarClosers.push(close);
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains("show");
+    closeOtherTopBarPanels(close);
+    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
+  });
+  document.addEventListener("click", function (e) {
+    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
+  });
+})();
+</script>
+
+<div class="search-panel-overlay" id="searchOverlay"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-panel-inner">
+    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
+    <i class="fas fa-search"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  var icon = document.getElementById("searchToggleIcon");
+  var panel = document.getElementById("searchPanel");
+  var overlay = document.getElementById("searchOverlay");
+  var topBar = document.querySelector(".top-bar");
+  if (!icon || !panel || !overlay) return;
+
+  function positionPanel() {
+    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+    panel.style.top = rect.bottom + "px";
+    overlay.style.top = rect.bottom + "px";
+  }
+
+  function openSearch() {
+    positionPanel();
+    panel.classList.add("show");
+    overlay.classList.add("show");
+    icon.classList.remove("fa-search");
+    icon.classList.add("fa-times");
+    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+  }
+
+  function closeSearch() {
+    panel.classList.remove("show");
+    overlay.classList.remove("show");
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeSearch);
+
+  icon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !panel.classList.contains("show");
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
+    if (willOpen) openSearch();
+  });
+  overlay.addEventListener("click", closeSearch);
+  window.addEventListener("resize", positionPanel);
+})();
+
+(function () {
+  var langWrap = document.getElementById("langWrap");
+  var langBtn = document.getElementById("langBtn");
+  var langDd = document.getElementById("langDropdown");
+  var langLabel = document.getElementById("langBtnLabel");
+  if (!langBtn || !langDd || !langWrap) return;
+
+  function closeLang() { langDd.classList.remove("show"); }
+  function openLang() {
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
+    langDd.classList.add("show");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeLang);
+
+  // Hover to open (desktop), click still works as a fallback/for touch devices.
+  var hoverCloseTimer = null;
+  langWrap.addEventListener("mouseenter", function () {
+    clearTimeout(hoverCloseTimer);
+    openLang();
+  });
+  langWrap.addEventListener("mouseleave", function () {
+    hoverCloseTimer = setTimeout(closeLang, 150);
+  });
+
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (langDd.classList.contains("show")) closeLang(); else openLang();
+  });
+  document.addEventListener("click", function (e) {
+    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
+  });
+
+  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
+  var items = langDd.querySelectorAll(".lang-item");
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      if (langLabel) langLabel.innerHTML = this.innerHTML;
+      closeLang();
+    });
+  }
+})();
+</script>
+</body>
+</html>

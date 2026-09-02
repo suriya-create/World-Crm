@@ -1,0 +1,753 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admit Console · World CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6fa; --panel:#ffffff; --border:#e7e9f2; --text:#1b1f2b; --muted:#6b7280;
+    --accent:#4f46e5; --accent-soft:#eef0ff; --accent-dark:#3f37c9;
+    --green:#12876b; --green-soft:#e6f7f1; --red:#d5382a; --red-soft:#fdecea;
+    --amber:#b5720a; --amber-soft:#fdf3de; --blue:#1a56db; --blue-soft:#e9f0ff;
+    --sidebar-w:250px; --topbar-h:60px; --radius:12px;
+  }
+  html[data-theme="dark"]{
+    --bg:#12141c; --panel:#181b26; --border:#2a2e3d; --text:#eef0f7; --muted:#9096ab;
+    --accent-soft:#232544; --accent-dark:#a5b0ff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:var(--bg); color:var(--text); font-size:13.5px; -webkit-font-smoothing:antialiased;
+    transition:background .15s,color .15s;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::-webkit-scrollbar{width:8px; height:8px;}
+  ::-webkit-scrollbar-thumb{background:#d3d6e3; border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+
+  #shell{display:flex; height:100vh; overflow:hidden;}
+
+  /* ---- Sidebar ---- */
+  #sidebar{width:var(--sidebar-w); flex-shrink:0; background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; height:100%;}
+  .brand{height:var(--topbar-h); display:flex; align-items:center; gap:10px; padding:0 20px; border-bottom:1px solid var(--border); flex-shrink:0;}
+  .brand-mark{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#6366f1,#4338ca); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:14px; flex-shrink:0;}
+  .brand-text{font-weight:800; font-size:14.5px; letter-spacing:.2px; line-height:1.2;}
+  .brand-text span{display:block; font-weight:500; font-size:10.5px; color:var(--muted); letter-spacing:.4px; text-transform:uppercase;}
+  .nav-scroll{flex:1; overflow-y:auto; padding:16px 12px;}
+  .nav-item{display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:8px; cursor:pointer; color:var(--muted); font-weight:500; font-size:13.5px; transition:background .12s,color .12s;}
+  .nav-item:hover{background:var(--accent-soft);}
+  .nav-item.active{background:var(--accent-soft); color:var(--accent-dark); font-weight:600;}
+  .nav-item svg{width:17px; height:17px; stroke-width:2px; flex-shrink:0;}
+  .sidebar-foot{padding:14px; border-top:1px solid var(--border); flex-shrink:0;}
+  .db-pill{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--muted); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px;}
+  .db-pill .dot{width:7px; height:7px; border-radius:50%; background:#22c55e; flex-shrink:0; box-shadow:0 0 0 3px #dcfce7;}
+
+  #main{flex:1; display:flex; flex-direction:column; min-width:0; height:100%;}
+  #topbar{height:var(--topbar-h); flex-shrink:0; background:var(--panel); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:14px; padding:0 22px; position:relative; z-index:60;}
+  #page-title{font-size:16.5px; font-weight:700; white-space:nowrap;}
+  .search-wrap{position:relative; flex:1; max-width:420px; margin-left:8px;}
+  .search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#9aa0b4;}
+  #globalSearch{width:100%; height:36px; border-radius:9px; border:1px solid var(--border); background:var(--bg); padding:0 12px 0 34px; font-size:13px; font-family:inherit; outline:none; color:var(--text);}
+  #globalSearch:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+  #searchResults{position:absolute; top:42px; left:0; width:100%; background:var(--panel); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 28px rgba(20,20,40,.16); max-height:320px; overflow-y:auto; z-index:80; display:none;}
+  #searchResults.show{display:block;}
+  .sr-item{display:flex; align-items:center; gap:10px; padding:9px 13px; border-bottom:1px solid var(--border); cursor:default;}
+  .sr-item:last-child{border-bottom:none;}
+  .sr-tag{font-size:10px; font-weight:700; padding:2px 7px; border-radius:6px; background:var(--accent-soft); color:var(--accent-dark); flex-shrink:0;}
+  .sr-label{font-weight:600; font-size:12.8px;}
+  .sr-detail{font-size:11.5px; color:var(--muted); margin-left:auto;}
+  .sr-empty{padding:16px; font-size:12.5px; color:var(--muted); text-align:center;}
+
+  .topbar-right{display:flex; align-items:center; gap:6px; margin-left:auto;}
+  .icon-btn{width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; color:var(--muted); cursor:pointer; position:relative; border:none; background:none;}
+  .icon-btn:hover{background:var(--accent-soft); color:var(--text);}
+  .icon-btn svg{width:18px; height:18px;}
+  .icon-btn .badge{position:absolute; top:5px; right:6px; width:7px; height:7px; border-radius:50%; background:#ef4444; border:2px solid var(--panel);}
+  .avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#f59e0b,#ef4444); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12.5px; margin-left:6px; cursor:pointer; flex-shrink:0;}
+
+  .dropdown{position:absolute; top:52px; right:0; width:300px; background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:0 14px 32px rgba(20,20,40,.18); display:none; overflow:hidden; z-index:90;}
+  .dropdown.show{display:block;}
+  .dropdown-head{padding:12px 16px; font-weight:700; font-size:13px; border-bottom:1px solid var(--border);}
+  .dropdown-item{padding:11px 16px; border-bottom:1px solid var(--border); font-size:12.5px; cursor:pointer;}
+  .dropdown-item:hover{background:var(--accent-soft);}
+  .dropdown-item:last-child{border-bottom:none;}
+  .dropdown-item small{display:block; color:var(--muted); margin-top:2px;}
+  .profile-dd{width:220px;}
+
+  #content{flex:1; overflow-y:auto; padding:22px 26px 40px;}
+  .view{display:none;}
+  .view.active{display:block; animation:fadeIn .18s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+  .breadcrumb{font-size:11.5px; color:var(--muted); margin-bottom:6px;}
+  .breadcrumb b{color:var(--text);}
+  .view-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px;}
+  .view-head h2{font-size:19px; font-weight:800;}
+  .view-head p{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .btn{border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-outline{background:var(--panel); color:var(--text); border:1px solid var(--border);}
+  .btn-outline:hover{background:var(--accent-soft);}
+  .btn-danger{background:var(--red-soft); color:var(--red);}
+  .btn-sm{padding:5px 9px; font-size:11.5px;}
+
+  .stats-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:22px;}
+  @media (max-width:1200px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+  .stat-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:17px 18px; display:flex; flex-direction:column; gap:10px;}
+  .stat-top{display:flex; align-items:center; justify-content:space-between;}
+  .stat-icon{width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;}
+  .stat-icon svg{width:17px; height:17px;}
+  .stat-val{font-size:23px; font-weight:800; letter-spacing:-.3px;}
+  .stat-lbl{font-size:12px; color:var(--muted); font-weight:500;}
+
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:20px;}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; padding:15px 18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:8px;}
+  .panel-head h3{font-size:14px; font-weight:700;}
+  .grid-2{display:grid; grid-template-columns:1.3fr 1fr; gap:18px;}
+  @media (max-width:1100px){.grid-2{grid-template-columns:1fr;}}
+
+  table{width:100%; border-collapse:collapse;}
+  thead th{text-align:left; font-size:10.8px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#9aa0b4; padding:9px 18px; border-bottom:1px solid var(--border); background:var(--bg); white-space:nowrap;}
+  tbody td{padding:11px 18px; border-bottom:1px solid var(--border); font-size:13px; vertical-align:middle; white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  .badge-pill{display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700;}
+  .pill-approved,.pill-paid{background:var(--green-soft); color:var(--green);}
+  .pill-pending,.pill-waitlisted{background:var(--amber-soft); color:var(--amber);}
+  .pill-rejected,.pill-failed{background:var(--red-soft); color:var(--red);}
+  .empty-row td{text-align:center; padding:30px; color:var(--muted); font-size:12.8px;}
+  .table-scroll{overflow-x:auto;}
+  .toolbar{display:flex; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid var(--border); background:var(--bg); flex-wrap:wrap;}
+  .table-search{flex:1; max-width:260px; height:32px; border-radius:8px; border:1px solid var(--border); background:var(--panel); padding:0 10px; font-size:12.5px; font-family:inherit; outline:none; color:var(--text);}
+  .table-search:focus{border-color:var(--accent);}
+  .table-select{height:32px; border-radius:8px; border:1px solid var(--border); background:var(--panel); font-size:12px; color:var(--text); padding:0 6px;}
+  .row-count{margin-left:auto; font-size:11.5px; color:var(--muted); font-weight:500;}
+  .pager{display:flex; align-items:center; gap:8px; padding:12px 18px; border-top:1px solid var(--border);}
+  .pager button{border:1px solid var(--border); background:var(--panel); color:var(--text); border-radius:7px; padding:5px 10px; font-size:12px; cursor:pointer;}
+  .pager button:disabled{opacity:.4; cursor:default;}
+  .pager span{font-size:12px; color:var(--muted);}
+
+  .chart-box{padding:16px 18px; height:280px;}
+  .cal-wrap{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px; max-width:520px;}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center;}
+  .cal-dow{font-size:10.5px; font-weight:700; color:#9aa0b4; padding:6px 0;}
+  .cal-day{aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:9px; font-size:12.5px; color:var(--text);}
+  .cal-day.other{color:#d3d6e3;}
+  .cal-day.today{background:var(--accent); color:#fff; font-weight:700;}
+
+  /* Modal */
+  .modal-overlay{position:fixed; inset:0; background:rgba(10,10,20,.45); display:none; align-items:center; justify-content:center; z-index:200;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:var(--panel); border-radius:14px; width:440px; max-width:92vw; max-height:88vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,.3);}
+  .modal-head{padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;}
+  .modal-head h3{font-size:15px; font-weight:700;}
+  .modal-body{padding:18px 20px; display:flex; flex-direction:column; gap:12px;}
+  .field label{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:5px;}
+  .field input,.field select,.field textarea{width:100%; border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:13px; font-family:inherit; background:var(--bg); color:var(--text); outline:none;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);}
+  .field .err{color:var(--red); font-size:11px; margin-top:4px; display:none;}
+  .modal-foot{padding:14px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px;}
+
+  .toast-wrap{position:fixed; bottom:20px; right:20px; display:flex; flex-direction:column; gap:8px; z-index:300;}
+  .toast{background:var(--text); color:var(--bg); padding:11px 16px; border-radius:9px; font-size:12.8px; font-weight:600; box-shadow:0 10px 24px rgba(0,0,0,.25); opacity:0; transform:translateY(8px); transition:.2s;}
+  .toast.show{opacity:1; transform:translateY(0);}
+  .toast.error{background:var(--red);}
+  .toast.success{background:var(--green);}
+
+  .spinner{width:16px; height:16px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:spin .6s linear infinite; display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loading-row td{text-align:center; padding:24px; color:var(--muted);}
+</style>
+</head>
+<body>
+<div id="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">W</div>
+      <div class="brand-text">World CRM<span>Admit Console</span></div>
+    </div>
+    <nav class="nav-scroll" id="sideNav">
+      <div class="nav-item active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></div>
+      <div class="nav-item" data-view="admit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Admit Records</span></div>
+      <div class="nav-item" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Orders</span></div>
+      <div class="nav-item" data-view="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Requests</span></div>
+      <div class="nav-item" data-view="calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/></svg><span>Calculator History</span></div>
+      <div class="nav-item" data-view="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Billing Info</span></div>
+      <div class="nav-item" data-view="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Payments</span></div>
+      <div class="nav-item" data-view="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Users</span></div>
+      <div class="nav-item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>Reports</span></div>
+      <div class="nav-item" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Calendar</span></div>
+      <div class="nav-item" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg><span>Analytics</span></div>
+      <div class="nav-item" data-view="settingsdata"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="15" x2="12" y2="15"/></svg><span>App Settings</span></div>
+      <div class="nav-item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.32.44.55 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></div>
+      <a href="{% url 'logout' %}"><div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Logout</span></div></a>
+    </nav>
+    <div class="sidebar-foot"><div class="db-pill"><span class="dot"></span> MySQL connected</div></div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div id="main">
+    <header id="topbar">
+      <div id="page-title">Dashboard</div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearch" placeholder="Search users, orders, requests, admit records…" autocomplete="off">
+        <div id="searchResults"></div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="btnCalendar" title="Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+        <button class="icon-btn" id="btnMessages" title="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="icon-btn" id="btnNotif" title="Notifications"><span class="badge"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="dropdown" id="ddNotif"><div class="dropdown-head">Notifications</div><div id="notifList"></div></div>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" id="themeIcon"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+        <button class="icon-btn" id="btnSettings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.32.44.55 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <div class="avatar" id="btnProfile">{{ admin_name|slice:":1" }}
+          <div class="dropdown profile-dd" id="ddProfile">
+            <div class="dropdown-head">{{ admin_name }}<br><small style="font-weight:400;color:var(--muted);">{{ admin_email }}</small></div>
+            <div class="dropdown-item" data-view="settings">Account settings</div>
+            <a href="{% url 'logout' %}"><div class="dropdown-item">Sign out</div></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="breadcrumb"><b>Dashboard</b> — Overview</div>
+        <div class="view-head"><div><h2>Welcome back, {{ admin_name }}</h2><p>Here's what's happening across World CRM today, {{ today }}.</p></div></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon" style="background:var(--accent-soft);color:var(--accent-dark);">👥</div></div><div class="stat-val" id="statTotalUsers">{{ total_users }}</div><div class="stat-lbl">Total Users</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon" style="background:var(--green-soft);color:var(--green);">📦</div></div><div class="stat-val" id="statTotalOrders">{{ total_orders }}</div><div class="stat-lbl">Total Orders</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon" style="background:var(--blue-soft);color:var(--blue);">✉️</div></div><div class="stat-val" id="statTotalRequests">{{ total_requests }}</div><div class="stat-lbl">Total Requests</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon" style="background:var(--amber-soft);color:var(--amber);">🧮</div></div><div class="stat-val" id="statTotalEstimates">{{ total_estimates }}</div><div class="stat-lbl">Calculator Usage</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-icon" style="background:var(--accent-soft);color:var(--accent-dark);">🎓</div></div><div class="stat-val" id="statTotalAdmits">{{ total_admits }}</div><div class="stat-lbl">Admit Records (<span id="statApprovedAdmits">{{ approved_admits }}</span> approved)</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel"><div class="panel-head"><h3>Revenue — last 14 days</h3></div><div class="chart-box"><canvas id="chartRevenue"></canvas></div></div>
+          <div class="panel"><div class="panel-head"><h3>Admit status breakdown</h3></div><div class="chart-box"><canvas id="chartAdmits"></canvas></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Recent activity</h3></div>
+          <div class="table-scroll"><table><thead><tr><th>User</th><th>Action</th><th>Module</th><th>Description</th><th>When</th></tr></thead>
+          <tbody id="recentActivityBody">
+            {% for log in recent_activity %}
+            <tr><td>{{ log.user.full_name|default:"System" }}</td><td><span class="badge-pill pill-{{ log.action }}" style="background:var(--accent-soft);color:var(--accent-dark);">{{ log.get_action_display }}</span></td><td>{{ log.module }}</td><td>{{ log.description }}</td><td class="cell-muted">{{ log.created_at|date:"M d, H:i" }}</td></tr>
+            {% empty %}
+            <tr class="empty-row"><td colspan="5">No activity recorded yet.</td></tr>
+            {% endfor %}
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <!-- GENERIC MODULE VIEWS: admit, orders, requests, calculator, users -->
+      <section class="view" id="view-admit" data-module="admit"></section>
+      <section class="view" id="view-orders" data-module="orders"></section>
+      <section class="view" id="view-requests" data-module="requests"></section>
+      <section class="view" id="view-calculator" data-module="calculator"></section>
+      <section class="view" id="view-billing" data-module="billing"></section>
+      <section class="view" id="view-payments" data-module="payments"></section>
+      <section class="view" id="view-settingsdata" data-module="settingsdata"></section>
+      <section class="view" id="view-users" data-module="users"></section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports">
+        <div class="breadcrumb"><b>Reports</b></div>
+        <div class="view-head"><h2>Reports</h2></div>
+        <div class="panel"><div class="panel-head"><h3>Module totals</h3></div><div class="chart-box"><canvas id="chartModules"></canvas></div></div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="view" id="view-calendar">
+        <div class="breadcrumb"><b>Calendar</b></div>
+        <div class="view-head"><h2>Calendar</h2></div>
+        <div class="cal-wrap">
+          <div class="cal-head"><h3 id="calMonthLabel"></h3><div><button class="btn btn-outline btn-sm" id="calPrev">‹</button> <button class="btn btn-outline btn-sm" id="calNext">›</button></div></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <div class="breadcrumb"><b>Analytics</b></div>
+        <div class="view-head"><h2>Analytics</h2></div>
+        <div class="grid-2">
+          <div class="panel"><div class="panel-head"><h3>Revenue trend</h3></div><div class="chart-box"><canvas id="chartRevenue2"></canvas></div></div>
+          <div class="panel"><div class="panel-head"><h3>Records by module</h3></div><div class="chart-box"><canvas id="chartModules2"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="breadcrumb"><b>Settings</b></div>
+        <div class="view-head"><h2>Settings</h2><p>Account and application preferences</p></div>
+        <div class="panel"><div class="panel-head"><h3>Preferences</h3></div>
+          <div style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;"><input type="checkbox" id="settingDarkMode"> Use dark mode</label>
+            <div class="field" style="max-width:320px;"><label>Signed in as</label><input value="{{ admin_email }}" disabled></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- CRUD MODAL (generic, fields injected by JS) -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modalTitle">Add record</h3><span class="btn-outline btn-sm" style="cursor:pointer;border-radius:8px;" id="modalClose">✕</span></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button class="btn btn-outline" id="modalCancel">Cancel</button><button class="btn btn-primary" id="modalSave">Save</button></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const CSRF_TOKEN = "{{ csrf_token }}";
+const URLS = {
+  search: "{% url 'admit_search' %}",
+  charts: "{% url 'admit_charts' %}",
+  list: (m) => `/admit/api/${m}/`,
+  create: (m) => `/admit/api/${m}/create/`,
+  update: (m, id) => `/admit/api/${m}/${id}/update/`,
+  del: (m, id) => `/admit/api/${m}/${id}/delete/`,
+  exportCsv: (m) => `/admit/api/${m}/export/`,
+};
+
+// ---- module definitions: columns + editable fields shown in modal ----
+const MODULES = {
+  admit: {
+    title: "Admit Records", editable: true,
+    columns: [["full_name","Name"],["email","Email"],["organization","Organization"],["program","Program"],["status","Status"],["admitted_on","Admitted on"]],
+    fields: [
+      {name:"full_name", label:"Full name", type:"text", required:true},
+      {name:"email", label:"Email", type:"email", required:true},
+      {name:"phone", label:"Phone", type:"text"},
+      {name:"organization", label:"Organization", type:"text"},
+      {name:"program", label:"Program", type:"text"},
+      {name:"status", label:"Status", type:"select", options:["pending","approved","rejected","waitlisted"]},
+      {name:"admitted_on", label:"Admitted on", type:"date"},
+      {name:"notes", label:"Notes", type:"textarea"},
+    ],
+  },
+  orders: {
+    title: "Orders", editable: false,
+    columns: [["plan_name","Plan"],["billing_cycle","Cycle"],["total_amount","Amount"],["currency","Currency"],["status","Status"],["created_at","Created"]],
+    fields: [],
+  },
+  requests: {
+    title: "Demo Requests", editable: true,
+    columns: [["name","Name"],["email","Email"],["company_name","Company"],["num_users","Users"],["status","Status"],["created_at","Created"]],
+    fields: [
+      {name:"name", label:"Name", type:"text", required:true},
+      {name:"email", label:"Email", type:"email", required:true},
+      {name:"phone_code", label:"Phone code", type:"text"},
+      {name:"phone", label:"Phone", type:"text", required:true},
+      {name:"company_name", label:"Company", type:"text", required:true},
+      {name:"num_users", label:"Number of users", type:"number", required:true},
+      {name:"job_title", label:"Job title", type:"text", required:true},
+      {name:"country", label:"Country", type:"text", required:true},
+      {name:"state", label:"State", type:"text", required:true},
+      {name:"message", label:"Message", type:"textarea", required:true},
+    ],
+  },
+  calculator: {
+    title: "Calculator History", editable: false,
+    columns: [["plan_name","Plan"],["plan_type","Type"],["billing_cycle","Cycle"],["num_users","Users"],["total_amount","Total"],["currency","Currency"],["created_at","Created"]],
+    fields: [],
+  },
+  billing: {
+    title: "Billing Information", editable: false,
+    columns: [["first_name","First name"],["last_name","Last name"],["work_email","Work email"],["company_name","Company"],["country","Country"],["gst_tax_number","GSTIN"],["created_at","Created"]],
+    fields: [],
+  },
+  payments: {
+    title: "Payments", editable: false,
+    columns: [["payment_id","Payment ID"],["transaction_id","Transaction ID"],["payment_status","Status"],["payment_method","Method"],["card_last4","Card last 4"],["payment_date","Date"]],
+    fields: [],
+  },
+  settingsdata: {
+    title: "App Settings", editable: true,
+    columns: [["key","Key"],["value","Value"],["description","Description"],["updated_at","Updated"]],
+    fields: [
+      {name:"key", label:"Key", type:"text", required:true},
+      {name:"value", label:"Value", type:"textarea"},
+      {name:"description", label:"Description", type:"text"},
+    ],
+  },
+  users: {
+    title: "Users", editable: false,
+    columns: [["full_name","Name"],["email","Email"],["phone_number","Phone"],["date_joined","Joined"]],
+    fields: [],
+    customList: true,
+  },
+};
+
+// ---- toast ----
+function toast(msg, type="") {
+  const wrap = document.getElementById("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }, 3200);
+}
+
+// ---- navigation ----
+document.querySelectorAll(".nav-item[data-view], .dropdown-item[data-view]").forEach(el => {
+  el.addEventListener("click", () => switchView(el.dataset.view));
+});
+function switchView(view) {
+  document.querySelectorAll(".nav-item[data-view]").forEach(n => n.classList.toggle("active", n.dataset.view === view));
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = document.getElementById("view-" + view);
+  if (target) target.classList.add("active");
+  document.getElementById("page-title").textContent = MODULES[view]?.title || view.charAt(0).toUpperCase() + view.slice(1);
+  if (MODULES[view] && !target.dataset.built) buildModuleView(view);
+  if (view === "calendar") renderCalendar();
+}
+
+// ---- dropdowns ----
+function toggleDD(btnId, ddId) {
+  document.getElementById(btnId).addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.querySelectorAll(".dropdown.show").forEach(d => { if (d.id !== ddId) d.classList.remove("show"); });
+    document.getElementById(ddId).classList.toggle("show");
+  });
+}
+toggleDD("btnNotif", "ddNotif");
+toggleDD("btnProfile", "ddProfile");
+document.addEventListener("click", () => document.querySelectorAll(".dropdown.show").forEach(d => d.classList.remove("show")));
+document.getElementById("notifList").innerHTML = `<div class="dropdown-item">System check complete<small>All services healthy</small></div><div class="dropdown-item">MySQL connection stable<small>Just now</small></div>`;
+document.getElementById("btnMessages").addEventListener("click", () => toast("No new messages."));
+document.getElementById("btnCalendar").addEventListener("click", () => switchView("calendar"));
+document.getElementById("btnSettings").addEventListener("click", () => switchView("settings"));
+
+// ---- dark mode ----
+const root = document.documentElement;
+function setTheme(dark) {
+  root.setAttribute("data-theme", dark ? "dark" : "light");
+  localStorage.setItem("admit_theme", dark ? "dark" : "light");
+  document.getElementById("settingDarkMode").checked = dark;
+}
+document.getElementById("btnTheme").addEventListener("click", () => setTheme(root.getAttribute("data-theme") !== "dark"));
+document.getElementById("settingDarkMode").addEventListener("change", (e) => setTheme(e.target.checked));
+setTheme(localStorage.getItem("admit_theme") === "dark");
+
+// ---- global search ----
+let searchTimer;
+const gs = document.getElementById("globalSearch");
+const sr = document.getElementById("searchResults");
+gs.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  const q = gs.value.trim();
+  if (!q) { sr.classList.remove("show"); return; }
+  searchTimer = setTimeout(async () => {
+    const res = await fetch(`${URLS.search}?q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    sr.innerHTML = "";
+    if (!data.results.length) { sr.innerHTML = `<div class="sr-empty">No matches for "${q}"</div>`; }
+    data.results.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "sr-item";
+      div.innerHTML = `<span class="sr-tag">${r.type}</span><span class="sr-label">${r.label}</span><span class="sr-detail">${r.detail || ""}</span>`;
+      sr.appendChild(div);
+    });
+    sr.classList.add("show");
+  }, 250);
+});
+document.addEventListener("click", (e) => { if (!gs.contains(e.target)) sr.classList.remove("show"); });
+
+// ---- generic module table builder (search, sort, pagination, CRUD, export) ----
+const state = {};
+function buildModuleView(mod) {
+  const cfg = MODULES[mod];
+  const section = document.getElementById("view-" + mod);
+  section.dataset.built = "1";
+  state[mod] = { page: 1, q: "", status: "" };
+
+  section.innerHTML = `
+    <div class="breadcrumb"><b>${cfg.title}</b></div>
+    <div class="view-head">
+      <div><h2>${cfg.title}</h2><p>Live data from MySQL — search, filter, sort, and manage records.</p></div>
+      <div style="display:flex;gap:8px;">
+        ${cfg.editable ? `<button class="btn btn-primary" data-action="add">+ Add record</button>` : ""}
+        <button class="btn btn-outline" data-action="csv">Export CSV</button>
+        <button class="btn btn-outline" data-action="xlsx">Export Excel</button>
+        <button class="btn btn-outline" data-action="pdf">Export PDF</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <input class="table-search" placeholder="Search ${cfg.title.toLowerCase()}…" data-role="search">
+        <select class="table-select" data-role="status"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="waitlisted">Waitlisted</option><option value="paid">Paid</option><option value="failed">Failed</option></select>
+        <span class="row-count" data-role="count"></span>
+      </div>
+      <div class="table-scroll"><table><thead><tr>${cfg.columns.map(c => `<th data-sort="${c[0]}" style="cursor:pointer;">${c[1]}</th>`).join("")}${cfg.editable ? "<th>Actions</th>" : ""}</tr></thead>
+      <tbody data-role="tbody"><tr class="loading-row"><td colspan="${cfg.columns.length + 1}">Loading…</td></tr></tbody></table></div>
+      <div class="pager"><button data-role="prev">‹ Prev</button><span data-role="pageinfo"></span><button data-role="next">Next ›</button></div>
+    </div>`;
+
+  const tbody = section.querySelector('[data-role="tbody"]');
+  const searchInput = section.querySelector('[data-role="search"]');
+  const statusSelect = section.querySelector('[data-role="status"]');
+  let searchDebounce;
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => { state[mod].q = searchInput.value; state[mod].page = 1; load(); }, 300);
+  });
+  statusSelect.addEventListener("change", () => { state[mod].status = statusSelect.value; state[mod].page = 1; load(); });
+  section.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    const cur = state[mod].sort;
+    state[mod].sort = cur === th.dataset.sort ? "-" + th.dataset.sort : th.dataset.sort;
+    load();
+  }));
+  section.querySelector('[data-role="prev"]').addEventListener("click", () => { if (state[mod].page > 1) { state[mod].page--; load(); } });
+  section.querySelector('[data-role="next"]').addEventListener("click", () => { state[mod].page++; load(); });
+  section.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener("click", () => handleAction(mod, btn.dataset.action)));
+
+  async function load() {
+    if (cfg.customList) return loadUsers();
+    tbody.innerHTML = `<tr class="loading-row"><td colspan="${cfg.columns.length + 1}"><span class="spinner"></span></td></tr>`;
+    const params = new URLSearchParams({ q: state[mod].q || "", status: state[mod].status || "", page: state[mod].page, sort: state[mod].sort || "" });
+    const res = await fetch(`${URLS.list(mod)}?${params.toString()}`);
+    const data = await res.json();
+    if (!data.ok) { tbody.innerHTML = `<tr class="empty-row"><td colspan="${cfg.columns.length + 1}">Failed to load.</td></tr>`; return; }
+    renderRows(data.results);
+    section.querySelector('[data-role="count"]').textContent = `${data.count} records`;
+    section.querySelector('[data-role="pageinfo"]').textContent = `Page ${data.page} of ${Math.max(data.num_pages,1)}`;
+    section.querySelector('[data-role="prev"]').disabled = data.page <= 1;
+    section.querySelector('[data-role="next"]').disabled = data.page >= data.num_pages;
+    state[mod]._rows = data.results;
+  }
+
+  function renderRows(rows) {
+    if (!rows.length) { tbody.innerHTML = `<tr class="empty-row"><td colspan="${cfg.columns.length + 1}">No records found.</td></tr>`; return; }
+    tbody.innerHTML = rows.map(r => `<tr>${cfg.columns.map(c => `<td>${fmtCell(c[0], r[c[0]])}</td>`).join("")}${cfg.editable ? `<td><button class="btn btn-outline btn-sm" data-edit="${r.id}">Edit</button> <button class="btn btn-danger btn-sm" data-del="${r.id}">Delete</button></td>` : ""}</tr>`).join("");
+    if (cfg.editable) {
+      tbody.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openModal(mod, rows.find(r => String(r.id) === b.dataset.edit))));
+      tbody.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => deleteRecord(mod, b.dataset.del)));
+    }
+  }
+
+  function fmtCell(field, value) {
+    if (field === "status") return `<span class="badge-pill pill-${value}">${value}</span>`;
+    return value ?? "";
+  }
+
+  async function loadUsers() {
+    tbody.innerHTML = `<tr class="loading-row"><td colspan="6"><span class="spinner"></span></td></tr>`;
+    const res = await fetch(`${URLS.search}?q=${encodeURIComponent(state[mod].q || "a")}`);
+    // users module reads from admin dashboard's dedicated endpoint isn't available; fall back to search results filtered to type=User
+    const data = await res.json();
+    const users = (data.results || []).filter(r => r.type === "User");
+    section.querySelector('[data-role="count"]').textContent = `${users.length} shown (type to search)`;
+    tbody.innerHTML = users.length ? users.map(u => `<tr><td>${u.label}</td><td>${u.detail}</td><td colspan="4" class="cell-muted">Use search above to look up any user</td></tr>`).join("")
+      : `<tr class="empty-row"><td colspan="6">Type in the top search bar to find users.</td></tr>`;
+  }
+
+  section.dataset.load = "ready";
+  section._load = load;
+  load();
+
+  // export handlers
+  function handleAction(mod, action) {
+    const cfg = MODULES[mod];
+    if (action === "add") return openModal(mod, null);
+    if (action === "csv") { window.location.href = URLS.exportCsv(mod); return; }
+    const rows = state[mod]._rows || [];
+    if (!rows.length) { toast("No rows to export yet.", "error"); return; }
+    if (action === "xlsx") {
+      const ws = XLSX.utils.json_to_sheet(rows.map(r => Object.fromEntries(cfg.columns.map(c => [c[1], r[c[0]]]))));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, cfg.title.slice(0, 28));
+      XLSX.writeFile(wb, `${mod}_export.xlsx`);
+    }
+    if (action === "pdf") {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text(cfg.title, 14, 14);
+      doc.autoTable({ startY: 20, head: [cfg.columns.map(c => c[1])], body: rows.map(r => cfg.columns.map(c => String(r[c[0]] ?? ""))) });
+      doc.save(`${mod}_export.pdf`);
+    }
+  }
+
+  async function deleteRecord(mod, id) {
+    if (!confirm("Delete this record? This cannot be undone.")) return;
+    const res = await fetch(URLS.del(mod, id), { method: "POST", headers: { "X-CSRFToken": CSRF_TOKEN } });
+    const data = await res.json();
+    if (data.ok) { toast("Record deleted.", "success"); load(); } else { toast(data.error || "Delete failed.", "error"); }
+  }
+}
+
+// ---- CRUD modal ----
+const overlay = document.getElementById("modalOverlay");
+const modalBody = document.getElementById("modalBody");
+const modalTitle = document.getElementById("modalTitle");
+let modalCtx = { mod: null, record: null };
+
+function openModal(mod, record) {
+  const cfg = MODULES[mod];
+  modalCtx = { mod, record };
+  modalTitle.textContent = record ? `Edit ${cfg.title.slice(0, -1)}` : `Add ${cfg.title.slice(0, -1)}`;
+  modalBody.innerHTML = cfg.fields.map(f => {
+    const val = record ? (record[f.name] || "") : "";
+    if (f.type === "select") {
+      return `<div class="field"><label>${f.label}</label><select name="${f.name}">${f.options.map(o => `<option value="${o}" ${val===o?"selected":""}>${o}</option>`).join("")}</select><div class="err"></div></div>`;
+    }
+    if (f.type === "textarea") {
+      return `<div class="field"><label>${f.label}</label><textarea name="${f.name}" rows="3">${val}</textarea><div class="err"></div></div>`;
+    }
+    return `<div class="field"><label>${f.label}</label><input type="${f.type}" name="${f.name}" value="${val}"><div class="err"></div></div>`;
+  }).join("");
+  overlay.classList.add("show");
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modalCancel").addEventListener("click", closeModal);
+function closeModal() { overlay.classList.remove("show"); }
+
+document.getElementById("modalSave").addEventListener("click", async () => {
+  const { mod, record } = modalCtx;
+  const cfg = MODULES[mod];
+  const payload = {};
+  let valid = true;
+  cfg.fields.forEach(f => {
+    const el = modalBody.querySelector(`[name="${f.name}"]`);
+    const errEl = el.closest(".field").querySelector(".err");
+    errEl.style.display = "none";
+    if (f.required && !el.value.trim()) { errEl.textContent = `${f.label} is required.`; errEl.style.display = "block"; valid = false; }
+    payload[f.name] = el.value;
+  });
+  if (!valid) return;
+
+  const url = record ? URLS.update(mod, record.id) : URLS.create(mod);
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRFToken": CSRF_TOKEN }, body: JSON.stringify(payload) });
+  const data = await res.json();
+  if (data.ok) {
+    toast(record ? "Record updated." : "Record created.", "success");
+    closeModal();
+    document.getElementById("view-" + mod)._load();
+  } else {
+    if (data.fields) Object.entries(data.fields).forEach(([name, msg]) => {
+      const el = modalBody.querySelector(`[name="${name}"]`);
+      if (el) { const errEl = el.closest(".field").querySelector(".err"); errEl.textContent = msg; errEl.style.display = "block"; }
+    });
+    toast(data.error || "Save failed.", "error");
+  }
+});
+
+// ---- calendar widget ----
+let calDate = new Date();
+function renderCalendar() {
+  const label = document.getElementById("calMonthLabel");
+  const grid = document.getElementById("calGrid");
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  label.textContent = calDate.toLocaleString("default", { month: "long", year: "numeric" });
+  const first = new Date(y, m, 1);
+  const startDow = first.getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const today = new Date();
+  let html = ["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+  for (let i = 0; i < startDow; i++) html += `<div class="cal-day other"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const isToday = d === today.getDate() && m === today.getMonth() && y === today.getFullYear();
+    html += `<div class="cal-day ${isToday ? "today" : ""}">${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+document.getElementById("calPrev").addEventListener("click", () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); });
+document.getElementById("calNext").addEventListener("click", () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); });
+
+// ---- dashboard charts ----
+(async function initCharts() {
+  const res = await fetch(URLS.charts);
+  const data = await res.json();
+  if (!data.ok) return;
+
+  const revCtx = document.getElementById("chartRevenue");
+  const revChart = new Chart(revCtx, {
+    type: "line",
+    data: { labels: data.revenue_by_day.map(r => r.day), datasets: [{ label: "Revenue", data: data.revenue_by_day.map(r => r.amount), borderColor: "#4f46e5", backgroundColor: "rgba(79,70,229,.12)", fill: true, tension: .35 }] },
+    options: { plugins: { legend: { display: false } }, responsive: true, maintainAspectRatio: false },
+  });
+
+  const admitCtx = document.getElementById("chartAdmits");
+  new Chart(admitCtx, {
+    type: "doughnut",
+    data: { labels: data.admits_by_status.map(r => r.status), datasets: [{ data: data.admits_by_status.map(r => r.count), backgroundColor: ["#b5720a","#12876b","#d5382a","#4f46e5"] }] },
+    options: { responsive: true, maintainAspectRatio: false },
+  });
+
+  const modCtx = document.getElementById("chartModules");
+  const modCtx2 = document.getElementById("chartModules2");
+  const modLabels = Object.keys(data.modules);
+  const modVals = Object.values(data.modules);
+  [modCtx, modCtx2].forEach(ctx => { if (ctx) new Chart(ctx, { type: "bar", data: { labels: modLabels, datasets: [{ label: "Records", data: modVals, backgroundColor: "#4f46e5" }] }, options: { plugins: { legend: { display: false } }, responsive: true, maintainAspectRatio: false } }); });
+
+  const rev2 = document.getElementById("chartRevenue2");
+  if (rev2) new Chart(rev2, { type: "line", data: { labels: data.revenue_by_day.map(r => r.day), datasets: [{ label: "Revenue", data: data.revenue_by_day.map(r => r.amount), borderColor: "#12876b", backgroundColor: "rgba(18,135,107,.12)", fill: true, tension: .35 }] }, options: { plugins: { legend: { display: false } }, responsive: true, maintainAspectRatio: false } });
+})();
+
+renderCalendar();
+
+// ---- auto-refresh: keeps the page in sync with MySQL without manual reload ----
+const STATS_URL = "{% url 'admit_dashboard_stats' %}";
+const AUTO_REFRESH_MS = 15000; // 15 seconds
+
+function actionClass(action) {
+  const map = { "Create": "pill-approved", "Update": "pill-waitlisted", "Delete": "pill-rejected", "Login": "pill-approved", "Logout": "pill-pending", "Other": "pill-waitlisted" };
+  return map[action] || "pill-pending";
+}
+
+async function refreshDashboardStats() {
+  try {
+    const res = await fetch(STATS_URL);
+    const data = await res.json();
+    if (!data.ok) return;
+    document.getElementById("statTotalUsers").textContent = data.total_users;
+    document.getElementById("statTotalOrders").textContent = data.total_orders;
+    document.getElementById("statTotalRequests").textContent = data.total_requests;
+    document.getElementById("statTotalEstimates").textContent = data.total_estimates;
+    document.getElementById("statTotalAdmits").textContent = data.total_admits;
+    document.getElementById("statApprovedAdmits").textContent = data.approved_admits;
+
+    const body = document.getElementById("recentActivityBody");
+    body.innerHTML = data.recent_activity.length
+      ? data.recent_activity.map(log => `<tr><td>${log.user}</td><td><span class="badge-pill ${actionClass(log.action)}">${log.action}</span></td><td>${log.module}</td><td>${log.description}</td><td class="cell-muted">${log.created_at}</td></tr>`).join("")
+      : `<tr class="empty-row"><td colspan="5">No activity recorded yet.</td></tr>`;
+  } catch (e) { /* silent — next tick will retry */ }
+}
+
+function refreshActiveView() {
+  const activeView = document.querySelector(".view.active");
+  if (!activeView) return;
+  if (activeView.id === "view-dashboard") {
+    refreshDashboardStats();
+  } else if (activeView._load) {
+    activeView._load();
+  }
+}
+
+setInterval(refreshActiveView, AUTO_REFRESH_MS);
+</script>
+</body>
+</html>

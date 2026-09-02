@@ -1,0 +1,1307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a World CRM Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;font-size:14px}
+
+/* ─── NAVBAR ─── */
+.navbar{display:flex;align-items:center;padding:0 40px;height:60px;border-bottom:1px solid #e5e5e5;background:#fff;position:sticky;top:0;z-index:300}
+.navbar-logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo-svg{width:46px;height:32px}
+.logo-label{line-height:1}
+.logo-world{font-size:10.5px;color:#666;font-weight:400;letter-spacing:0.4px;display:block}
+.logo-crm{font-size:20px;font-weight:700;color:#111;letter-spacing:-0.3px;display:block}
+
+/* ─── PAGE GRID ─── */
+.page-wrap{display:grid;grid-template-columns:500px 1fr;min-height:calc(100vh - 60px - 52px)}
+
+/* ─── LEFT PANEL ─── */
+.left-panel{display:flex;flex-direction:column;background:#fff}
+.left-top{padding:52px 44px 36px}
+.page-heading{font-size:40px;font-weight:800;color:#111;line-height:1.18;letter-spacing:-0.8px;margin-bottom:18px}
+.page-desc{font-size:14.5px;color:#555;line-height:1.75;margin-bottom:28px}
+.page-desc strong{font-weight:600;color:#111}
+.write-label{font-size:13.5px;color:#666;margin-bottom:9px}
+.contact-row{display:flex;align-items:center;gap:11px}
+.email-badge{width:34px;height:34px;background:#f5a623;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.email-badge svg{width:17px;height:17px}
+.contact-row a{font-size:15px;font-weight:700;color:#111;text-decoration:none}
+.contact-row a:hover{text-decoration:underline}
+
+/* ─── BLUE SECTION ─── */
+.blue-section{flex:1;background:#1a56db;padding:40px 44px 44px}
+.testimonial-text{font-size:14.5px;color:rgba(255,255,255,0.93);line-height:1.8;margin-bottom:26px}
+.author-row{display:flex;align-items:center;gap:14px;margin-bottom:36px}
+.author-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#5b9bd5,#2965b8);border:2.5px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.author-name{font-size:15px;font-weight:700;color:#fff;line-height:1.2}
+.author-sub{font-size:12.5px;color:rgba(255,255,255,0.68);margin-top:3px}
+.trust-divider{border:none;border-top:1px solid rgba(255,255,255,0.2);margin-bottom:24px}
+.trust-heading{font-size:15px;font-weight:700;color:#fff;margin-bottom:16px}
+.trust-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust-logo{background:#fff;border-radius:6px;height:50px;display:flex;align-items:center;justify-content:center;padding:8px 12px}
+.trust-logo span{font-size:11.5px;font-weight:800;letter-spacing:0.3px;text-align:center;display:flex;align-items:center;gap:4px}
+
+/* ─── RIGHT PANEL ─── */
+.right-panel{background:#f0f4ff;position:relative;display:flex;flex-direction:column}
+
+/* Plus grid — top-right corner only (backend/right side) */
+.plus-grid-corner{position:absolute;top:0;right:0;width:320px;height:180px;pointer-events:none;z-index:1;overflow:hidden;padding:14px 16px 0 0}
+.plus-grid{display:grid;grid-template-columns:repeat(22,1fr);width:100%}
+.plus-cell{display:flex;align-items:center;justify-content:center;height:22px;font-size:15px;font-weight:400;color:#d4930a;opacity:0.82}
+
+/* Form wrap — increased padding-top on front-end/form side */
+.form-wrap{padding:52px 44px 44px;position:relative;z-index:2;flex:1}
+.form-card{background:#fff;border-radius:6px;border:1px solid #dde2ee;padding:30px 32px 34px}
+.form-subtitle{font-size:16.5px;font-weight:600;color:#111;margin-bottom:28px;line-height:1.4}
+
+/* Fields */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;font-weight:500;color:#444}
+.req{color:#d93025}
+
+.field input,.field select,.field textarea{
+  width:100%;height:40px;padding:0 12px;
+  border:1px solid #cdd0db;border-radius:4px;
+  font-size:13.5px;font-family:'Inter',sans-serif;
+  color:#111;background:#fff;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  appearance:none;-webkit-appearance:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#1a56db;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.field input::placeholder{color:#c8c8d0;font-size:13px}
+.field.has-error input,.field.has-error select,.field.has-error textarea,.field.has-error .captcha-input{border-color:#e8392a!important;box-shadow:0 0 0 3px rgba(232,57,42,.1)!important}
+.field textarea{height:auto;min-height:98px;padding:10px 12px;resize:vertical;line-height:1.5}
+
+/* Error message */
+.err-msg{font-size:11.5px;color:#e8392a;margin-top:3px;display:none}
+.field.has-error .err-msg{display:block}
+
+/* Phone */
+.phone-row{display:flex}
+.phone-code-wrap{position:relative;flex-shrink:0}
+.phone-code{height:40px;padding:0 26px 0 10px;border:1px solid #cdd0db;border-right:none;border-radius:4px 0 0 4px;font-size:13.5px;font-family:'Inter',sans-serif;color:#111;background:#fff;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:74px}
+.phone-code-wrap::after{content:'';position:absolute;right:8px;top:50%;transform:translateY(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:4px solid #888;pointer-events:none}
+.phone-num{flex:1;height:40px;padding:0 12px;border:1px solid #cdd0db;border-radius:0 4px 4px 0;font-size:13.5px;font-family:'Inter',sans-serif;color:#111;background:#fff;outline:none;transition:border-color .15s}
+.phone-num:focus{border-color:#1a56db;box-shadow:0 0 0 3px rgba(26,86,219,.1);position:relative;z-index:1}
+.field.has-error .phone-num{border-color:#e8392a!important}
+
+/* Select arrow */
+.sel-wrap{position:relative}
+.sel-wrap select{padding-right:30px;cursor:pointer}
+.sel-wrap::after{content:'';position:absolute;right:11px;top:50%;transform:translateY(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid #888;pointer-events:none}
+
+/* Captcha */
+.captcha-img-box{border:1px solid #cdd0db;border-radius:4px;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fafbff;margin-bottom:8px}
+.captcha-chars{font-family:'Georgia','Times New Roman',serif;font-size:27px;font-weight:700;font-style:italic;color:#1a3a8f;letter-spacing:6px;user-select:none;text-shadow:1px 1px 0 rgba(0,0,0,0.07)}
+.captcha-refresh{width:32px;height:32px;border:1px solid #cdd0db;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s;flex-shrink:0}
+.captcha-refresh:hover{background:#f0f2f8}
+.captcha-refresh svg{width:15px;height:15px}
+.captcha-input{height:40px;width:100%;padding:0 12px;border:1px solid #cdd0db;border-radius:4px;font-size:13.5px;font-family:'Inter',sans-serif;color:#111;background:#fff;outline:none;transition:border-color .15s}
+.captcha-input::placeholder{color:#bbb;font-size:13px}
+.captcha-input:focus{border-color:#1a56db;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.field.has-error .captcha-input{border-color:#e8392a!important;box-shadow:0 0 0 3px rgba(232,57,42,.1)!important}
+
+/* Privacy */
+.privacy{font-size:11.5px;color:#888;line-height:1.65;margin:14px 0 16px}
+.privacy a{color:#1a56db;text-decoration:none}
+.privacy a:hover{text-decoration:underline}
+
+/* Submit button */
+.submit-btn{width:100%;height:47px;background:#e8392a;color:#fff;border:none;border-radius:4px;font-size:13.5px;font-weight:700;font-family:'Inter',sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:background .15s,opacity .15s;display:flex;align-items:center;justify-content:center;gap:9px}
+.submit-btn:hover{background:#c72f22}
+.submit-btn:active{background:#b02a1e}
+.submit-btn:disabled{opacity:0.7;cursor:not-allowed}
+.submit-btn svg{width:17px;height:17px}
+
+/* Success message */
+.success-banner{display:none;background:#edfaf2;border:1px solid #4caf50;border-radius:6px;padding:18px 22px;margin-bottom:20px;align-items:flex-start;gap:12px}
+.success-banner.show{display:flex}
+.success-banner svg{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+.success-banner-text strong{display:block;font-size:14.5px;font-weight:700;color:#1b5e20;margin-bottom:4px}
+.success-banner-text p{font-size:13px;color:#2e7d32;line-height:1.6}
+
+/* ─── FOOTER ─── */
+.site-footer{border-top:1px solid #e5e5e5;background:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;padding:14px 40px;min-height:52px}
+.footer-links{display:flex;align-items:center;gap:14px}
+.footer-links a{font-size:12.5px;color:#555;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-sep{color:#ccc}
+.footer-copy{font-size:12.5px;color:#777}
+
+/* ─── CHAT WIDGET ─── */
+.chat-widget{position:fixed;bottom:22px;right:22px;z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chat-bubble{background:#fff;border:1px solid #e0e3ed;border-radius:10px 10px 0 10px;padding:11px 15px;box-shadow:0 4px 18px rgba(0,0,0,.13);max-width:210px}
+.chat-bubble strong{display:block;font-size:13px;font-weight:600;color:#111;margin-bottom:2px}
+.chat-bubble span{font-size:12px;color:#666}
+.chat-trigger{width:48px;height:48px;background:#1a56db;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(26,86,219,.38);border:none}
+.chat-trigger svg{width:23px;height:23px}
+/* ── TOP UTILITY BAR (shared across pages) ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  padding: 12px 35px;
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top-bar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.top-bar-spelled {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #1a1a1a;
+  line-height: 1;
+}
+.top-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+.top-bar-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #010101;
+  text-decoration: none;
+}
+.top-bar-links li a i {
+  font-size: 11px;
+  margin-left: 3px;
+  color: #111;
+}
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+.top-bar-icon {
+  color: #444;
+  font-size: 17px;
+  cursor: pointer;
+}
+.top-bar-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.top-bar-lang-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 38px;
+      right: 0;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      z-index: 500;
+      padding: 14px;
+      gap: 24px;
+      width: 460px;
+    }
+
+    .lang-dropdown.show {
+      display: flex;
+    }
+
+    .lang-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-item {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #2a2e3d;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .lang-item {
+      font-family: 'Inter', "Segoe UI Emoji", "Noto Color Emoji", "Apple Color Emoji", -apple-system, sans-serif;
+    }
+
+    .lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.06);
+    }
+
+    i.lang-flag-icon {
+      width: 20px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #6b7280;
+      box-shadow: none;
+      vertical-align: middle;
+      margin-right: 2px;
+    }
+
+    .lang-item:hover {
+      background: #f5f6fb;
+    }
+
+.search-panel-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,20,30,.35);
+      z-index: 400;
+      display: none;
+    }
+
+    .search-panel-overlay.show {
+      display: block;
+    }
+
+    .search-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid #e6e8f0;
+      box-shadow: 0 14px 32px rgba(20,20,40,.12);
+      padding: 20px 35px;
+      z-index: 401;
+      display: none;
+    }
+
+    .search-panel.show {
+      display: block;
+    }
+
+    .search-panel-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-panel-input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #d8dae6;
+      border-radius: 10px;
+      padding: 0 46px 0 18px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .search-panel-input:focus {
+      border-color: #4f46e5;
+    }
+
+    .search-panel-inner i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9aa0b4;
+    }
+
+
+.top-bar-account-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border: 1px solid rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+
+    .top-bar-account-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .account-dropdown {
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 250px;
+      background: #fff;
+      border: 1px solid #e6e8f0;
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(20,20,40,.16);
+      display: none;
+      overflow: hidden;
+      z-index: 500;
+      text-align: left;
+    }
+
+    .account-dropdown.show {
+      display: block;
+    }
+
+    .account-dropdown-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #eef0f7;
+    }
+
+    .account-dropdown-head img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .account-dropdown-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1b1f2b;
+    }
+
+    .account-dropdown-sub {
+      font-size: 11.5px;
+      color: #7a8091;
+      margin-top: 2px;
+    }
+
+    .account-dropdown-link {
+      display: block;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a3f52;
+      border-bottom: 1px solid #eef0f7;
+      text-decoration: none;
+    }
+
+    .account-dropdown-link:last-child {
+      border-bottom: none;
+    }
+
+    .account-dropdown-link:hover {
+      background: #f5f6fb;
+    }
+
+    .account-dropdown-link.signout {
+      color: #d5382a;
+    }
+
+    .top-bar-signin {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #e53935;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .top-bar-links,
+  .top-bar-lang {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MAIN NAVIGATION (shared across pages)
+   ============================================================ */
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.main-nav.scrolled {
+  background: #ffffff;
+  border-bottom: 1px solid #e8e8e8;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+.main-nav .logo {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+}
+.main-nav .logo-svg {
+  width: 40px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+}
+.main-nav .logo-label {
+  line-height: 1;
+  margin-left: 8px;
+}
+.main-nav .logo-world {
+  font-size: 18px;
+  color: #111;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  display: block;
+}
+.main-nav .logo-crm {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.3px;
+  display: block;
+}
+.main-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.main-nav .nav-links li a {
+  font-family: 'ZohoPuvi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 400;
+  padding: 8px 13px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+}
+.main-nav .nav-links li a .chev {
+  font-size: 12px;
+  color: #111;
+}
+.main-nav .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.main-nav .btn-zia {
+  background: #fff;
+  border: 1.5px solid #c084fc;
+  color: #7c3aed;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .main-nav .nav-links { display: none; }
+}
+@media (max-width: 640px) {
+  .main-nav { padding: 0 20px; height: 60px; }
+}
+/* NAV DROPDOWNS — hover open, World style */
+.main-nav .nav-item { position: relative; }
+.main-nav .nav-item > a {
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.main-nav .nav-item.has-drop > a .chev i {
+  transition: transform .2s ease;
+  display: inline-block;
+}
+.main-nav .nav-item.has-drop:hover > a .chev i {
+  transform: rotate(180deg);
+}
+.main-nav .nav-item.has-drop::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+}
+.main-nav .nav-drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  min-width: 560px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 5px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px 20px 16px;
+  display: none;
+  gap: 0;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index: 500;
+  pointer-events: none;
+}
+.main-nav .nav-drop::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-top: 1px solid #e4e4e4;
+  border-left: 1px solid #e4e4e4;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 20px;
+}
+.main-nav .nav-item.has-drop:hover .nav-drop {
+  display: flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+.main-nav .nd-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 160px;
+  flex: 1;
+  padding-right: 16px;
+}
+.main-nav .nd-col:last-child { padding-right: 0; }
+.main-nav .nd-col + .nd-col {
+  border-left: 1px solid #f0f0f0;
+  padding-left: 16px;
+}
+.main-nav .nd-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: black;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #f2f2f2;
+}
+.main-nav .nd-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d2d2d;
+  padding: 7px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.main-nav .nd-link i {
+  font-size: 13px;
+  color: black;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.main-nav .nd-link:hover {
+  background: #f0f5ff;
+  color: #226DB4;
+}
+@media (max-width: 420px) {
+  .main-nav .nav-drop { min-width: 90vw; }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="{% url 'home' %}" class="top-bar-logo">
+        <svg viewBox="0 0 92 46" fill="none" width="38" height="19">
+          <rect x="3" y="8" width="26" height="26" rx="8" stroke="#e53935" stroke-width="4" />
+          <rect x="23" y="8" width="26" height="26" rx="8" stroke="#43a047" stroke-width="4" />
+          <rect x="43" y="8" width="26" height="26" rx="8" stroke="#1e88e5" stroke-width="4" />
+          <rect x="63" y="8" width="26" height="26" rx="8" stroke="#fdbb2d" stroke-width="4" />
+        </svg>
+        <span class="top-bar-spelled">W&nbsp;O&nbsp;R&nbsp;L&nbsp;D</span>
+      </a>
+
+      <ul class="top-bar-links">
+        <li><a href="#">Bigin</a></li>
+        <li><a href="#">CRM Plus</a></li>
+        <li><a href="#">Desk</a></li>
+        <li><a href="#">Campaigns</a></li>
+        <li><a href="#">FSM</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">All Products <i class="fas fa-chevron-down"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="top-bar-actions">
+      <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
+      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
+      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
+    </div>
+  </div>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="{% url 'home' %}" class="logo">
+      <svg class="logo-svg" viewBox="0 0 54 36" fill="none">
+        <path
+          d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
+          stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+      </svg>
+      <div class="logo-label">
+        <span class="logo-world">World</span>
+        <span class="logo-crm">CRM</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Features -->
+      <li class="nav-item has-drop" data-drop="features">
+        <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-features">
+          <div class="nd-col">
+            <div class="nd-head">Sales</div>
+            <a href="#" class="nd-link"><i class="fas fa-funnel-dollar"></i> Pipeline Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-robot"></i> AI Predictions</a>
+            <a href="#" class="nd-link"><i class="fas fa-bolt"></i> Workflow Automation</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope"></i> Email Intelligence</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Marketing</div>
+            <a href="#" class="nd-link"><i class="fas fa-bullhorn"></i> Campaign Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-users"></i> Lead Segmentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-bar"></i> Marketing Analytics</a>
+            <a href="#" class="nd-link"><i class="fas fa-share-nodes"></i> Social Media</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-headset"></i> Customer Portal</a>
+            <a href="#" class="nd-link"><i class="fas fa-ticket"></i> Case Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-comment-dots"></i> Live Chat</a>
+            <a href="#" class="nd-link"><i class="fas fa-star"></i> Customer Satisfaction</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Pricing — no dropdown -->
+      <li class="nav-item"><a href="{% url 'pricing' %}">Pricing</a></li>
+
+      <!-- Platform -->
+      <li class="nav-item has-drop" data-drop="platform">
+        <a href="#">Platform <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-platform">
+          <div class="nd-col">
+            <div class="nd-head">Build & Extend</div>
+            <a href="#" class="nd-link"><i class="fas fa-code"></i> Developer APIs</a>
+            <a href="#" class="nd-link"><i class="fas fa-puzzle-piece"></i> Custom Modules</a>
+            <a href="#" class="nd-link"><i class="fas fa-palette"></i> Canvas Design Studio</a>
+            <a href="#" class="nd-link"><i class="fas fa-plug"></i> Marketplace</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Intelligence</div>
+            <a href="#" class="nd-link"><i class="fas fa-wand-magic-sparkles"></i> Zia AI</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-line"></i> Analytics & BI</a>
+            <a href="#" class="nd-link"><i class="fas fa-shield-halved"></i> Security & Compliance</a>
+            <a href="#" class="nd-link"><i class="fas fa-mobile-screen"></i> Mobile CRM</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Customers -->
+      <li class="nav-item has-drop" data-drop="customers">
+        <a href="#">Customers <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-customers">
+          <div class="nd-col">
+            <div class="nd-head">Success Stories</div>
+            <a href="#" class="nd-link"><i class="fas fa-building"></i> Enterprise Case Studies</a>
+            <a href="#" class="nd-link"><i class="fas fa-store"></i> SMB Success Stories</a>
+            <a href="#" class="nd-link"><i class="fas fa-globe"></i> Global Customers</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Community</div>
+            <a href="#" class="nd-link"><i class="fas fa-comments"></i> Customer Forum</a>
+            <a href="#" class="nd-link"><i class="fas fa-trophy"></i> Awards & Recognition</a>
+            <a href="#" class="nd-link"><i class="fas fa-handshake"></i> Partner Network</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Resources -->
+      <li class="nav-item has-drop" data-drop="resources">
+        <a href="#">Resources <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-resources">
+          <div class="nd-col">
+            <div class="nd-head">Learn</div>
+            <a href="#" class="nd-link"><i class="fas fa-book"></i> Documentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-graduation-cap"></i> Training & Certification</a>
+            <a href="#" class="nd-link"><i class="fas fa-video"></i> Webinars</a>
+            <a href="#" class="nd-link"><i class="fas fa-rss"></i> Blog</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-circle-question"></i> Help Center</a>
+            <a href="#" class="nd-link"><i class="fas fa-user-tie"></i> Find a Partner</a>
+            <a href="#" class="nd-link"><i class="fas fa-file-alt"></i> Release Notes</a>
+            <a href="#" class="nd-link"><i class="fas fa-calculator"></i> ROI Calculator</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Free Tools -->
+      <li class="nav-item has-drop" data-drop="freetools">
+        <a href="#">Free Tools <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-freetools">
+          <div class="nd-col">
+            <div class="nd-head">Free Tools</div>
+            <a href="#" class="nd-link"><i class="fas fa-gift"></i> Free CRM</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope-open-text"></i> Email Templates</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-pie"></i> Sales Forecasting</a>
+            <a href="#" class="nd-link"><i class="fas fa-dollar-sign"></i> Price Quote Tool</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-zia">Ask Zia ✦</button>
+    </div>
+  </nav>
+
+<!-- MAIN -->
+<div class="page-wrap">
+
+  <!-- LEFT -->
+  <div class="left-panel">
+    <div class="left-top">
+      <h1 class="page-heading">Request a World CRM<br>Demo</h1>
+      <p class="page-desc">Book a demo for World CRM and learn <strong>why it is right for your business</strong> from our product experts. Discover features that help you sell more and grow fast.</p>
+      <p class="write-label">Write to us at</p>
+      <div class="contact-row">
+        <div class="email-badge">
+          <svg viewBox="0 0 22 17" fill="none">
+            <rect x="1" y="1" width="20" height="15" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M1 4.5l10 7 10-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <a href="mailto:sales@zohocorp.com">sales@zohocorp.com</a>
+      </div>
+    </div>
+
+    <div class="blue-section">
+      <p class="testimonial-text">Salesforce does a nice job of making people think all other CRMs lack functionality. We checked out World and found that not only did it have all of the functionality Salesforce has, but the interface was much more thoughtful and well-designed.</p>
+      <div class="author-row">
+        <div class="author-avatar">AT</div>
+        <div>
+          <div class="author-name">Alex Tolbert</div>
+          <div class="author-sub">CEO<br>Bernard Health</div>
+        </div>
+      </div>
+      <hr class="trust-divider">
+      <div class="trust-heading">Trusted by 300,000+ businesses</div>
+      <div class="trust-logos">
+        <div class="trust-logo"><span style="color:#b82020">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="#b82020"><path d="M7 1l1.5 4h4.2l-3.4 2.5 1.3 4L7 9l-3.6 2.5 1.3-4L1.3 5H5.5z"/></svg>TAFE</span></div>
+        <div class="trust-logo"><span style="color:#1e3a8a">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="#1e3a8a"><polygon points="5.5,1 6.8,4.2 10.2,4.2 7.5,6.4 8.5,9.7 5.5,7.7 2.5,9.7 3.5,6.4 0.8,4.2 4.2,4.2"/></svg>BLUE STAR</span></div>
+        <div class="trust-logo"><span style="color:#111;font-size:12px;font-weight:900;letter-spacing:2px">BOSE</span></div>
+        <div class="trust-logo"><span style="color:#111;font-style:italic;font-weight:700;font-size:12px">hotstar</span></div>
+        <div class="trust-logo"><span style="color:#d97706">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#d97706" stroke-width="1.5"/><line x1="6" y1="2" x2="6" y2="10" stroke="#d97706" stroke-width="1.3"/><line x1="2" y1="6" x2="10" y2="6" stroke="#d97706" stroke-width="1.3"/></svg>IIFL</span></div>
+        <div class="trust-logo"><span style="color:#c41e3a">
+          <svg width="13" height="9" viewBox="0 0 13 9" fill="none"><line x1="0" y1="2" x2="13" y2="2" stroke="#c41e3a" stroke-width="1.4"/><line x1="0" y1="5" x2="13" y2="5" stroke="#c41e3a" stroke-width="1.4"/><line x1="0" y1="8" x2="13" y2="8" stroke="#c41e3a" stroke-width="1.4"/></svg>MARATHON</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+
+    <!-- Plus-grid: top-right corner (backend side) -->
+    <div class="plus-grid-corner" aria-hidden="true">
+      <div class="plus-grid" id="plusGrid"></div>
+    </div>
+
+    <!-- Form wrap: increased padding-top (front-end side) -->
+    <div class="form-wrap">
+      <div class="form-card">
+        <p class="form-subtitle">Book a demo and witness World CRM in action.</p>
+
+        <!-- Success banner -->
+        <div class="success-banner" id="successBanner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <div class="success-banner-text">
+            <strong>Request Submitted Successfully!</strong>
+            <p>Thank you! Our team will contact you shortly to schedule your World CRM demo.</p>
+          </div>
+        </div>
+
+        <div id="formBody">
+
+        <!-- Row 1: Name + Email -->
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <label>Name<span class="req">*</span></label>
+            <input type="text" id="inp-name" placeholder="">
+            <span class="err-msg">Please enter your name</span>
+          </div>
+          <div class="field" id="f-email">
+            <label>Email address<span class="req">*</span></label>
+            <input type="email" id="inp-email" placeholder="">
+            <span class="err-msg">Please enter your email address</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Phone + Company -->
+        <div class="field-row">
+          <div class="field" id="f-phone">
+            <label>Phone<span class="req">*</span></label>
+            <div class="phone-row">
+              <div class="phone-code-wrap">
+                <select class="phone-code" id="inp-code">
+                  <option>+91</option><option>+1</option><option>+44</option>
+                  <option>+61</option><option>+65</option><option>+49</option>
+                </select>
+              </div>
+              <input type="tel" class="phone-num" id="inp-phone" placeholder="">
+            </div>
+            <span class="err-msg">Please enter your phone number</span>
+          </div>
+          <div class="field" id="f-company">
+            <label>Company Name<span class="req">*</span></label>
+            <input type="text" id="inp-company" placeholder="">
+            <span class="err-msg">Please enter your company name</span>
+          </div>
+        </div>
+
+        <!-- Row 3: CRM Users + Job Title -->
+        <div class="field-row">
+          <div class="field" id="f-users">
+            <label>Number of CRM users<span class="req">*</span></label>
+            <input type="number" id="inp-users" min="1" placeholder="">
+            <span class="err-msg">Please enter the approx. number of users</span>
+          </div>
+          <div class="field" id="f-jobtitle">
+            <label>Job Title<span class="req">*</span></label>
+            <div class="sel-wrap">
+              <select id="inp-jobtitle">
+                <option value="" disabled selected>Select Your Job Title</option>
+                <option>CEO / Founder</option><option>CTO / CIO</option>
+                <option>VP of Sales</option><option>Sales Manager</option>
+                <option>Operations Manager</option><option>IT Manager</option>
+                <option>Marketing Manager</option><option>Business Analyst</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <span class="err-msg">Please select your job title</span>
+          </div>
+        </div>
+
+        <!-- Row 4: Country + State -->
+        <div class="field-row">
+          <div class="field" id="f-country">
+            <label>Country<span class="req">*</span></label>
+            <div class="sel-wrap">
+              <select id="inp-country">
+                <option selected>India</option><option>United States</option>
+                <option>United Kingdom</option><option>Australia</option>
+                <option>Canada</option><option>Singapore</option><option>UAE</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="f-state">
+            <label>State<span class="req">*</span></label>
+            <div class="sel-wrap">
+              <select id="inp-state">
+                <option selected>Tamil Nadu</option><option>Maharashtra</option>
+                <option>Karnataka</option><option>Delhi</option>
+                <option>Telangana</option><option>Gujarat</option><option>Kerala</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Captcha + Help -->
+        <div class="field-row">
+          <div class="field" id="f-captcha">
+            <label>Captcha<span class="req">*</span></label>
+            <div class="captcha-img-box">
+              <span class="captcha-chars" id="captchaText">wxen08</span>
+              <button class="captcha-refresh" onclick="refreshCaptcha()" type="button" title="Refresh captcha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/>
+                  <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
+                </svg>
+              </button>
+            </div>
+            <input type="text" class="captcha-input" id="inp-captcha" placeholder="Enter the captcha">
+            <span class="err-msg">Please enter the correct captcha</span>
+          </div>
+          <div class="field" id="f-help">
+            <label>How can our team help you?<span class="req">*</span></label>
+            <textarea id="inp-help"></textarea>
+            <span class="err-msg">Please describe how we can help</span>
+          </div>
+        </div>
+
+        <p class="privacy">By submitting this form, you agree to the processing of personal data according to our <a href="#">Privacy Policy.</a></p>
+
+        <button class="submit-btn" type="button" id="submitBtn" onclick="handleSubmit()">
+          <svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10h14M11 4l6 6-6 6"/>
+          </svg>
+          SUBMIT REQUEST
+        </button>
+        </div><!-- /formBody -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="#">Terms of Service</a>
+    <span class="footer-sep">|</span>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <span class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</span>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+  <div class="chat-bubble">
+    <strong>We're Online!</strong>
+    <span>How may I help you today?</span>
+  </div>
+  <button class="chat-trigger" type="button" aria-label="Open chat">
+    <svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.5a2.5 2.5 0 01-2.5 2.5H7L2 24V5a2.5 2.5 0 012.5-2.5h15A2.5 2.5 0 0122 5v11.5z"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  // ── Build plus-grid (top-right corner, 22 cols × 8 rows) ──
+  const grid = document.getElementById('plusGrid');
+  for (let i = 0; i < 22 * 8; i++) {
+    const d = document.createElement('div');
+    d.className = 'plus-cell';
+    d.textContent = '+';
+    grid.appendChild(d);
+  }
+
+  // ── Captcha ──
+  let currentCaptcha = 'wxen08';
+  function refreshCaptcha() {
+    const pool = 'abcdefghjkmnpqrstuvwxyz23456789';
+    let s = '';
+    for (let i = 0; i < 6; i++) s += pool[Math.floor(Math.random() * pool.length)];
+    currentCaptcha = s;
+    document.getElementById('captchaText').textContent = s;
+    document.getElementById('inp-captcha').value = '';
+    document.getElementById('f-captcha').classList.remove('has-error');
+  }
+
+  // ── Validation helpers ──
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function setError(id, show) {
+    const el = document.getElementById(id);
+    if (show) el.classList.add('has-error');
+    else el.classList.remove('has-error');
+    return show;
+  }
+
+  // ── CSRF helper (Django) ──
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let c of cookies) {
+        c = c.trim();
+        if (c.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(c.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+
+  // ── Submit handler ──
+  function handleSubmit() {
+    let hasErr = false;
+
+    const name    = document.getElementById('inp-name').value.trim();
+    const email   = document.getElementById('inp-email').value.trim();
+    const phoneCode = document.getElementById('inp-code').value;
+    const phone   = document.getElementById('inp-phone').value.trim();
+    const company = document.getElementById('inp-company').value.trim();
+    const users   = document.getElementById('inp-users').value.trim();
+    const jobtitle= document.getElementById('inp-jobtitle').value;
+    const country = document.getElementById('inp-country').value;
+    const state   = document.getElementById('inp-state').value;
+    const captcha = document.getElementById('inp-captcha').value.trim();
+    const help    = document.getElementById('inp-help').value.trim();
+
+    // Validate each field
+    if (setError('f-name',    !name))              hasErr = true;
+    if (setError('f-email',   !isValidEmail(email))) hasErr = true;
+    if (setError('f-phone',   !phone))             hasErr = true;
+    if (setError('f-company', !company))           hasErr = true;
+    if (setError('f-users',   !users || users < 1)) hasErr = true;
+    if (setError('f-jobtitle',!jobtitle))          hasErr = true;
+    if (setError('f-captcha', captcha.toLowerCase() !== currentCaptcha.toLowerCase())) hasErr = true;
+    if (setError('f-help',    !help))              hasErr = true;
+
+    if (hasErr) {
+      // Scroll to first error
+      const firstErr = document.querySelector('.has-error');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> SUBMITTING...';
+
+    // ── Save to MySQL via the Django backend ──
+    fetch("{% url 'request' %}", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCookie('csrftoken'),
+      },
+      body: JSON.stringify({
+        name, email, phone_code: phoneCode, phone, company,
+        users, jobtitle, country, state, help,
+      }),
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          document.getElementById('formBody').style.display = 'none';
+          const banner = document.getElementById('successBanner');
+          banner.classList.add('show');
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = 'SUBMIT REQUEST';
+          alert(data.error || 'Something went wrong. Please try again.');
+        }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = 'SUBMIT REQUEST';
+        alert('Network error. Please try again.');
+      });
+  }
+
+  // ── Clear error on input ──
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', function() {
+      const field = this.closest('.field');
+      if (field) field.classList.remove('has-error');
+    });
+    el.addEventListener('change', function() {
+      const field = this.closest('.field');
+      if (field) field.classList.remove('has-error');
+    });
+  });
+/* ── Navbar: white always; on scroll → .scrolled adds shadow ── */
+(function initNavScroll() {
+  var nav = document.getElementById('mainNav');
+  if (!nav) return;
+  function update() {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+</script>
+<script>
+// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
+window.__topBarClosers = window.__topBarClosers || [];
+function closeOtherTopBarPanels(exceptFn) {
+  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+}
+
+(function () {
+  var btn = document.getElementById("accountIconBtn");
+  var dd = document.getElementById("accountDropdown");
+  if (!btn || !dd) return;
+
+  function close() { dd.classList.remove("show"); }
+  window.__topBarClosers.push(close);
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains("show");
+    closeOtherTopBarPanels(close);
+    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
+  });
+  document.addEventListener("click", function (e) {
+    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
+  });
+})();
+</script>
+
+<div class="search-panel-overlay" id="searchOverlay"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-panel-inner">
+    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
+    <i class="fas fa-search"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  var icon = document.getElementById("searchToggleIcon");
+  var panel = document.getElementById("searchPanel");
+  var overlay = document.getElementById("searchOverlay");
+  var topBar = document.querySelector(".top-bar");
+  if (!icon || !panel || !overlay) return;
+
+  function positionPanel() {
+    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+    panel.style.top = rect.bottom + "px";
+    overlay.style.top = rect.bottom + "px";
+  }
+
+  function openSearch() {
+    positionPanel();
+    panel.classList.add("show");
+    overlay.classList.add("show");
+    icon.classList.remove("fa-search");
+    icon.classList.add("fa-times");
+    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+  }
+
+  function closeSearch() {
+    panel.classList.remove("show");
+    overlay.classList.remove("show");
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeSearch);
+
+  icon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !panel.classList.contains("show");
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
+    if (willOpen) openSearch();
+  });
+  overlay.addEventListener("click", closeSearch);
+  window.addEventListener("resize", positionPanel);
+})();
+
+(function () {
+  var langWrap = document.getElementById("langWrap");
+  var langBtn = document.getElementById("langBtn");
+  var langDd = document.getElementById("langDropdown");
+  var langLabel = document.getElementById("langBtnLabel");
+  if (!langBtn || !langDd || !langWrap) return;
+
+  function closeLang() { langDd.classList.remove("show"); }
+  function openLang() {
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
+    langDd.classList.add("show");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeLang);
+
+  // Hover to open (desktop), click still works as a fallback/for touch devices.
+  var hoverCloseTimer = null;
+  langWrap.addEventListener("mouseenter", function () {
+    clearTimeout(hoverCloseTimer);
+    openLang();
+  });
+  langWrap.addEventListener("mouseleave", function () {
+    hoverCloseTimer = setTimeout(closeLang, 150);
+  });
+
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (langDd.classList.contains("show")) closeLang(); else openLang();
+  });
+  document.addEventListener("click", function (e) {
+    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
+  });
+
+  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
+  var items = langDd.querySelectorAll(".lang-item");
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      if (langLabel) langLabel.innerHTML = this.innerHTML;
+      closeLang();
+    });
+  }
+})();
+</script>
+</body>
+</html>

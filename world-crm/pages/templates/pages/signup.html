@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign up for World CRM | 15-day Free Trial</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #fff;
+  }
+
+  /* ─── TOP NAV ─── */
+  .topnav {
+    position:fixed;
+    top:0;
+    left:380px;
+    right:0;
+    height:62px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 30px;
+    border-bottom:1px solid #e8e8e8;
+    z-index:100;
+}
+  .topnav-text {
+    font-size: 15px;
+    color: #555;
+    font-weight: 500;
+  }
+  .topnav-text a {
+    color: #d32f2f;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 5px;
+    letter-spacing: 0.05em;
+    font-size: 15px;
+  }
+
+  /* ─── PAGE LAYOUT ─── */
+  .page-layout {
+    display:block;
+  }
+
+  /* ─── LEFT PANEL (fixed, no scroll) ─── */
+  .left-panel {
+    position:fixed;
+    top:0;
+    left:0;
+    width:380px;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+  /* Top-left World logo */
+  .left-logo {
+    position: absolute;
+    top: 22px;
+    left: -24px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .left-logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5px;
+    width: 34px;
+    height: 34px;
+  }
+  .left-logo-grid span { border-radius: 3px; display: block; }
+  /* .lg1 { background: #e8433a; }
+  .lg2 { background: #f5a623; }
+  .lg3 { background: #4caf50; }
+  .lg4 { background: #2196f3; } */
+  .left-logo-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: whitesmoke;
+    letter-spacing: 0.04em;
+  }
+
+  /* Full mandala SVG background — covers entire left panel */
+  .left-bg {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+  }
+  .left-bg svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Centered quote content */
+  .left-content {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 36px 48px;
+    text-align: center;
+  }
+
+  .left-quote-text {
+    font-size: 15.5px;
+    color: white;
+    line-height: 1.78;
+    font-style: bold;
+    font-weight: 500;
+    margin-bottom: 24px;
+    font-family: 'Roboto', sans-serif;
+  }
+  .left-quote-text::before { content: '\201C'; }
+  .left-quote-text::after  { content: '\201D'; }
+
+  .left-author {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5bc8f5;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 4px;
+  }
+  .left-role {
+    font-size: 12px;
+    color: #7a9ab8;
+    font-weight: 400;
+  }
+
+  /* ─── RIGHT PANEL (scrollable) ─── */
+  .right-panel {
+    margin-left:380px;
+    margin-top:62px;
+    height:calc(100vh - 62px);
+    overflow-y:auto;
+    display:flex;
+    padding:40px 50px;
+}
+
+  /* ─── FORM AREA ─── */
+  .form-area {
+    width: 460px;
+    flex-shrink: 0;
+  }
+
+  /* World CRM Logo */
+  .world-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 26px;
+  }
+  /* Infinity/link icon for CRM */
+  .world-crm-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .world-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .world-brand .z-sub {
+    font-size: 11px;
+    color: #888;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    margin-bottom: 1px;
+  }
+  .world-brand .z-name {
+    font-size: 21px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.01em;
+  }
+
+  /* Headline */
+  .form-area h1 {
+    margin-top: -50px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.35;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Field */
+  .field {
+    margin-bottom: 18px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: black;
+    margin-bottom: 6px;
+  }
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=password],
+  .field input[type=tel] {
+    width: 100%;
+    height: 40px;
+    padding: 0 38px 0 12px;
+    border: 1px solid #555;
+    border-radius: 0px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    color: #1a1a1a;
+    background: #f4f7fb;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+  }
+  .field input:focus {
+    border-color: blueviolet;
+    background: #fff;
+    box-shadow:  0 0 1px rgba(74,144,217,0.14);
+  }
+  .field input.input-error {
+    border-color: #e11d48;
+    background: #fff5f5;
+  }
+  .field-error {
+    display: none;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #e11d48;
+    text-align: left;
+    margin-top: 6px;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .field-error.show { display: flex; }
+  .field-error::before { content: "⚠"; font-size: 11px; line-height: 1.4; }
+  .terms-row.input-error label { color: #e11d48; }
+  .terms-error {
+    display: none;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #e11d48;
+    text-align: left;
+    margin: -12px 0 16px;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .terms-error.show { display: flex; }
+  .terms-error::before { content: "⚠"; font-size: 11px; line-height: 1.4; }
+
+  /* Password wrapper */
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 38px; }
+  .pw-eye {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: #aaa;
+  }
+  .pw-eye svg { width: 18px; height: 18px; }
+
+  /* Phone row */
+  .phone-row { display: flex; gap: 0; }
+  .phone-cc {
+    height: 40px;
+    min-width: 56px;
+    padding: 0 12px;
+    border: 1px solid #555;
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    background: #edf0f5;
+    font-size: 15px;
+    color: black;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: 'Roboto', sans-serif;
+    flex-shrink: 0;
+  }
+  .phone-row input {
+    border-radius: 0 4px 4px 0 !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* IP notice */
+  .ip-note {
+    font-size: 13px;
+    color: #e87722;
+    margin-top: -10px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  /* Checkbox */
+  .terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .terms-row input[type=checkbox] {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    accent-color: #d32f2f;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .terms-row a { color: #1a73e8; text-decoration: none; }
+  .terms-row a:hover { text-decoration: underline; }
+
+  /* GET STARTED button */
+  .btn-start {
+    width: 100%;
+    height: 54px;
+    background: #e42527;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border: none;
+    border-radius: 0px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: 'Roboto', sans-serif;
+    transition: background 0.18s;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  /* .btn-start:hover { background: #b71c1c; } */
+  .btn-start svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* Divider */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #777;
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+
+  /* Social buttons */
+  .social-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .btn-social {
+    flex: 1;
+    height: 40px;
+    border-radius: 0px;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-google { color: #3c4043; border-color: #4285f4;}
+  .btn-google:hover { background: #f0f4ff; }
+  .btn-linkedin { background: #0077b5; border-color: #0077b5; color: #fff; }
+  .btn-linkedin:hover { background: #005d8f; }
+  .btn-social svg { flex-shrink: 0; }
+
+  /* Badges */
+  .badges-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 1.5px solid #bbb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .badge-bsi .b-top {
+    font-size: 9px;
+    font-weight: 900;
+    color: #c00;
+    letter-spacing: 0.04em;
+  }
+  .badge-bsi .b-iso {
+    font-size: 6.5px;
+    color: #333;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .badge-bsi .b-cert {
+    font-size: 5.5px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .badge-aicpa {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+  }
+  .badge-aicpa .ba-top {
+    font-size: 8px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.06em;
+  }
+  .badge-aicpa .ba-soc {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+  .badge-aicpa .ba-sub {
+    font-size: 5.5px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-gdpr {
+    background: #003da5;
+    border-color: #003da5;
+  }
+  .badge-gdpr .bg-stars {
+    font-size: 10px;
+    color: #ffd700;
+    letter-spacing: 1px;
+  }
+  .badge-gdpr .bg-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── ASIDE ─── */
+  .aside {
+    padding: 0 0 0 64px;
+    flex-shrink: 0;
+    width: 260px;
+  }
+  .aside-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+  .aside-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 7px;
+  }
+  .aside-phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+  }
+  .aside-phone svg { color: #555; flex-shrink: 0; }
+  .aside-reach {
+    font-size: 12px;
+    color: #666;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  .aside-email {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #1a73e8;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .aside-email:hover { text-decoration: underline; }
+  .aside-email svg { flex-shrink: 0; }
+
+  /* ─── FOOTER (inside right scroll) ─── */
+  .right-footer {
+    border-top: 1px solid #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0 0 0;
+    margin-top: 32px;
+    font-size: 12px;
+    color: #888;
+    width: 100%;
+  }
+  .right-footer .f-links a {
+    color: #555;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .right-footer .f-links a:hover { text-decoration: underline; }
+  .right-footer .f-links span {
+    margin: 0 8px;
+    color: #bbb;
+  }
+
+  /* Scrollbar styling for right panel */
+  .right-panel::-webkit-scrollbar { width: 6px; }
+  .right-panel::-webkit-scrollbar-track { background: transparent; }
+  .right-panel::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+  .right-panel::-webkit-scrollbar-thumb:hover { background: #bbb; }
+.server-messages { margin-bottom: 16px; }
+.server-messages p { padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 8px; }
+.server-messages .error-message { background: #fde8e8; color: #b91c1c; border: 1px solid #f5b5b5; }
+.server-messages .success-message { background: #e6f7ec; color: #087443; border: 1px solid #a7e3bd; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <span class="topnav-text">Have a World Account? <a href="{% url 'signin' %}">SIGN IN</a></span>
+</nav>
+
+<!-- PAGE LAYOUT -->
+<div class="page-layout">
+
+  <!-- LEFT PANEL (fixed, full height, no scroll) -->
+  <div class="left-panel">
+
+    <!-- Top-left World logo -->
+    <div class="left-logo">
+      <div class="left-logo-grid">
+        <span class="lg1"></span>
+        <span class="lg2"></span>
+        <span class="lg3"></span>
+        <span class="lg4"></span>
+      </div>
+      <span class="left-logo-name">WORLD</span>
+    </div>
+
+    <!-- Full mandala background SVG -->
+    <div class="left-bg">
+      <svg viewBox="0 0 370 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Deep blue base gradient -->
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#1a3060"/>
+            <stop offset="100%" stop-color="#080f22"/>
+          </radialGradient>
+          <radialGradient id="glowCenter" cx="50%" cy="42%" r="35%">
+            <stop offset="0%" stop-color="#2244aa" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#080f22" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="370" height="700" fill="url(#bgGrad)"/>
+        <rect width="370" height="700" fill="url(#glowCenter)"/>
+
+        <!-- Outer large mandala rings -->
+        <g transform="translate(185, 310)" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1">
+          <circle r="280"/>
+          <circle r="255"/>
+          <circle r="230"/>
+          <circle r="205"/>
+          <circle r="180"/>
+          <circle r="155"/>
+          <circle r="130"/>
+          <circle r="105"/>
+          <circle r="80"/>
+          <circle r="55"/>
+          <circle r="30"/>
+          <circle r="10"/>
+        </g>
+
+        <!-- Petal layers — large -->
+        <g transform="translate(185,310)" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1">
+          <!-- 8 petals large -->
+          <path d="M0,-280 Q140,-140 0,0 Q-140,-140 0,-280Z"/>
+          <path d="M0,280 Q140,140 0,0 Q-140,140 0,280Z"/>
+          <path d="M-280,0 Q-140,-140 0,0 Q-140,140 -280,0Z"/>
+          <path d="M280,0 Q140,-140 0,0 Q140,140 280,0Z"/>
+          <path d="M-198,-198 Q0,-198 0,0 Q-198,0 -198,-198Z"/>
+          <path d="M198,-198 Q198,0 0,0 Q0,-198 198,-198Z"/>
+          <path d="M-198,198 Q-198,0 0,0 Q0,198 -198,198Z"/>
+          <path d="M198,198 Q0,198 0,0 Q198,0 198,198Z"/>
+        </g>
+
+        <!-- Petal layers — medium -->
+        <g transform="translate(185,310)" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1">
+          <path d="M0,-155 Q78,-78 0,0 Q-78,-78 0,-155Z"/>
+          <path d="M0,155 Q78,78 0,0 Q-78,78 0,155Z"/>
+          <path d="M-155,0 Q-78,-78 0,0 Q-78,78 -155,0Z"/>
+          <path d="M155,0 Q78,-78 0,0 Q78,78 155,0Z"/>
+          <path d="M-110,-110 Q0,-110 0,0 Q-110,0 -110,-110Z"/>
+          <path d="M110,-110 Q110,0 0,0 Q0,-110 110,-110Z"/>
+          <path d="M-110,110 Q-110,0 0,0 Q0,110 -110,110Z"/>
+          <path d="M110,110 Q0,110 0,0 Q110,0 110,110Z"/>
+        </g>
+
+        <!-- Star/cross lines radiating -->
+        <g transform="translate(185,310)" stroke="rgba(255,255,255,0.04)" stroke-width="1">
+          <line x1="0" y1="-280" x2="0" y2="280"/>
+          <line x1="-280" y1="0" x2="280" y2="0"/>
+          <line x1="-198" y1="-198" x2="198" y2="198"/>
+          <line x1="198" y1="-198" x2="-198" y2="198"/>
+          <line x1="-106" y1="-255" x2="106" y2="255"/>
+          <line x1="106" y1="-255" x2="-106" y2="255"/>
+          <line x1="-255" y1="-106" x2="255" y2="106"/>
+          <line x1="-255" y1="106" x2="255" y2="-106"/>
+        </g>
+
+        <!-- Inner detailed petal ring -->
+        <g transform="translate(185,310)" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="0.8">
+          <path d="M0,-55 Q28,-28 0,0 Q-28,-28 0,-55Z"/>
+          <path d="M0,55 Q28,28 0,0 Q-28,28 0,55Z"/>
+          <path d="M-55,0 Q-28,-28 0,0 Q-28,28 -55,0Z"/>
+          <path d="M55,0 Q28,-28 0,0 Q28,28 55,0Z"/>
+          <path d="M-39,-39 Q0,-39 0,0 Q-39,0 -39,-39Z"/>
+          <path d="M39,-39 Q39,0 0,0 Q0,-39 39,-39Z"/>
+          <path d="M-39,39 Q-39,0 0,0 Q0,39 -39,39Z"/>
+          <path d="M39,39 Q0,39 0,0 Q39,0 39,39Z"/>
+        </g>
+
+        <!-- Decorative dots on rings -->
+        <g transform="translate(185,310)" fill="rgba(255,255,255,0.12)">
+          <circle cx="0" cy="-180" r="2"/>
+          <circle cx="127" cy="-127" r="2"/>
+          <circle cx="180" cy="0" r="2"/>
+          <circle cx="127" cy="127" r="2"/>
+          <circle cx="0" cy="180" r="2"/>
+          <circle cx="-127" cy="127" r="2"/>
+          <circle cx="-180" cy="0" r="2"/>
+          <circle cx="-127" cy="-127" r="2"/>
+
+          <circle cx="0" cy="-105" r="1.5"/>
+          <circle cx="74" cy="-74" r="1.5"/>
+          <circle cx="105" cy="0" r="1.5"/>
+          <circle cx="74" cy="74" r="1.5"/>
+          <circle cx="0" cy="105" r="1.5"/>
+          <circle cx="-74" cy="74" r="1.5"/>
+          <circle cx="-105" cy="0" r="1.5"/>
+          <circle cx="-74" cy="-74" r="1.5"/>
+
+          <circle cx="0" cy="-55" r="1.2"/>
+          <circle cx="39" cy="-39" r="1.2"/>
+          <circle cx="55" cy="0" r="1.2"/>
+          <circle cx="39" cy="39" r="1.2"/>
+          <circle cx="0" cy="55" r="1.2"/>
+          <circle cx="-39" cy="39" r="1.2"/>
+          <circle cx="-55" cy="0" r="1.2"/>
+          <circle cx="-39" cy="-39" r="1.2"/>
+        </g>
+
+        <!-- Outer corner flourishes -->
+        <g fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1">
+          <circle cx="0" cy="0" r="50" transform="translate(30,30)"/>
+          <circle cx="0" cy="0" r="50" transform="translate(340,30)"/>
+          <circle cx="0" cy="0" r="80" transform="translate(0,660)"/>
+          <circle cx="0" cy="0" r="80" transform="translate(370,660)"/>
+        </g>
+
+        <!-- Additional curved decorative arcs -->
+        <g transform="translate(185,310)" fill="none" stroke="rgba(100,160,255,0.06)" stroke-width="1">
+          <path d="M-230,0 Q-115,-230 0,-230 Q115,-230 230,0 Q115,230 0,230 Q-115,230 -230,0Z"/>
+          <path d="M-155,0 Q-78,-155 0,-155 Q78,-155 155,0 Q78,155 0,155 Q-78,155 -155,0Z"/>
+        </g>
+
+        <!-- Bottom fade overlay -->
+        <defs>
+          <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="60%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="rgba(8,15,34,0.7)"/>
+          </linearGradient>
+        </defs>
+        <rect width="370" height="700" fill="url(#bottomFade)"/>
+      </svg>
+    </div>
+
+    <!-- Centered quote + author -->
+    <div class="left-content">
+      <p class="left-quote-text">Salesforce does a nice job of making people think all other CRMs lack functionality. We checked out World and found that not only did it have all of the functionality Salesforce has, but the interface was much more thoughtful and well-designed. Our only challenge would really be changing platforms.</p>
+      <div class="left-author">Alex Tolbert</div>
+      <div class="left-role">CEO, Bernard Health</div>
+    </div>
+
+  </div><!-- /left-panel -->
+
+  <!-- RIGHT PANEL (scrollable) -->
+  <div class="right-panel">
+
+    <!-- FORM AREA -->
+    <div class="form-area">
+
+      <!-- World CRM Logo -->
+      <div class="world-logo">
+        <div class="world-crm-icon">
+          <!-- Infinity/link icon matching the screenshot -->
+          <!-- <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
+            <path d="M14 20c0-3.314 2.686-6 6-6s6 2.686 6 6-2.686 6-6 6" stroke="#c00" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M26 20c0 3.314-2.686 6-6 6s-6-2.686-6-6 2.686-6 6-6" stroke="#c00" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Link/chain icon -->
+            <path d="M6 20c0-4.418 3.582-8 8-8h4" stroke="#333" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M34 20c0 4.418-3.582 8-8 8h-4" stroke="#333" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        </div>
+
+      <h1>Get started with your 15-day free trial.</h1>
+
+      {% if messages %}
+      <div class="server-messages">
+        {% for message in messages %}
+          <p class="{% if message.tags %}{{ message.tags }}{% endif %}-message">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'signup' %}" id="signupForm">
+      {% csrf_token %}
+
+      <!-- Full Name -->
+      <div class="field">
+        <label for="fname">Full Name</label>
+        <input type="text" id="fname" name="full_name" autocomplete="name" placeholder=""/>
+        <p class="field-error" id="fnameError">Please enter your full name.</p>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder=""/>
+        <p class="field-error" id="emailError">Please enter your email.</p>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="pass">Create Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="pass" name="password"/>
+          <button class="pw-eye" type="button" onclick="togglePw()" title="Show/hide password">
+            <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p class="field-error" id="passError">Password cannot be less than 8 characters.</p>
+      </div>
+
+      <!-- Phone -->
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <div class="phone-row">
+          <div class="phone-cc">+91</div>
+          <input type="tel" id="phone" name="phone" autocomplete="tel"/>
+        </div>
+        <p class="field-error" id="phoneError">Please enter a valid mobile number.</p>
+      </div>
+
+      <p class="ip-note">It looks like you're in <strong>INDIA</strong> based on your IP.</p>
+
+      <!-- Terms -->
+      <div class="terms-row" id="termsRow">
+        <input type="checkbox" id="terms"/>
+        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+      </div>
+      <p class="terms-error" id="termsError">Please read and accept the Terms of Service and Privacy Policy.</p>
+
+      <!-- GET STARTED -->
+      <button class="btn-start" type="button" onclick="validateSignUp()">
+        <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="5 12 19 12"/><polyline points="13 6 19 12 13 18"/>
+        </svg> -->
+        GET STARTED
+      </button>
+      </form>
+
+      <!-- Or divider -->
+      <div class="or-divider">Or, Create a new account now</div>
+
+      <!-- Social buttons -->
+      <div class="social-row">
+        <button class="btn-social btn-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Sign in with Google
+        </button>
+        <button class="btn-social btn-linkedin" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          Sign in with LinkedIn
+        </button>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="badges-row">
+        <div class="badge badge-bsi">
+          <div class="b-top">bsi.</div>
+          <div class="b-iso">ISO/IEC<br>27001<br>Information Security<br>Management</div>
+          <div class="b-cert">CERTIFIED</div>
+        </div>
+        <div class="badge badge-bsi">
+          <div class="b-top">bsi.</div>
+          <div class="b-iso">ISO/IEC<br>27017 27018<br>Cloud Security<br>Personal Data</div>
+          <div class="b-cert">CERTIFIED</div>
+        </div>
+        <div class="badge badge-bsi">
+          <div class="b-top">bsi.</div>
+          <div class="b-iso">ISO/IEC<br>27701<br>Privacy Information<br>Management</div>
+          <div class="b-cert">CERTIFIED</div>
+        </div>
+        <div class="badge badge-aicpa">
+          <div class="ba-top">AICPA</div>
+          <div class="ba-soc">SOC</div>
+          <div class="ba-sub">Service Org</div>
+        </div>
+        <div class="badge badge-gdpr">
+          <div class="bg-stars">★★★</div>
+          <div class="bg-text">GDPR</div>
+        </div>
+      </div>
+
+      <!-- Footer inside scroll -->
+      <div class="right-footer" style="width:460px; max-width:100%;">
+        <div class="f-links">
+          <a href="#">Terms of Service</a>
+          <span>|</span>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div>© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</div>
+      </div>
+
+    </div><!-- /form-area -->
+
+    <!-- ASIDE -->
+    <div class="aside">
+      <div class="aside-title">Need assistance?</div>
+      <div class="aside-label">Contact our toll free number</div>
+      <div class="aside-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 13 15l.9-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        1800 103 1123
+      </div>
+      <div class="aside-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 13 15l.9-.9a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        1800 572 3535
+      </div>
+      <div class="aside-reach">Reach out to us</div>
+      <a class="aside-email" href="mailto:sales@zohocorp.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        sales@zohocorp.com
+      </a>
+    </div>
+
+  </div><!-- /right-panel -->
+
+</div><!-- /page-layout -->
+
+<script>
+  function togglePw() {
+    const inp = document.getElementById('pass');
+    const ico = document.getElementById('eye-icon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      ico.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+    } else {
+      inp.type = 'password';
+      ico.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    }
+  }
+
+  function setFieldError(inputEl, errorEl, show) {
+    if (show) {
+      inputEl.classList.add('input-error');
+      errorEl.classList.add('show');
+    } else {
+      inputEl.classList.remove('input-error');
+      errorEl.classList.remove('show');
+    }
+  }
+
+  function validateSignUp() {
+    let firstInvalid = null;
+    let allValid = true;
+
+    /* Full name */
+    const fname = document.getElementById('fname');
+    const fnameError = document.getElementById('fnameError');
+    const fnameValid = fname.value.trim().length > 0;
+    setFieldError(fname, fnameError, !fnameValid);
+    if (!fnameValid && !firstInvalid) firstInvalid = fname;
+    allValid = allValid && fnameValid;
+
+    /* Email */
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailVal = email.value.trim();
+    const emailValid = emailRe.test(emailVal);
+    emailError.textContent = emailVal ? 'Please enter a valid email.' : 'Please enter your email.';
+    setFieldError(email, emailError, !emailValid);
+    if (!emailValid && !firstInvalid) firstInvalid = email;
+    allValid = allValid && emailValid;
+
+    /* Password */
+    const pass = document.getElementById('pass');
+    const passError = document.getElementById('passError');
+    const passValid = pass.value.length >= 8;
+    setFieldError(pass, passError, !passValid);
+    if (!passValid && !firstInvalid) firstInvalid = pass;
+    allValid = allValid && passValid;
+
+    /* Phone */
+    const phone = document.getElementById('phone');
+    const phoneError = document.getElementById('phoneError');
+    const phoneRe = /^[0-9]{10}$/;
+    const phoneValid = phoneRe.test(phone.value.trim());
+    setFieldError(phone, phoneError, !phoneValid);
+    if (!phoneValid && !firstInvalid) firstInvalid = phone;
+    allValid = allValid && phoneValid;
+
+    /* Terms */
+    const terms = document.getElementById('terms');
+    const termsRow = document.getElementById('termsRow');
+    const termsError = document.getElementById('termsError');
+    const termsValid = terms.checked;
+    termsRow.classList.toggle('input-error', !termsValid);
+    termsError.classList.toggle('show', !termsValid);
+    if (!termsValid && !firstInvalid) firstInvalid = terms;
+    allValid = allValid && termsValid;
+
+    if (!allValid && firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    document.getElementById('signupForm').submit();
+    return true;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Prefill from the homepage's "Get started" card, if the visitor came from there.
+    try {
+      var pName = sessionStorage.getItem('prefill_full_name');
+      var pEmail = sessionStorage.getItem('prefill_email');
+      var pPhone = sessionStorage.getItem('prefill_phone');
+      if (pName) document.getElementById('fname').value = pName;
+      if (pEmail) document.getElementById('email').value = pEmail;
+      if (pPhone) document.getElementById('phone').value = pPhone;
+      sessionStorage.removeItem('prefill_full_name');
+      sessionStorage.removeItem('prefill_email');
+      sessionStorage.removeItem('prefill_phone');
+    } catch (e) { /* sessionStorage unavailable — fine, just start blank */ }
+
+    const pairs = [
+      ['fname', 'fnameError'],
+      ['email', 'emailError'],
+      ['pass', 'passError'],
+      ['phone', 'phoneError']
+    ];
+    pairs.forEach(function (p) {
+      const inputEl = document.getElementById(p[0]);
+      const errorEl = document.getElementById(p[1]);
+      inputEl.addEventListener('input', function () {
+        setFieldError(inputEl, errorEl, false);
+      });
+    });
+    const terms = document.getElementById('terms');
+    terms.addEventListener('change', function () {
+      document.getElementById('termsRow').classList.remove('input-error');
+      document.getElementById('termsError').classList.remove('show');
+    });
+  });
+</script>
+</body>
+</html>
