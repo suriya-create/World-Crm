@@ -1029,5 +1029,32 @@
     });
   });
 </script>
+
+<style id="rwd-signup">
+/* ===== sign up ===== */
+/* laptops: when form + help panel no longer fit side by side, help panel drops underneath */
+.right-panel{flex-wrap:wrap;align-content:flex-start;gap:32px 0}
+.form-area{width:min(460px,100%)}
+.aside{width:min(260px,100%)}
+@media (max-width:1180px){
+  .right-panel{padding:36px 32px}
+}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  body{display:flex;flex-direction:column}
+  .page-layout{display:contents}
+  .left-panel{order:1;position:relative;left:auto;top:auto;width:100%;height:auto;min-height:240px}
+  .left-content{padding:64px 24px 36px}
+  .left-logo{left:16px;top:16px}
+  .topnav{order:2;position:static;left:auto;right:auto;height:auto;padding:14px 20px;justify-content:center}
+  .right-panel{order:3;margin:0;height:auto;overflow:visible;padding:28px 20px 40px;flex-direction:column;align-items:center;flex-wrap:nowrap}
+  .form-area,.aside{width:100%;max-width:460px}
+}
+@media (max-width:420px){
+  .right-panel{padding:24px 16px 36px}
+  .left-content{padding:60px 18px 28px}
+}
+
+</style>
 </body>
 </html>

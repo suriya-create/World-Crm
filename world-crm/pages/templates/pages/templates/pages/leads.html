@@ -439,5 +439,17 @@ loadWidgets();
 loadOwners();
 loadLeads();
 </script>
+
+<style id="rwd-leads">
+/* ===== leads (Tailwind page) ===== */
+@media (max-width:420px){
+  header.sticky{padding-left:12px!important;padding-right:12px!important;gap:8px!important}
+  header.sticky a.shrink-0 span{display:none}
+  header.sticky .ml-auto{gap:8px!important;min-width:0}
+}
+table{max-width:100%}
+.bg-white.rounded-xl.border{overflow-x:auto!important}
+
+</style>
 </body>
 </html>

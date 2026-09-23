@@ -764,5 +764,65 @@
   }
   renderCalendar();
 </script>
+
+<style id="rwd-admin">
+/* ===== admin / admit app shell ===== */
+#rwdMenuBtn{display:none}
+#rwdOverlay{display:none}
+@media (max-width:900px){
+  #rwdMenuBtn,#btnHamburger{display:flex!important;flex-shrink:0}
+  #sidebar{position:fixed;top:0;left:0;bottom:0;z-index:120;height:100%;transform:translateX(-100%);transition:transform .22s ease;box-shadow:none}
+  #sidebar.open{transform:translateX(0);box-shadow:0 0 30px rgba(0,0,0,.25)}
+  #rwdOverlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:110}
+  body.rwd-menu-open #rwdOverlay{display:block}
+  #content{padding:18px 18px 32px}
+}
+@media (max-width:700px){
+  #page-title{display:none}
+  .search-wrap{margin-left:0;max-width:none}
+}
+@media (max-width:600px){
+  #topbar{flex-wrap:wrap;height:auto;min-height:var(--topbar-h);padding:8px 12px;gap:8px 6px;row-gap:8px}
+  .search-wrap{order:3;flex:1 1 100%;min-width:0}
+  .topbar-right{gap:2px;min-width:0;flex-wrap:wrap}
+  .icon-btn{width:34px;height:34px}
+  .dropdown{position:fixed;top:112px;left:12px;right:12px;width:auto}
+  #content{padding:14px 12px 28px}
+  .toolbar .table-search{max-width:none;flex:1 1 100%}
+  .row-count{margin-left:0}
+  .view-head h2{font-size:17px}
+}
+@media (max-width:359px){
+  .stats-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (min-width:1800px){
+  #content{padding-left:max(26px,calc((100% - 1700px)/2));padding-right:max(26px,calc((100% - 1700px)/2))}
+}
+
+</style>
+<script id="rwd-admin-js">
+/* Off-canvas sidebar for the admin / admit consoles */
+(function () {
+  var sb = document.getElementById('sidebar'), tb = document.getElementById('topbar');
+  if (!sb || !tb) return;
+  var btn = document.getElementById('btnHamburger');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'rwdMenuBtn'; btn.className = 'icon-btn';
+    btn.setAttribute('aria-label', 'Open menu');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    tb.insertBefore(btn, tb.firstChild);
+  }
+  var ov = document.createElement('div'); ov.id = 'rwdOverlay'; document.body.appendChild(ov);
+  function sync() { document.body.classList.toggle('rwd-menu-open', sb.classList.contains('open')); }
+  new MutationObserver(sync).observe(sb, { attributes: true, attributeFilter: ['class'] });
+  if (btn.id === 'rwdMenuBtn') btn.addEventListener('click', function () { sb.classList.toggle('open'); });
+  ov.addEventListener('click', function () { sb.classList.remove('open'); });
+  sb.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-item')) sb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sb.classList.remove('open'); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) sb.classList.remove('open'); });
+})();
+
+</script>
 </body>
 </html>

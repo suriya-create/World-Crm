@@ -7389,6 +7389,165 @@
       }
     })();
   </script>
+
+<style id="rwd-home">
+/* =====================================================================
+   RESPONSIVE LAYER — shared by the marketing pages
+   (home · pricing · compare · calculator · request · order summary)
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,canvas{max-width:100%}
+body{overflow-wrap:break-word}
+
+/* ---------- burger button (hidden on desktop) ---------- */
+.main-nav .nav-burger{display:none;width:42px;height:42px;padding:0;border:1px solid #e3e3e3;border-radius:10px;background:#fff;cursor:pointer;flex-shrink:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.main-nav .nav-burger span{display:block;width:20px;height:2px;background:#111;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.main-nav.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.main-nav.nav-open .nav-burger span:nth-child(2){opacity:0}
+.main-nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* wide screens: nav + utility bar line up with the centred content */
+@media (min-width:1700px){
+  .main-nav{padding-left:max(48px,calc((100% - 1600px)/2));padding-right:max(48px,calc((100% - 1600px)/2))}
+  .top-bar{padding-left:max(20px,calc((100% - 1600px)/2));padding-right:max(20px,calc((100% - 1600px)/2))}
+}
+
+/* ---------- tablets & phones: slide-down menu ---------- */
+@media (max-width:900px){
+  .main-nav{gap:12px}
+  .main-nav .nav-burger{display:inline-flex}
+  .main-nav .nav-actions{margin-left:auto}
+  .main-nav .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;padding:6px 16px 20px;
+    border-bottom:1px solid #e8e8e8;box-shadow:0 18px 30px rgba(0,0,0,.12);
+    max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);
+    overflow-y:auto;z-index:250;
+  }
+  .main-nav.nav-open .nav-links{display:flex}
+  .main-nav .nav-links>li{width:100%}
+  .main-nav .nav-links>li>a{
+    width:100%;justify-content:space-between;
+    padding:14px 8px;font-size:16px;border-radius:0;border-bottom:1px solid #f0f0f0;
+  }
+  .main-nav .nav-item.has-drop::after{display:none}
+  .main-nav .nav-links .nav-item.has-drop .nav-drop{
+    display:none!important;position:static!important;transform:none!important;
+    min-width:0!important;width:100%;opacity:1!important;pointer-events:auto!important;
+    flex-direction:column;background:transparent;border:0;border-radius:0;box-shadow:none;
+    padding:4px 0 8px 10px;gap:0;
+  }
+  .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{display:flex!important}
+  .main-nav .nav-drop::before{display:none!important}
+  .main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:10px}
+  .main-nav .nav-item.has-drop.m-open>a .chev i{transform:rotate(180deg)}
+  .main-nav .nav-item.has-drop>a .chev i{transition:transform .2s ease}
+  .main-nav .nd-link{padding:10px 8px;font-size:14px}
+}
+@media (max-width:480px){
+  .main-nav{padding-left:14px!important;padding-right:14px!important}
+  .main-nav .nav-actions{gap:8px}
+  .main-nav .btn-zia{padding:7px 12px}
+  .main-nav .btn-nav-start{padding:8px 12px;font-size:13px}
+  .main-nav .logo-label{margin-left:6px}
+}
+@media (max-width:359px){
+  .main-nav .btn-zia{display:none}
+}
+
+/* ---------- shared dark footer ---------- */
+@media (max-width:900px){
+  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}
+  .footer-top>*{min-width:0}
+  .footer-top>*:first-child{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .footer-top{grid-template-columns:minmax(0,1fr)!important}
+  .footer-inner{padding-left:20px!important;padding-right:20px!important}
+}
+.footer-top a,.footer-col a{overflow-wrap:anywhere}
+
+/* floating "We're Online" chat teaser: keep only the round button on phones */
+@media (max-width:600px){
+  .chat-widget{bottom:12px!important;right:12px!important;padding:8px!important;gap:0!important}
+  .chat-widget .chat-text{display:none!important}
+}
+
+/* ===== home ===== */
+.phone-group{min-width:0}
+.phone-input{min-width:0;width:100%}
+.signup-card input,.signup-card select{max-width:100%}
+
+/* product mock ("CRM screenshot"): keep its 1040px design width and scale it down on small screens */
+@media (max-width:1160px){
+  .tr-crm-shot-outer{padding:12px 12px 0;overflow:hidden}
+  .tr-crm-shot-inner{width:1040px;min-width:1040px;max-width:none}
+}
+
+</style>
+<script id="rwd-home-js">
+/* Mobile menu for the shared World CRM navigation bar */
+(function () {
+  var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
+  var links = nav && nav.querySelector('.nav-links');
+  if (!nav || !links) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'nav-burger';
+  btn.setAttribute('aria-label', 'Toggle menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  var actions = nav.querySelector('.nav-actions');
+  (actions || nav).appendChild(btn);
+
+  function setOpen(open) {
+    nav.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) {
+      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
+    }
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('nav-open')); });
+
+  Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!mq.matches) return;
+      e.preventDefault();
+      var li = a.parentElement, was = li.classList.contains('m-open');
+      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
+      if (!was) li.classList.add('m-open');
+    });
+  });
+  links.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function (e) { if (mq.matches && !nav.contains(e.target)) setOpen(false); });
+  var onChange = function () { if (!mq.matches) setOpen(false); };
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
+})();
+
+/* scale the CRM product mock to the available width (small screens) */
+(function () {
+  var o = document.querySelector('.tr-crm-shot-outer'), i = document.querySelector('.tr-crm-shot-inner');
+  if (!o || !i) return;
+  function fit() {
+    i.style.zoom = '';
+    if (window.innerWidth > 1160) return;
+    var cs = getComputedStyle(o);
+    var avail = o.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    i.style.zoom = Math.min(1, avail / 1040);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+})();
+
+</script>
 </body>
 
 </html>
