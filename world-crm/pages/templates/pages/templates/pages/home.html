@@ -7474,16 +7474,26 @@ body{overflow-wrap:break-word}
   .chat-widget .chat-text{display:none!important}
 }
 
+/* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
+   no matter what a fixed-width mockup below tries to do. */
+html, body{overflow-x:hidden;max-width:100vw}
+
 /* ===== home ===== */
 .phone-group{min-width:0}
 .phone-input{min-width:0;width:100%}
 .signup-card input,.signup-card select{max-width:100%}
 
-/* product mock ("CRM screenshot"): keep its 1040px design width and scale it down on small screens */
+/* product mock ("CRM screenshot"): keep its 1040px design width and scale it down to fit on small screens */
 @media (max-width:1160px){
-  .tr-crm-shot-outer{padding:12px 12px 0;overflow:hidden}
-  .tr-crm-shot-inner{width:1040px;min-width:1040px;max-width:none}
+  .tr-crm-shot-outer{padding:12px 12px 0;overflow:hidden;min-width:0}
+  .tr-crm-shot-inner{width:1040px;min-width:1040px;max-width:none;transform-origin:top left}
 }
+/* "Track deals... in your pocket" phone scene: scaled the same way instead of
+   scrolling sideways, so both phones + QR panels are always fully visible */
+.fscene-wrap{overflow:visible;min-width:0;display:flex;justify-content:center}
+.fscene-outer{min-width:0!important;width:900px;flex:none;transform-origin:top center;margin:0}
+/* neutralize the accidental fixed 900px inline width on the CEO name span */
+.video-caption .role span{width:auto!important;font-size:15px!important}
 
 </style>
 <script id="rwd-home-js">
@@ -7531,20 +7541,35 @@ body{overflow-wrap:break-word}
   if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
 })();
 
-/* scale the CRM product mock to the available width (small screens) */
+/* Scale fixed-design-width mockups to fit the viewport (product screenshot + phone scene).
+   Uses transform:scale (not CSS zoom) and syncs the wrapper's own height so the page
+   never overflows horizontally and never collapses vertically, on any mobile browser. */
 (function () {
-  var o = document.querySelector('.tr-crm-shot-outer'), i = document.querySelector('.tr-crm-shot-inner');
-  if (!o || !i) return;
-  function fit() {
-    i.style.zoom = '';
-    if (window.innerWidth > 1160) return;
-    var cs = getComputedStyle(o);
-    var avail = o.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    i.style.zoom = Math.min(1, avail / 1040);
+  function fitter(outerSel, innerSel, naturalWidth, maxWidth) {
+    var outer = document.querySelector(outerSel), inner = document.querySelector(innerSel);
+    if (!outer || !inner) return function () {};
+    return function fit() {
+      inner.style.transform = '';
+      inner.style.marginBottom = '';
+      if (window.innerWidth > (maxWidth || 1160)) { outer.style.height = ''; return; }
+      var cs = getComputedStyle(outer);
+      var avail = outer.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+      var scale = Math.min(1, avail / naturalWidth);
+      inner.style.transform = 'scale(' + scale + ')';
+      var h = inner.getBoundingClientRect().height / (parseFloat(inner.style.zoom) || 1);
+      // measure natural (unscaled) height directly instead of relying on prior transform
+      inner.style.transform = 'none';
+      var naturalH = inner.getBoundingClientRect().height;
+      inner.style.transform = 'scale(' + scale + ')';
+      outer.style.height = Math.ceil(naturalH * scale) + parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0) + 'px';
+    };
   }
-  fit();
-  window.addEventListener('resize', fit);
-  window.addEventListener('load', fit);
+  var fitMock = fitter('.tr-crm-shot-outer', '.tr-crm-shot-inner', 1040, 1160);
+  var fitScene = fitter('.fscene-wrap', '.fscene-outer', 900, 1160);
+  function run() { fitMock(); fitScene(); }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  run();
 })();
 
 </script>

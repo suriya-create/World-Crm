@@ -1235,6 +1235,10 @@ body{overflow-wrap:break-word}
   .chat-widget .chat-text{display:none!important}
 }
 
+/* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
+   no matter what a fixed-width mockup below tries to do. */
+html, body{overflow-x:hidden;max-width:100vw}
+
 /* ===== compare ===== */
 
 </style>
