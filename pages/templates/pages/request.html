@@ -136,13 +136,6 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
 .footer-sep{color:#ccc}
 .footer-copy{font-size:12.5px;color:#777}
 
-/* ─── CHAT WIDGET ─── */
-.chat-widget{position:fixed;bottom:22px;right:22px;z-index:400;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.chat-bubble{background:#fff;border:1px solid #e0e3ed;border-radius:10px 10px 0 10px;padding:11px 15px;box-shadow:0 4px 18px rgba(0,0,0,.13);max-width:210px}
-.chat-bubble strong{display:block;font-size:13px;font-weight:600;color:#111;margin-bottom:2px}
-.chat-bubble span{font-size:12px;color:#666}
-.chat-trigger{width:48px;height:48px;background:#1a56db;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(26,86,219,.38);border:none}
-.chat-trigger svg{width:23px;height:23px}
 /* ── TOP UTILITY BAR (shared across pages) ── */
 .top-bar {
   display: flex;
@@ -710,6 +703,14 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
     </a>
 
     <ul class="nav-links" id="navLinks">
+      <!-- Mobile-only search row -->
+      <li class="nav-search-item">
+        <div class="nav-search-box">
+          <input type="text" class="nav-search-input" placeholder="Search World CRM" />
+          <i class="fas fa-search"></i>
+        </div>
+      </li>
+
       <!-- Features -->
       <li class="nav-item has-drop" data-drop="features">
         <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
@@ -815,12 +816,35 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
           </div>
         </div>
       </li>
-    </ul>
+    
+      <!-- Mobile-only: Sign In + All Products -->
+      <li class="nav-mobile-extra">
+        {% if not user.is_authenticated %}
+        <a href="{% url 'signin' %}" class="nav-mobile-signin">Sign In</a>
+        {% endif %}
+        <a href="{% url 'home' %}" class="nav-mobile-allproducts">All Products</a>
+      </li>
+</ul>
 
     <div class="nav-actions">
       <button class="btn-zia">Ask Zia ✦</button>
     </div>
   </nav>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Fixed mobile bottom bar: menu toggle + Sign Up CTA (matches reference mobile layout) -->
+  <div class="mobile-nav-bar" id="mobileNavBar">
+    <button type="button" class="nav-burger" id="navBurgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    {% if user.is_authenticated %}
+    <a href="{% url 'admit_dashboard' %}" class="mobile-nav-signup">DASHBOARD</a>
+    {% else %}
+    <a href="{% url 'signup' %}" class="mobile-nav-signup">SIGN UP</a>
+    {% endif %}
+  </div>
 
 <!-- MAIN -->
 <div class="page-wrap">
@@ -1023,19 +1047,6 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
   </div>
   <span class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</span>
 </footer>
-
-<!-- CHAT WIDGET -->
-<div class="chat-widget">
-  <div class="chat-bubble">
-    <strong>We're Online!</strong>
-    <span>How may I help you today?</span>
-  </div>
-  <button class="chat-trigger" type="button" aria-label="Open chat">
-    <svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 16.5a2.5 2.5 0 01-2.5 2.5H7L2 24V5a2.5 2.5 0 012.5-2.5h15A2.5 2.5 0 0122 5v11.5z"/>
-    </svg>
-  </button>
-</div>
 
 <script>
   // ── Build plus-grid (top-right corner, 22 cols × 8 rows) ──
@@ -1314,11 +1325,17 @@ img,video,canvas{max-width:100%}
 body{overflow-wrap:break-word}
 
 /* ---------- burger button (hidden on desktop) ---------- */
-.main-nav .nav-burger{display:none;width:42px;height:42px;padding:0;border:1px solid #e3e3e3;border-radius:10px;background:#fff;cursor:pointer;flex-shrink:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.main-nav .nav-burger span{display:block;width:20px;height:2px;background:#111;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
-.main-nav.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.main-nav.nav-open .nav-burger span:nth-child(2){opacity:0}
-.main-nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-burger{display:none;width:42px;height:42px;padding:0;border:1px solid #e3e3e3;border-radius:10px;background:#fff;cursor:pointer;flex-shrink:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:20px;height:2px;background:#111;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- fixed mobile bottom bar (menu toggle + Sign Up) ---------- */
+.mobile-nav-bar{display:none}
+.nav-backdrop{position:fixed;inset:0;background:rgba(15,15,20,.45);z-index:590;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.nav-backdrop.show{opacity:1;pointer-events:auto}
+body.nav-scroll-lock{overflow:hidden}
 
 /* wide screens: nav + utility bar line up with the centred content */
 @media (min-width:1700px){
@@ -1326,48 +1343,126 @@ body{overflow-wrap:break-word}
   .top-bar{padding-left:max(20px,calc((100% - 1600px)/2));padding-right:max(20px,calc((100% - 1600px)/2))}
 }
 
-/* ---------- tablets & phones: slide-down menu ---------- */
+/* ---------- tablets & phones: bottom-sheet menu ---------- */
 @media (max-width:900px){
   .main-nav{gap:12px}
-  .main-nav .nav-burger{display:inline-flex}
   .main-nav .nav-actions{margin-left:auto}
   .main-nav .nav-links{
-    display:none;position:absolute;top:100%;left:0;right:0;
+    display:flex;position:fixed;left:0;right:0;bottom:60px;top:auto;
     flex-direction:column;align-items:stretch;gap:0;
-    background:#fff;padding:6px 16px 20px;
-    border-bottom:1px solid #e8e8e8;box-shadow:0 18px 30px rgba(0,0,0,.12);
-    max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);
-    overflow-y:auto;z-index:250;
+    background:#fff;padding:10px 16px 18px;
+    border-radius:20px 20px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.18);
+    max-height:75vh;max-height:75dvh;overflow-y:auto;z-index:600;
+    transform:translateY(18px);opacity:0;visibility:hidden;
+    transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .18s ease,visibility 0s linear .22s;
   }
-  .main-nav.nav-open .nav-links{display:flex}
+  .main-nav.nav-open .nav-links{
+    transform:translateY(0);opacity:1;visibility:visible;
+    transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .18s ease;
+  }
+  /* .main-nav is its own stacking context (position:sticky + z-index:200), so
+     .nav-links (z-index:600) only stacked *inside* that context and never
+     actually beat the page-level .nav-backdrop (590) / .mobile-nav-bar (610).
+     Raising the whole context above both fixes clicks + visual dimming. */
+  .main-nav.nav-open{z-index:650}
+  .main-nav.nav-open .nav-links,
+  .main-nav.nav-open .nav-links>li>a,
+  .main-nav.nav-open .nav-links button,
+  .main-nav.nav-open .nav-links .nd-head{pointer-events:auto}
   .main-nav .nav-links>li{width:100%}
   .main-nav .nav-links>li>a{
     width:100%;justify-content:space-between;
-    padding:14px 8px;font-size:16px;border-radius:0;border-bottom:1px solid #f0f0f0;
+    padding:15px 8px;font-size:16px;font-weight:600;border-radius:0;border-bottom:1px solid #f0f0f0;
   }
   .main-nav .nav-item.has-drop::after{display:none}
+  /* submenu panel: sits statically right below the tapped item and slides
+     open/closed smoothly instead of an instant display:none/flex swap */
   .main-nav .nav-links .nav-item.has-drop .nav-drop{
-    display:none!important;position:static!important;transform:none!important;
-    min-width:0!important;width:100%;opacity:1!important;pointer-events:auto!important;
-    flex-direction:column;background:transparent;border:0;border-radius:0;box-shadow:none;
-    padding:4px 0 8px 10px;gap:0;
+    display:flex!important;position:static!important;transform:none!important;
+    min-width:0!important;width:100%;pointer-events:none;
+    flex-direction:column;background:#fff;border:0;border-radius:14px;box-shadow:none;
+    padding:0 0 0 4px;gap:0;margin:0 0 0 4px;
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .22s ease,padding .32s ease;
   }
-  .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{display:flex!important}
+  .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{
+    max-height:2400px;opacity:1;pointer-events:auto;padding:4px 0 10px 4px;
+    transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease .04s,padding .38s ease;
+  }
   .main-nav .nav-drop::before{display:none!important}
-  .main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:10px}
+  .main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:4px;border-bottom:1px solid #f0f0f0}
+  .main-nav .nd-col:last-child{border-bottom:0;margin-bottom:0}
   .main-nav .nav-item.has-drop.m-open>a .chev i{transform:rotate(180deg)}
   .main-nav .nav-item.has-drop>a .chev i{transition:transform .2s ease}
-  .main-nav .nd-link{padding:10px 8px;font-size:14px}
+  /* nested (level-2) accordion: tap a category head to reveal its links,
+     arrow flips instantly, only one open at a time */
+  .main-nav .nd-col .nd-head{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:15px;font-weight:700;text-transform:none;letter-spacing:normal;color:#111;
+    margin-bottom:0;padding:13px 6px;border-bottom:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;user-select:none;
+  }
+  .main-nav .nd-col .nd-head::after{
+    content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;font-size:13px;color:#9aa0b4;
+    margin-left:10px;flex-shrink:0;transition:transform .2s ease,color .2s ease;
+  }
+  .main-nav .nd-col.nd-open>.nd-head::after{transform:rotate(90deg);color:#226DB4}
+  .main-nav .nd-col .nd-link{
+    display:flex;align-items:center;gap:8px;margin-left:6px;padding:0 6px;font-size:14px;
+    max-height:0;opacity:0;overflow:hidden;pointer-events:none;
+    transition:max-height .22s ease,opacity .16s ease,padding .22s ease;
+  }
+  .main-nav .nd-col .nd-link::before{content:"\2022";color:#c6cad6;font-size:16px;line-height:1;flex-shrink:0}
+  .main-nav .nd-col .nd-link i{display:none}
+  .main-nav .nd-col .nd-link::after{content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;font-size:11px;color:#c7cad4;margin-left:auto;flex-shrink:0}
+  .main-nav .nd-col.nd-open .nd-link{max-height:48px;opacity:1;padding:11px 6px;pointer-events:auto}
+  /* mobile-only search row inside the sheet */
+  .nav-search-item{display:block!important;padding:2px 4px 12px}
+  .nav-search-box{display:flex;align-items:center;gap:10px;background:#f2f3f6;border-radius:10px;padding:0 14px;height:46px}
+  .nav-search-box input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:15px;font-family:inherit;color:#111}
+  .nav-search-box i{color:#9aa0b4;font-size:14px}
+  /* mobile-only Sign In / All Products rows */
+  .nav-mobile-extra{display:flex!important;flex-direction:column;padding-top:4px}
+  .nav-mobile-extra a{padding:14px 8px;font-size:16px;font-weight:700;border-bottom:1px solid #f0f0f0}
+  .nav-mobile-extra a:last-child{border-bottom:none}
+  .nav-mobile-extra .nav-mobile-signin{color:#e53935}
+  .nav-mobile-extra .nav-mobile-allproducts{color:#111}
+  /* fixed bottom bar */
+  .mobile-nav-bar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:610;background:#181818}
+  .mobile-nav-bar .nav-burger{display:inline-flex;margin:9px;border-color:#3a3a3a;background:#242424}
+  .mobile-nav-bar .nav-burger span{background:#fff}
+  .mobile-nav-signup{flex:1;display:flex;align-items:center;justify-content:center;background:#e53935;color:#fff;font-weight:700;font-size:15px;letter-spacing:.4px}
+  body{padding-bottom:60px}
 }
+
+/* Desktop & tablet only: nav-search-item / nav-mobile-extra (Sign In, All Products)
+   stay mobile-only. Desktop already hides them by default; this covers the tablet
+   range, overriding the mobile "show" rules above for widths > 640px. */
+@media (min-width:641px){
+  .nav-search-item,
+  .nav-mobile-extra,
+  .nav-mobile-extra .nav-mobile-signin,
+  .nav-mobile-extra .nav-mobile-allproducts{display:none!important}
+}
+
 @media (max-width:480px){
   .main-nav{padding-left:14px!important;padding-right:14px!important}
-  .main-nav .nav-actions{gap:8px}
-  .main-nav .btn-zia{padding:7px 12px}
   .main-nav .btn-nav-start{padding:8px 12px;font-size:13px}
   .main-nav .logo-label{margin-left:6px}
 }
-@media (max-width:359px){
-  .main-nav .btn-zia{display:none}
+
+/* ---------- mobile top bar: logo centred lockup, matches the reference ---------- */
+@media (max-width:640px){
+  .top-bar{display:none}
+  .main-nav{flex-wrap:wrap;justify-content:center;align-items:center;row-gap:14px;height:auto;padding:14px 16px 12px}
+  .main-nav .nav-actions{display:none!important}
+  .main-nav .logo{order:2;margin:0 auto;gap:10px;justify-content:center}
+  .main-nav .nav-links{order:3}
+  .main-nav.scrolled .btn-nav-start{width:100%;justify-content:center}
+  .main-nav .logo-svg{width:40px;height:26px}
+  .main-nav .logo-label{margin-left:0}
+  .main-nav .logo-world{font-size:12px;font-weight:500;letter-spacing:.3px}
+  .main-nav .logo-crm{font-size:24px}
 }
 
 /* ---------- shared dark footer ---------- */
@@ -1381,12 +1476,6 @@ body{overflow-wrap:break-word}
   .footer-inner{padding-left:20px!important;padding-right:20px!important}
 }
 .footer-top a,.footer-col a{overflow-wrap:anywhere}
-
-/* floating "We're Online" chat teaser: keep only the round button on phones */
-@media (max-width:600px){
-  .chat-widget{bottom:12px!important;right:12px!important;padding:8px!important;gap:0!important}
-  .chat-widget .chat-text{display:none!important}
-}
 
 /* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
    no matter what a fixed-width mockup below tries to do. */
@@ -1426,43 +1515,80 @@ html, body{overflow-x:hidden;max-width:100vw}
 (function () {
   var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
   var links = nav && nav.querySelector('.nav-links');
-  if (!nav || !links) return;
+  var btn = document.getElementById('navBurgerBtn');
+  var backdrop = document.getElementById('navBackdrop');
+  if (!nav || !links || !btn) return;
   var mq = window.matchMedia('(max-width: 900px)');
 
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'nav-burger';
-  btn.setAttribute('aria-label', 'Toggle menu');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<span></span><span></span><span></span>';
-  var actions = nav.querySelector('.nav-actions');
-  (actions || nav).appendChild(btn);
+  function closeAllSubmenus() {
+    Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) {i.classList.remove('m-open');});
+    Array.prototype.forEach.call(links.querySelectorAll('.nd-open'), function (i) {i.classList.remove('nd-open');});
+  }
 
   function setOpen(open) {
     nav.classList.toggle('nav-open', open);
+    btn.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!open) {
-      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
-    }
+    if (backdrop) backdrop.classList.toggle('show', open);
+    document.body.classList.toggle('nav-scroll-lock', open && mq.matches);
+    if (!open) closeAllSubmenus();
   }
-  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('nav-open')); });
+  btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});
+  if (backdrop) backdrop.addEventListener('click', function () {setOpen(false);});
 
+  /* Level 1: Features / Platform / Customers / Resources / Free Tools */
   Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
     a.addEventListener('click', function (e) {
       if (!mq.matches) return;
       e.preventDefault();
       var li = a.parentElement, was = li.classList.contains('m-open');
-      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
+      closeAllSubmenus();
       if (!was) li.classList.add('m-open');
     });
   });
+
+  /* Level 2: nested category headers (e.g. "AI") inside an open dropdown panel.
+     Each .nd-col is one collapsible group: its .nd-head is the toggle, the
+     .nd-link rows that follow are its children. Only one group per panel
+     stays open at a time, and it opens/closes instantly + animates smoothly
+     via the .nd-open CSS transition. */
+  Array.prototype.forEach.call(links.querySelectorAll('.nd-col'), function (col) {
+    var head = col.querySelector('.nd-head');
+    if (!head) return;
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'false');
+    function toggleCol() {
+      if (!mq.matches) return;
+      var panel = col.closest('.nav-drop');
+      var was = col.classList.contains('nd-open');
+      if (panel) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.nd-col.nd-open'), function (c) {
+          c.classList.remove('nd-open');
+          var h = c.querySelector('.nd-head');
+          if (h) h.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (!was) {
+        col.classList.add('nd-open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    }
+    head.addEventListener('click', function (e) {e.preventDefault(); e.stopPropagation(); toggleCol();});
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); toggleCol();}
+    });
+  });
+
   links.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  document.addEventListener('click', function (e) { if (mq.matches && !nav.contains(e.target)) setOpen(false); });
-  var onChange = function () { if (!mq.matches) setOpen(false); };
+  document.addEventListener('keydown', function (e) {if (e.key === 'Escape') setOpen(false);});
+  document.addEventListener('click', function (e) {
+    if (mq.matches && !nav.contains(e.target) && e.target !== btn && !btn.contains(e.target)) setOpen(false);
+  });
+  var onChange = function () {if (!mq.matches) setOpen(false);};
   if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
 })();
 
