@@ -293,8 +293,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      color: #6b7280;
+      font-size: 20px;
+      color: #333;
       box-shadow: none;
       vertical-align: middle;
       margin-right: 2px;
@@ -471,7 +471,7 @@
     }
 
     .logo-svg {
-      width: 40px;
+      width: 50px;
       height: 28px;
       display: block;
       flex-shrink: 0;
@@ -531,6 +531,11 @@
       display: flex;
       align-items: center;
       gap: 2px;
+    }
+
+    .nav-search-item,
+    .nav-mobile-extra {
+      display: none;
     }
 
     .nav-links li a {
@@ -2937,6 +2942,21 @@
       justify-content: center;
     }
 
+    .crm-images-section {
+      background: #fdf3ea;
+      padding: 70px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .crm-images-shot {
+      width: 100%;
+      max-width: 1100px;
+      border-radius: 20px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+      object-fit: cover;
+    }
+
     .tr-crm-shot-outer {
       width: 100%;
       max-width: 1100px;
@@ -3802,6 +3822,23 @@
       height: 100%;
     }
 
+    /* World CRM product screenshots */
+    .agent-shots {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .agent-shot-img {
+      width: calc(50% - 12px);
+      min-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+    }
+
 
     .features-grid {
       display: grid;
@@ -4149,6 +4186,10 @@
       letter-spacing: .8px;
       text-transform: uppercase;
       margin-bottom: 16px;
+    }
+
+    .footer-col-chev {
+      display: none;
     }
 
     .footer-col ul {
@@ -5334,10 +5375,7 @@
 
     /* ===== CEO SECTION ===== */
     .ceo-section {
-      background-image: url("/zoho_crm_project/pages/images/hero-background.jpg");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
+      background: transparent;
       padding: 60px;
     }
 
@@ -5355,7 +5393,7 @@
       font-size: 36px;
       margin-bottom: 18px;
       text-align: center;
-      color: #fff;
+      color: var(--dark);
     }
 
     .ceo-section p.desc {
@@ -5364,7 +5402,7 @@
       margin: 0 auto 50px;
       font-size: 15px;
       line-height: 1.7;
-      color: #ffff;
+      color: #555;
     }
 
     .video-card {
@@ -5381,7 +5419,7 @@
     .video-card img {
       width: 100%;
       display: block;
-      aspect-ratio: 820/520;
+      aspect-ratio: 620 / 420;
       object-fit: cover;
     }
 
@@ -5591,6 +5629,14 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
+      <!-- Mobile-only search row -->
+      <li class="nav-search-item">
+        <div class="nav-search-box">
+          <input type="text" class="nav-search-input" placeholder="Search World CRM" />
+          <i class="fas fa-search"></i>
+        </div>
+      </li>
+
       <!-- Features -->
       <li class="nav-item has-drop" data-drop="features">
         <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
@@ -5696,6 +5742,14 @@
           </div>
         </div>
       </li>
+
+      <!-- Mobile-only: Sign In + All Products -->
+      <li class="nav-mobile-extra">
+        {% if not user.is_authenticated %}
+        <a href="{% url 'signin' %}" class="nav-mobile-signin">Sign In</a>
+        {% endif %}
+        <a href="#" class="nav-mobile-allproducts">All Products</a>
+      </li>
     </ul>
 
     <div class="nav-actions">
@@ -5707,6 +5761,21 @@
       {% endif %}
     </div>
   </nav>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Fixed mobile bottom bar: menu toggle + Sign Up CTA (matches reference mobile layout) -->
+  <div class="mobile-nav-bar" id="mobileNavBar">
+    <button type="button" class="nav-burger" id="navBurgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    {% if user.is_authenticated %}
+    <a href="{% url 'admit_dashboard' %}" class="mobile-nav-signup">DASHBOARD</a>
+    {% else %}
+    <a href="{% url 'signup' %}" class="mobile-nav-signup">SIGN UP</a>
+    {% endif %}
+  </div>
 
   <!-- ============================================================
      SECTION 1 — HERO  (no stats strip)
@@ -5855,102 +5924,10 @@
       class="tr-explore-link">Explore agents &nbsp;<i class="fa-solid fa-arrow-right"></i></a>
   </section>
 
-  <!-- CRM SCREENSHOT -->
-  <div class="tr-crm-shot-wrap">
-    <div class="tr-crm-shot-outer">
-      <div class="tr-crm-shot-inner">
-
-        <div class="tr-brow-bar">
-          <div class="tr-brow-dots"><span></span><span></span><span></span></div>
-          <div class="tr-brow-url"><i class="fa-solid fa-lock"
-              style="font-size:9px;color:#ccc;margin-right:5px"></i>crm.world.com/crm/org/deals/NetLinkTech</div>
-        </div>
-
-        <div class="tr-crm-layout">
-          <div class="tr-crm-side">
-            <div class="tr-crm-side-ttl">Related List</div>
-            <div class="tr-crm-side-row">Notes <span class="tr-badge">1</span></div>
-            <div class="tr-crm-side-row">Connected Records</div>
-            <div class="tr-crm-side-row">Attachments</div>
-            <div class="tr-crm-side-row">Stage History <span class="tr-badge">1</span></div>
-            <div class="tr-crm-side-row">Competitors</div>
-            <div class="tr-crm-side-row">Cadences</div>
-            <div class="tr-crm-side-row">Open Activities <span class="tr-badge">1</span></div>
-          </div>
-
-          <div class="tr-crm-body">
-            <div class="tr-crm-top-bar">
-              <div class="tr-deal-head">
-                <div class="tr-deal-av">N</div>
-                <div class="tr-deal-meta">
-                  <h5>NetLink Tech &ndash; $1,478,800 &nbsp;<span
-                      style="color:#22c55e;font-weight:600;font-size:11px">$1,478,800.00</span></h5>
-                  <p><i class="fa-solid fa-tag" style="font-size:9px;color:#ccc"></i> &nbsp;Add Tags</p>
-                </div>
-              </div>
-              <div class="tr-crm-btns">
-                <span class="tr-upd-note"><i class="fa-regular fa-clock"></i> Last Update : 8 day(s) ago</span>
-                <button class="tr-cb tr-blue"><i class="fa-solid fa-envelope" style="font-size:10px"></i> Send
-                  Mail</button>
-                <button class="tr-cb">Edit</button>
-                <button class="tr-cb">Account Analysis <i class="fa-solid fa-chevron-down"
-                    style="font-size:9px"></i></button>
-                <button class="tr-cb"><i class="fa-solid fa-ellipsis"></i></button>
-                <button class="tr-cb"><i class="fa-solid fa-chevron-left" style="font-size:9px"></i></button>
-                <button class="tr-cb"><i class="fa-solid fa-chevron-right" style="font-size:9px"></i></button>
-              </div>
-            </div>
-
-            <div class="tr-crm-tabs-bar">
-              <span class="tr-ctab"><i class="fa-regular fa-square" style="font-size:10px"></i></span>
-              <span class="tr-ctab tr-on">Overview</span>
-              <span class="tr-ctab">Timeline</span>
-            </div>
-
-            <div class="tr-pipeline-row">
-              <span class="tr-ps-active">Qualification <i class="fa-solid fa-chevron-down"
-                  style="font-size:9px"></i></span>
-              <span class="tr-ps-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-              <span class="tr-ps-inactive">Needs Analysis</span>
-              <span class="tr-ps-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-              <span class="tr-ps-inactive">Value Proposition</span>
-              <span class="tr-ps-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-              <span class="tr-ps-inactive">Id. Decision Makers</span>
-            </div>
-
-            <div class="tr-crm-ai-box">
-              <div class="tr-ai-box-hd">
-                <div class="tr-ai-box-title">
-                  <div class="tr-ai-avatar"><i class="fa-solid fa-robot"></i></div>
-                  Sales Coach
-                </div>
-                <span class="tr-ai-close">
-                  <i class="fa-solid fa-up-right-and-down-left-from-center"
-                    style="font-size:11px;margin-right:8px;color:#aaa"></i>
-                  <i class="fa-solid fa-xmark"></i>
-                </span>
-              </div>
-              <div class="tr-ai-text">
-                <b>"No Description Provided":</b> The absence of a detailed description or context about the deal may
-                hinder the ability to tailor future interactions effectively.
-              </div>
-              <div class="tr-ai-next-hd">
-                <i class="fa-solid fa-chevron-right"></i>
-                "Actionable Next Steps:"
-              </div>
-            </div>
-
-            <div class="tr-start-row">
-              <span><b>START</b></span>
-              <span>Nov 21, 2025</span>
-              <span style="margin-left:auto;color:#ccc">· · ·</span>
-              <span>Closing: Jan 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- CRM IMAGES SECTION -->
+  <section class="crm-images-section">
+    <img class="crm-images-shot" src="{% static 'pages/img/crm-leads-shot.jpg' %}" alt="World CRM Lead Management" />
+  </section>
 
   <!-- ============================================================
      SECTION 3 — MOBILE APP SHOWCASE (Finova-style hero with phones)
@@ -6541,7 +6518,7 @@
 
       <!-- Agent card — World CRM product screenshot as background -->
       <div class="agent-card reveal">
-        <img class="agent-card-bg" src="{% static 'pages/img/agent-card-bg.webp' %}" alt="World CRM AI Interface" />
+        <img class="agent-card-bg" src="{% static 'pages/img/crm-dashboard-shot.jpg' %}" alt="World CRM AI Interface" />
       </div>
 
       <!-- Feature cards grid -->
@@ -6841,9 +6818,9 @@
     }
 
     videoCard.addEventListener('click', openVideo);
-    closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeVideo(); });
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideo(); });
+    closeBtn.addEventListener('click', (e) => {e.stopPropagation(); closeVideo();});
+    modal.addEventListener('click', (e) => {if (e.target === modal) closeVideo();});
+    document.addEventListener('keydown', (e) => {if (e.key === 'Escape') closeVideo();});
 
     /* ── Password toggle ── */
     function togglePw() {
@@ -6871,11 +6848,11 @@
       var current = 0;
 
       function setActiveDot(idx) {
-        dots.forEach(function (d, i) { if (d) d.classList.toggle('active', i === idx); });
+        dots.forEach(function (d, i) {if (d) d.classList.toggle('active', i === idx);});
       }
 
       function activate(idx) {
-        cards.forEach(function (c) { if (c) c.classList.remove('plan-card-featured'); });
+        cards.forEach(function (c) {if (c) c.classList.remove('plan-card-featured');});
         if (cards[idx]) cards[idx].classList.add('plan-card-featured');
 
         var arrowEl = document.getElementById('carouselArrow');
@@ -6910,9 +6887,9 @@
       const items = document.querySelectorAll('.reveal');
       const io = new IntersectionObserver((entries) => {
         entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+          if (e.isIntersecting) {e.target.classList.add('visible'); io.unobserve(e.target);}
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
       items.forEach(el => io.observe(el));
     })();
 
@@ -6921,8 +6898,8 @@
       var card = document.getElementById('hiwCard');
       if (!card) return;
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { card.classList.add('visible'); io.unobserve(card); } });
-      }, { threshold: 0.15 });
+        entries.forEach(function (e) {if (e.isIntersecting) {card.classList.add('visible'); io.unobserve(card);} });
+      }, {threshold: 0.15});
       io.observe(card);
     })();
 
@@ -6931,11 +6908,11 @@
       document.querySelectorAll('[data-hiw-acc]').forEach(function (item) {
         item.querySelector('.hiw-acc-head').addEventListener('click', function () {
           var isActive = item.classList.contains('hiw-acc-active');
-          document.querySelectorAll('[data-hiw-acc]').forEach(function (i) { i.classList.remove('hiw-acc-active'); i.querySelector('.hiw-acc-icon').textContent = '+'; });
+          document.querySelectorAll('[data-hiw-acc]').forEach(function (i) {i.classList.remove('hiw-acc-active'); i.querySelector('.hiw-acc-icon').textContent = '+';});
           if (!isActive) {
             item.classList.add('hiw-acc-active');
             var imgIdx = item.getAttribute('data-hiw-img');
-            document.querySelectorAll('.hiw-bg').forEach(function (bg) { bg.classList.toggle('hiw-bg-active', bg.getAttribute('data-hiw-bg') === imgIdx); });
+            document.querySelectorAll('.hiw-bg').forEach(function (bg) {bg.classList.toggle('hiw-bg-active', bg.getAttribute('data-hiw-bg') === imgIdx);});
           }
         });
       });
@@ -6954,12 +6931,12 @@
           items.forEach(function (i) {
             i.classList.remove('open');
             var d = document.getElementById('drop-' + i.getAttribute('data-drop'));
-            if (d) { d.classList.remove('open'); d.style.display = 'none'; }
+            if (d) {d.classList.remove('open'); d.style.display = 'none';}
           });
           if (!isOpen) {
             item.classList.add('open');
             drop.style.display = 'flex';
-            requestAnimationFrame(function () { requestAnimationFrame(function () { drop.classList.add('open'); }); });
+            requestAnimationFrame(function () {requestAnimationFrame(function () {drop.classList.add('open');});});
           }
         });
       });
@@ -6968,7 +6945,7 @@
           items.forEach(function (i) {
             i.classList.remove('open');
             var d = document.getElementById('drop-' + i.getAttribute('data-drop'));
-            if (d) { d.classList.remove('open'); setTimeout(function () { d.style.display = 'none'; }, 220); }
+            if (d) {d.classList.remove('open'); setTimeout(function () {d.style.display = 'none';}, 220);}
           });
         }
       });
@@ -6986,7 +6963,7 @@
           nav.classList.remove('scrolled');
         }
       }
-      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('scroll', update, {passive: true});
       update();
     })();
 
@@ -7041,7 +7018,7 @@
     // OTP verification step (demo — no SMS gateway is connected here,
     // so the OTP is generated and shown on-screen instead of texted).
     // ---------------------------------------------------------------
-    var __otpState = { code: null, timerId: null, secondsLeft: 30 };
+    var __otpState = {code: null, timerId: null, secondsLeft: 30};
 
     function generateOtp() {
       return String(Math.floor(100000 + Math.random() * 900000));
@@ -7147,10 +7124,10 @@
         });
       }
 
-      liveCheck('nameField', 'nameGroup', 'nameError', function (v) { return v.trim().length > 0; });
-      liveCheck('emailField', 'emailGroup', 'emailError', function (v) { return emailPattern.test(v.trim()); });
-      liveCheck('pwField', 'pwGroup', 'pwError', function (v) { return v.length >= 8; });
-      liveCheck('phoneField', 'phoneGroup', 'phoneError', function (v) { return phonePattern.test(v.trim()); });
+      liveCheck('nameField', 'nameGroup', 'nameError', function (v) {return v.trim().length > 0;});
+      liveCheck('emailField', 'emailGroup', 'emailError', function (v) {return emailPattern.test(v.trim());});
+      liveCheck('pwField', 'pwGroup', 'pwError', function (v) {return v.length >= 8;});
+      liveCheck('phoneField', 'phoneGroup', 'phoneError', function (v) {return phonePattern.test(v.trim());});
 
       var termsBox = document.getElementById('terms');
       var termsRow = document.getElementById('termsRow');
@@ -7176,7 +7153,7 @@
           </svg></button>
       </div>
       <div class="footer-col">
-        <h4>Explore CRM</h4>
+        <h4>Explore CRM <i class="fas fa-chevron-down footer-col-chev"></i></h4>
         <ul>
           <li><a href="#">CRM Essentials</a></li>
           <li><a href="#">CRM for Free</a></li>
@@ -7187,7 +7164,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Resources <i class="fas fa-chevron-down footer-col-chev"></i></h4>
         <ul>
           <li><a href="#">What is CRM?</a></li>
           <li><a href="#">Help Center</a></li>
@@ -7198,7 +7175,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Get Started</h4>
+        <h4>Get Started <i class="fas fa-chevron-down footer-col-chev"></i></h4>
         <ul>
           <li><a href="#">Request Demo</a></li>
           <li><a href="#">Why World CRM?</a></li>
@@ -7269,7 +7246,7 @@
     // Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
     window.__topBarClosers = window.__topBarClosers || [];
     function closeOtherTopBarPanels(exceptFn) {
-      window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+      window.__topBarClosers.forEach(function (fn) {if (fn !== exceptFn) fn();});
     }
 
     (function () {
@@ -7277,7 +7254,7 @@
       var dd = document.getElementById("accountDropdown");
       if (!btn || !dd) return;
 
-      function close() { dd.classList.remove("show"); }
+      function close() {dd.classList.remove("show");}
       window.__topBarClosers.push(close);
 
       btn.addEventListener("click", function (e) {
@@ -7310,7 +7287,7 @@
       if (!icon || !panel || !overlay) return;
 
       function positionPanel() {
-        var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+        var rect = topBar ? topBar.getBoundingClientRect() : {bottom: 70};
         panel.style.top = rect.bottom + "px";
         overlay.style.top = rect.bottom + "px";
       }
@@ -7321,7 +7298,7 @@
         overlay.classList.add("show");
         icon.classList.remove("fa-search");
         icon.classList.add("fa-times");
-        setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+        setTimeout(function () {document.getElementById("searchPanelInput").focus();}, 50);
       }
 
       function closeSearch() {
@@ -7351,7 +7328,7 @@
       var langLabel = document.getElementById("langBtnLabel");
       if (!langBtn || !langDd || !langWrap) return;
 
-      function closeLang() { langDd.classList.remove("show"); }
+      function closeLang() {langDd.classList.remove("show");}
       function openLang() {
         if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
         langDd.classList.add("show");
@@ -7390,189 +7367,839 @@
     })();
   </script>
 
-<style id="rwd-home">
-/* =====================================================================
+  <style id="rwd-home">
+    /* =====================================================================
    RESPONSIVE LAYER — shared by the marketing pages
    (home · pricing · compare · calculator · request · order summary)
    ===================================================================== */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-img,video,canvas{max-width:100%}
-body{overflow-wrap:break-word}
-
-/* ---------- burger button (hidden on desktop) ---------- */
-.main-nav .nav-burger{display:none;width:42px;height:42px;padding:0;border:1px solid #e3e3e3;border-radius:10px;background:#fff;cursor:pointer;flex-shrink:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.main-nav .nav-burger span{display:block;width:20px;height:2px;background:#111;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
-.main-nav.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.main-nav.nav-open .nav-burger span:nth-child(2){opacity:0}
-.main-nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* wide screens: nav + utility bar line up with the centred content */
-@media (min-width:1700px){
-  .main-nav{padding-left:max(48px,calc((100% - 1600px)/2));padding-right:max(48px,calc((100% - 1600px)/2))}
-  .top-bar{padding-left:max(20px,calc((100% - 1600px)/2));padding-right:max(20px,calc((100% - 1600px)/2))}
-}
-
-/* ---------- tablets & phones: slide-down menu ---------- */
-@media (max-width:900px){
-  .main-nav{gap:12px}
-  .main-nav .nav-burger{display:inline-flex}
-  .main-nav .nav-actions{margin-left:auto}
-  .main-nav .nav-links{
-    display:none;position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;align-items:stretch;gap:0;
-    background:#fff;padding:6px 16px 20px;
-    border-bottom:1px solid #e8e8e8;box-shadow:0 18px 30px rgba(0,0,0,.12);
-    max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);
-    overflow-y:auto;z-index:250;
-  }
-  .main-nav.nav-open .nav-links{display:flex}
-  .main-nav .nav-links>li{width:100%}
-  .main-nav .nav-links>li>a{
-    width:100%;justify-content:space-between;
-    padding:14px 8px;font-size:16px;border-radius:0;border-bottom:1px solid #f0f0f0;
-  }
-  .main-nav .nav-item.has-drop::after{display:none}
-  .main-nav .nav-links .nav-item.has-drop .nav-drop{
-    display:none!important;position:static!important;transform:none!important;
-    min-width:0!important;width:100%;opacity:1!important;pointer-events:auto!important;
-    flex-direction:column;background:transparent;border:0;border-radius:0;box-shadow:none;
-    padding:4px 0 8px 10px;gap:0;
-  }
-  .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{display:flex!important}
-  .main-nav .nav-drop::before{display:none!important}
-  .main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:10px}
-  .main-nav .nav-item.has-drop.m-open>a .chev i{transform:rotate(180deg)}
-  .main-nav .nav-item.has-drop>a .chev i{transition:transform .2s ease}
-  .main-nav .nd-link{padding:10px 8px;font-size:14px}
-}
-@media (max-width:480px){
-  .main-nav{padding-left:14px!important;padding-right:14px!important}
-  .main-nav .nav-actions{gap:8px}
-  .main-nav .btn-zia{padding:7px 12px}
-  .main-nav .btn-nav-start{padding:8px 12px;font-size:13px}
-  .main-nav .logo-label{margin-left:6px}
-}
-@media (max-width:359px){
-  .main-nav .btn-zia{display:none}
-}
-
-/* ---------- shared dark footer ---------- */
-@media (max-width:900px){
-  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}
-  .footer-top>*{min-width:0}
-  .footer-top>*:first-child{grid-column:1/-1}
-}
-@media (max-width:520px){
-  .footer-top{grid-template-columns:minmax(0,1fr)!important}
-  .footer-inner{padding-left:20px!important;padding-right:20px!important}
-}
-.footer-top a,.footer-col a{overflow-wrap:anywhere}
-
-/* floating "We're Online" chat teaser: keep only the round button on phones */
-@media (max-width:600px){
-  .chat-widget{bottom:12px!important;right:12px!important;padding:8px!important;gap:0!important}
-  .chat-widget .chat-text{display:none!important}
-}
-
-/* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
-   no matter what a fixed-width mockup below tries to do. */
-html, body{overflow-x:hidden;max-width:100vw}
-
-/* ===== home ===== */
-.phone-group{min-width:0}
-.phone-input{min-width:0;width:100%}
-.signup-card input,.signup-card select{max-width:100%}
-
-/* product mock ("CRM screenshot"): keep its 1040px design width and scale it down to fit on small screens */
-@media (max-width:1160px){
-  .tr-crm-shot-outer{padding:12px 12px 0;overflow:hidden;min-width:0}
-  .tr-crm-shot-inner{width:1040px;min-width:1040px;max-width:none;transform-origin:top left}
-}
-/* "Track deals... in your pocket" phone scene: scaled the same way instead of
-   scrolling sideways, so both phones + QR panels are always fully visible */
-.fscene-wrap{overflow:visible;min-width:0;display:flex;justify-content:center}
-.fscene-outer{min-width:0!important;width:900px;flex:none;transform-origin:top center;margin:0}
-/* neutralize the accidental fixed 900px inline width on the CEO name span */
-.video-caption .role span{width:auto!important;font-size:15px!important}
-
-</style>
-<script id="rwd-home-js">
-/* Mobile menu for the shared World CRM navigation bar */
-(function () {
-  var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
-  var links = nav && nav.querySelector('.nav-links');
-  if (!nav || !links) return;
-  var mq = window.matchMedia('(max-width: 900px)');
-
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'nav-burger';
-  btn.setAttribute('aria-label', 'Toggle menu');
-  btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<span></span><span></span><span></span>';
-  var actions = nav.querySelector('.nav-actions');
-  (actions || nav).appendChild(btn);
-
-  function setOpen(open) {
-    nav.classList.toggle('nav-open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!open) {
-      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%
     }
-  }
-  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('nav-open')); });
 
-  Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
-    a.addEventListener('click', function (e) {
-      if (!mq.matches) return;
-      e.preventDefault();
-      var li = a.parentElement, was = li.classList.contains('m-open');
-      Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) { i.classList.remove('m-open'); });
-      if (!was) li.classList.add('m-open');
-    });
-  });
-  links.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a');
-    if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  document.addEventListener('click', function (e) { if (mq.matches && !nav.contains(e.target)) setOpen(false); });
-  var onChange = function () { if (!mq.matches) setOpen(false); };
-  if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
-})();
+    img,
+    video,
+    canvas {
+      max-width: 100%
+    }
 
-/* Scale fixed-design-width mockups to fit the viewport (product screenshot + phone scene).
-   Uses transform:scale (not CSS zoom) and syncs the wrapper's own height so the page
-   never overflows horizontally and never collapses vertically, on any mobile browser. */
-(function () {
-  function fitter(outerSel, innerSel, naturalWidth, maxWidth) {
-    var outer = document.querySelector(outerSel), inner = document.querySelector(innerSel);
-    if (!outer || !inner) return function () {};
-    return function fit() {
-      inner.style.transform = '';
-      inner.style.marginBottom = '';
-      if (window.innerWidth > (maxWidth || 1160)) { outer.style.height = ''; return; }
-      var cs = getComputedStyle(outer);
-      var avail = outer.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
-      var scale = Math.min(1, avail / naturalWidth);
-      inner.style.transform = 'scale(' + scale + ')';
-      var h = inner.getBoundingClientRect().height / (parseFloat(inner.style.zoom) || 1);
-      // measure natural (unscaled) height directly instead of relying on prior transform
-      inner.style.transform = 'none';
-      var naturalH = inner.getBoundingClientRect().height;
-      inner.style.transform = 'scale(' + scale + ')';
-      outer.style.height = Math.ceil(naturalH * scale) + parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0) + 'px';
-    };
-  }
-  var fitMock = fitter('.tr-crm-shot-outer', '.tr-crm-shot-inner', 1040, 1160);
-  var fitScene = fitter('.fscene-wrap', '.fscene-outer', 900, 1160);
-  function run() { fitMock(); fitScene(); }
-  window.addEventListener('load', run);
-  window.addEventListener('resize', run);
-  run();
-})();
+    body {
+      overflow-wrap: break-word
+    }
 
-</script>
+    /* ---------- burger button (hidden on desktop) ---------- */
+    .nav-burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid #e3e3e3;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px
+    }
+
+    .nav-burger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #111;
+      border-radius: 2px;
+      transition: transform .2s ease, opacity .2s ease
+    }
+
+    .nav-burger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg)
+    }
+
+    .nav-burger.open span:nth-child(2) {
+      opacity: 0
+    }
+
+    .nav-burger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg)
+    }
+
+    /* ---------- fixed mobile bottom bar (menu toggle + Sign Up) ---------- */
+    .mobile-nav-bar {
+      display: none
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 20, .45);
+      z-index: 590;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease
+    }
+
+    .nav-backdrop.show {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    body.nav-scroll-lock {
+      overflow: hidden
+    }
+
+    /* wide screens: nav + utility bar line up with the centred content */
+    @media (min-width:1700px) {
+      .main-nav {
+        padding-left: max(48px, calc((100% - 1600px)/2));
+        padding-right: max(48px, calc((100% - 1600px)/2))
+      }
+
+      .top-bar {
+        padding-left: max(20px, calc((100% - 1600px)/2));
+        padding-right: max(20px, calc((100% - 1600px)/2))
+      }
+    }
+
+    /* ---------- tablets & phones: bottom-sheet menu ---------- */
+    @media (max-width:900px) {
+      .main-nav {
+        gap: 12px
+      }
+
+      .main-nav .nav-actions {
+        margin-left: auto
+      }
+
+      .main-nav .nav-links {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 60px;
+        top: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #fff;
+        padding: 10px 16px 18px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -14px 44px rgba(0, 0, 0, .18);
+        max-height: 75vh;
+        max-height: 75dvh;
+        overflow-y: auto;
+        z-index: 600;
+        transform: translateY(18px);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease, visibility 0s linear .22s;
+      }
+
+      .main-nav.nav-open .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease;
+      }
+
+      .main-nav .nav-links>li {
+        width: 100%
+      }
+
+      .main-nav .nav-links>li>a {
+        width: 100%;
+        justify-content: space-between;
+        padding: 15px 8px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .main-nav .nav-item.has-drop::after {
+        display: none
+      }
+
+      .main-nav .nav-links .nav-item.has-drop .nav-drop {
+        display: none !important;
+        position: static !important;
+        transform: none !important;
+        min-width: 0 !important;
+        width: 100%;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        flex-direction: column;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 4px 0 8px 10px;
+        gap: 0;
+      }
+
+      .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop {
+        display: flex !important
+      }
+
+      .main-nav .nav-drop::before {
+        display: none !important
+      }
+
+      .main-nav .nd-col {
+        min-width: 0 !important;
+        padding: 0 !important;
+        border-left: 0 !important;
+        margin-bottom: 10px
+      }
+
+      .main-nav .nav-item.has-drop.m-open>a .chev i {
+        transform: rotate(180deg)
+      }
+
+      .main-nav .nav-item.has-drop>a .chev i {
+        transition: transform .2s ease
+      }
+
+      .main-nav .nd-link {
+        padding: 10px 8px;
+        font-size: 14px
+      }
+
+      /* mobile-only search row inside the sheet */
+      .nav-search-item {
+        display: block !important;
+        padding: 2px 4px 12px
+      }
+
+      .nav-search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f2f3f6;
+        border-radius: 10px;
+        padding: 0 14px;
+        height: 46px
+      }
+
+      .nav-search-box input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 15px;
+        font-family: inherit;
+        color: #111
+      }
+
+      .nav-search-box i {
+        color: #9aa0b4;
+        font-size: 14px
+      }
+
+      /* mobile-only Sign In / All Products rows */
+      .nav-mobile-extra {
+        display: flex !important;
+        flex-direction: column;
+        padding-top: 4px
+      }
+
+      .nav-mobile-extra a {
+        padding: 14px 8px;
+        font-size: 16px;
+        font-weight: 700;
+        border-bottom: 1px solid #f0f0f0
+      }
+
+      .nav-mobile-extra a:last-child {
+        border-bottom: none
+      }
+
+      .nav-mobile-extra .nav-mobile-signin {
+        color: #e53935
+      }
+
+      .nav-mobile-extra .nav-mobile-allproducts {
+        color: #111
+      }
+
+      /* fixed bottom bar */
+      .mobile-nav-bar {
+        display: flex;
+        align-items: stretch;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 60px;
+        z-index: 610;
+        background: #181818;
+      }
+
+      .mobile-nav-bar .nav-burger {
+        display: inline-flex;
+        margin: 9px;
+        border-color: #3a3a3a;
+        background: #242424
+      }
+
+      .mobile-nav-bar .nav-burger span {
+        background: #fff
+      }
+
+      .mobile-nav-signup {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--red);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: .4px;
+      }
+
+      body {
+        padding-bottom: 60px
+      }
+    }
+
+    @media (max-width:480px) {
+      .main-nav {
+        padding-left: 14px !important;
+        padding-right: 14px !important
+      }
+
+      .main-nav .nav-actions {
+        gap: 8px
+      }
+
+      .main-nav .btn-zia {
+        padding: 7px 12px
+      }
+
+      .main-nav .btn-nav-start {
+        padding: 8px 12px;
+        font-size: 13px
+      }
+
+      .main-nav .logo-label {
+        margin-left: 6px
+      }
+    }
+
+    @media (max-width:359px) {
+      .main-nav .btn-zia {
+        display: none
+      }
+    }
+
+    /* ---------- images: never crop/stretch on small screens ---------- */
+    .agent-shots {
+      flex-wrap: wrap
+    }
+
+    @media (max-width:700px) {
+      .agent-shot-img {
+        width: 100%;
+        min-width: 0
+      }
+
+      .crm-images-shot {
+        border-radius: 14px
+      }
+    }
+
+    /* ---------- headings/paragraphs: readable fluid sizes on phones ---------- */
+    @media (max-width:640px) {
+      .hero-left h1 {
+        letter-spacing: -1.2px
+      }
+
+      .agent-hero-text h2 {
+        font-size: clamp(36px, 7vw, 34px)
+      }
+
+      .testi-heading {
+        letter-spacing: -.6px
+      }
+
+      .ceo-section h2 {
+        font-size: clamp(24px, 6vw, 30px)
+      }
+
+      /* mobile-only tweaks (requested pass) */
+      .agent-card-bg {
+        border-radius: 0;
+        width: 100%;
+        height: 100%
+      }
+
+      .agent-card {
+        min-height: 200px;
+        border-radius: 0
+      }
+
+      .agent-hero-text p {
+        color: #111
+      }
+
+      .feat-desc {
+        color: #111
+      }
+
+      .hiw-acc-body {
+        color: #333
+      }
+
+      .hiw-card-lede {
+        color: #111
+      }
+
+      .video-card img {
+        aspect-ratio: 500/500
+      }
+
+      .play-btn {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 62px;
+        height: 74px;
+        background: #fff;
+        border-radius: 0
+      }
+
+      .video-caption {
+        border-radius: 0
+      }
+
+      .video-caption .who {
+        font-size: 13px
+      }
+
+      .video-caption .role {
+        font-size: 9px
+      }
+
+      /* body-copy color pass: #666 / #888 -> #111, mobile only */
+      .logo-world,
+      .social-signin span,
+      .terms-row label,
+      .fkl,
+      .fds,
+      .tr-brow-url,
+      .section-desc,
+      .taridhs-sub,
+      .tperson-role,
+      .footer-copy,
+      .zia-tab {
+        color: #111
+      }
+
+      /* ---------- mobile top bar: match reference (logo, Ask Zia) ---------- */
+      .top-bar {
+        display: none
+      }
+
+      .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        row-gap: 14px;
+        height: auto;
+        padding: 14px 16px 12px;
+      }
+
+      .main-nav .nav-actions {
+        order: 1;
+        width: 100%;
+        gap: 10px
+      }
+
+      .main-nav .logo {
+        order: 2;
+        margin: 0 auto;
+        gap: 10px;
+        justify-content: center
+      }
+
+      .main-nav .nav-links {
+        order: 3
+      }
+
+      /* "Ask Zia" pill becomes a full-width mobile top-bar row, like the reference */
+      .main-nav .btn-zia {
+        width: 100%;
+        justify-content: center;
+        background: linear-gradient(135deg,
+            #ffffff 0%,
+            #f2fdff 50%,
+            #ffffff 100%);
+        border: 2px solid #9ee7ef;
+        border-radius: 8px;
+
+        box-shadow:
+          0 2px 8px rgba(0, 170, 200, 0.12),
+          inset 0 0 12px rgba(150, 240, 250, 0.12);
+
+        text-align: center;
+        /* border:1.5px solid #cfe0ff; */
+        /* border-radius:12px; */
+        color: #111;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 12px 16px;
+      }
+
+      .main-nav.scrolled .btn-nav-start {
+        width: 100%;
+        justify-content: center
+      }
+
+      /* centered, larger lockup to match the reference logo */
+      .logo-svg {
+        width: 40px;
+        height: 26px
+      }
+
+      .main-nav .logo-label {
+        margin-left: 0
+      }
+
+      .logo-world {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .3px
+      }
+
+      .logo-crm {
+        font-size: 24px
+      }
+
+      /* center-align hero headline/paragraph/eyebrow like the reference */
+      .hero-eyebrow {
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .hero-left h1,
+      .hero-left p {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .hero-badges {
+        justify-content: center
+      }
+    }
+
+    /* ---------- footer: collapsible accordion columns on mobile ---------- */
+    @media (max-width:700px) {
+      .site-footer {
+        padding: 36px 20px 0
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+        padding-bottom: 8px
+      }
+
+      .footer-webinar {
+        margin-bottom: 20px
+      }
+
+      .footer-col {
+        border-top: 1px solid #444
+      }
+
+      .footer-col:last-child {
+        border-bottom: 1px solid #444;
+        margin-bottom: 8px
+      }
+
+      .footer-col h4 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0;
+        padding: 16px 2px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .footer-col-chev {
+        display: inline-block;
+        font-size: 12px;
+        color: #999;
+        transition: transform .2s ease
+      }
+
+      .footer-col.open .footer-col-chev {
+        transform: rotate(180deg)
+      }
+
+      .footer-col ul {
+        max-height: 0;
+        overflow: hidden;
+        margin: 0;
+        transition: max-height .25s ease;
+      }
+
+      .footer-col.open ul {
+        padding-bottom: 14px
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center
+      }
+
+      .footer-socials {
+        flex-wrap: wrap;
+        justify-content: center
+      }
+
+      .cert-badges {
+        gap: 10px
+      }
+
+      .cert-badge {
+        width: 58px;
+        height: 58px
+      }
+    }
+
+    /* ---------- shared dark footer ---------- */
+    @media (max-width:900px) {
+      .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 28px 24px !important
+      }
+
+      .footer-top>* {
+        min-width: 0
+      }
+
+      .footer-top>*:first-child {
+        grid-column: 1/-1
+      }
+    }
+
+    @media (max-width:520px) {
+      .footer-top {
+        grid-template-columns: minmax(0, 1fr) !important
+      }
+
+      .footer-inner {
+        padding-left: 20px !important;
+        padding-right: 20px !important
+      }
+    }
+
+    .footer-top a,
+    .footer-col a {
+      overflow-wrap: anywhere
+    }
+
+    /* floating "We're Online" chat teaser: keep only the round button on phones */
+    @media (max-width:600px) {
+      .chat-widget {
+        bottom: 12px !important;
+        right: 12px !important;
+        padding: 8px !important;
+        gap: 0 !important
+      }
+
+      .chat-widget .chat-text {
+        display: none !important
+      }
+    }
+
+    /* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
+   no matter what a fixed-width mockup below tries to do. */
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100vw
+    }
+
+    /* ===== home ===== */
+    .phone-group {
+      min-width: 0
+    }
+
+    .phone-input {
+      min-width: 0;
+      width: 100%
+    }
+
+    .signup-card input,
+    .signup-card select {
+      max-width: 100%
+    }
+
+    /* product mock ("CRM screenshot"): keep its 1040px design width and scale it down to fit on small screens */
+    @media (max-width:1160px) {
+      .tr-crm-shot-outer {
+        padding: 12px 12px 0;
+        overflow: hidden;
+        min-width: 0
+      }
+
+      .tr-crm-shot-inner {
+        width: 1040px;
+        min-width: 1040px;
+        max-width: none;
+        transform-origin: top left
+      }
+    }
+
+    /* "Track deals... in your pocket" phone scene: scaled the same way instead of
+   scrolling sideways, so both phones + QR panels are always fully visible */
+    .fscene-wrap {
+      overflow: visible;
+      min-width: 0;
+      display: flex;
+      justify-content: center
+    }
+
+    .fscene-outer {
+      min-width: 0 !important;
+      width: 900px;
+      flex: none;
+      transform-origin: top center;
+      margin: 0
+    }
+
+    /* neutralize the accidental fixed 900px inline width on the CEO name span */
+    .video-caption .role span {
+      width: auto !important;
+      font-size: 15px !important
+    }
+  </style>
+  <script id="rwd-home-js">
+    /* Mobile menu for the shared World CRM navigation bar */
+    (function () {
+      var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
+      var links = nav && nav.querySelector('.nav-links');
+      var btn = document.getElementById('navBurgerBtn');
+      var backdrop = document.getElementById('navBackdrop');
+      if (!nav || !links || !btn) return;
+      var mq = window.matchMedia('(max-width: 900px)');
+
+      function setOpen(open) {
+        nav.classList.toggle('nav-open', open);
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (backdrop) backdrop.classList.toggle('show', open);
+        document.body.classList.toggle('nav-scroll-lock', open && mq.matches);
+        if (!open) {
+          Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) {i.classList.remove('m-open');});
+        }
+      }
+      btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});
+      if (backdrop) backdrop.addEventListener('click', function () {setOpen(false);});
+
+      Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
+        a.addEventListener('click', function (e) {
+          if (!mq.matches) return;
+          e.preventDefault();
+          var li = a.parentElement, was = li.classList.contains('m-open');
+          Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) {i.classList.remove('m-open');});
+          if (!was) li.classList.add('m-open');
+        });
+      });
+      links.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {if (e.key === 'Escape') setOpen(false);});
+      document.addEventListener('click', function (e) {
+        if (mq.matches && !nav.contains(e.target) && e.target !== btn && !btn.contains(e.target)) setOpen(false);
+      });
+      var onChange = function () {if (!mq.matches) setOpen(false);};
+      if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
+    })();
+
+    /* Footer accordion — collapses "Explore CRM / Resources / Get Started" on mobile */
+    (function () {
+      var cols = document.querySelectorAll('.footer-col');
+      if (!cols.length) return;
+      var mq = window.matchMedia('(max-width: 700px)');
+
+      function closeCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.remove('open');
+        if (ul) ul.style.maxHeight = '0px';
+      }
+      function openCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.add('open');
+        if (ul) ul.style.maxHeight = ul.scrollHeight + 'px';
+      }
+
+      Array.prototype.forEach.call(cols, function (col) {
+        var h4 = col.querySelector('h4');
+        if (!h4) return;
+        h4.addEventListener('click', function () {
+          if (!mq.matches) return;
+          var isOpen = col.classList.contains('open');
+          Array.prototype.forEach.call(cols, closeCol);
+          if (!isOpen) openCol(col);
+        });
+      });
+
+      var onFooterChange = function () {
+        if (!mq.matches) {
+          Array.prototype.forEach.call(cols, function (col) {
+            col.classList.remove('open');
+            var ul = col.querySelector('ul');
+            if (ul) ul.style.maxHeight = '';
+          });
+        } else {
+          Array.prototype.forEach.call(cols, closeCol);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onFooterChange); else mq.addListener(onFooterChange);
+      onFooterChange();
+    })();
+
+    /* Scale fixed-design-width mockups to fit the viewport (product screenshot + phone scene).
+       Uses transform:scale (not CSS zoom) and syncs the wrapper's own height so the page
+       never overflows horizontally and never collapses vertically, on any mobile browser. */
+    (function () {
+      function fitter(outerSel, innerSel, naturalWidth, maxWidth) {
+        var outer = document.querySelector(outerSel), inner = document.querySelector(innerSel);
+        if (!outer || !inner) return function () { };
+        return function fit() {
+          inner.style.transform = '';
+          inner.style.marginBottom = '';
+          if (window.innerWidth > (maxWidth || 1160)) {outer.style.height = ''; return;}
+          var cs = getComputedStyle(outer);
+          var avail = outer.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+          var scale = Math.min(1, avail / naturalWidth);
+          inner.style.transform = 'scale(' + scale + ')';
+          var h = inner.getBoundingClientRect().height / (parseFloat(inner.style.zoom) || 1);
+          // measure natural (unscaled) height directly instead of relying on prior transform
+          inner.style.transform = 'none';
+          var naturalH = inner.getBoundingClientRect().height;
+          inner.style.transform = 'scale(' + scale + ')';
+          outer.style.height = Math.ceil(naturalH * scale) + parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0) + 'px';
+        };
+      }
+      var fitMock = fitter('.tr-crm-shot-outer', '.tr-crm-shot-inner', 1040, 1160);
+      var fitScene = fitter('.fscene-wrap', '.fscene-outer', 900, 1160);
+      function run() {fitMock(); fitScene();}
+      window.addEventListener('load', run);
+      window.addEventListener('resize', run);
+      run();
+    })();
+
+  </script>
 </body>
 
 </html>
