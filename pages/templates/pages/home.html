@@ -7401,6 +7401,18 @@
         border-bottom: 1px solid #f0f0f0;
       }
 
+      /* Plain (non-dropdown) top-level links — e.g. Pricing — get a trailing
+         chevron too, so they read as tappable/navigable rather than static text,
+         matching the reference sheet where every row carries an arrow. */
+      .main-nav .nav-item:not(.has-drop):not(.nav-search-item):not(.nav-mobile-extra)>a::after {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 13px;
+        color: #9aa0b4;
+        flex-shrink: 0;
+      }
+
       .main-nav .nav-item.has-drop::after {
         display: none
       }
@@ -7675,7 +7687,6 @@
       }
 
       .hero-left h1 {
-        margin-top: -50px;
         font-size: 44px
       }
     }
