@@ -4102,17 +4102,158 @@
       }
     }
 
+    /* carousel controls are mobile-only */
+    .testi-nav {
+      display: none;
+    }
+
     @media (max-width: 640px) {
       .testi-section {
-        padding: 60px 20px;
+        padding: 48px 16px 40px;
       }
 
+      .testi-hero {
+        margin: 0 auto 28px;
+      }
+
+      /* centred, lighter, larger heading (matches reference) */
+      .testi-section .testi-heading {
+        text-align: center;
+        font-size: clamp(30px, 9.4vw, 40px);
+        font-weight: 500;
+        letter-spacing: -1.2px;
+        line-height: 1.12;
+        padding: 0 6px;
+        text-wrap: balance;
+      }
+
+      .testi-section .testi-heading br {
+        display: none;
+      }
+
+      /* one card at a time, swipeable */
       .testi-cards {
-        grid-template-columns: 1fr;
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+      }
+
+      .testi-cards::-webkit-scrollbar {
+        display: none;
       }
 
       .tcard {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
         min-height: auto;
+        background: #fde2bd;
+        border-radius: 28px;
+        padding: 34px 28px 30px;
+      }
+
+      /* cards sit off-screen inside the scroller: never keep them faded out */
+      .testi-cards .tcard.reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .tcard-logo {
+        min-height: 56px;
+        margin-bottom: 26px;
+      }
+
+      .tcard-logo svg {
+        width: 44px;
+        height: 52px;
+      }
+
+      .tlogo-agappe {
+        font-size: 26px;
+      }
+
+      .tcard-body {
+        font-size: 18px;
+        line-height: 1.8;
+        font-weight: 500;
+      }
+
+      .tcard-footer {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 30px;
+        gap: 16px;
+      }
+
+      .tavatar {
+        width: 64px;
+        height: 64px;
+        font-size: 18px;
+      }
+
+      .tperson-name {
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .tperson-role {
+        font-size: 15px;
+        color: #4a4a4a;
+        line-height: 1.4;
+      }
+
+      /* prev / dots / next */
+      .testi-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding: 0 4px;
+      }
+
+      .testi-arrow {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(0, 0, 0, .06);
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        flex-shrink: 0;
+      }
+
+      .testi-arrow:active {
+        background: rgba(0, 0, 0, .13);
+      }
+
+      .testi-dots {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .testi-dot {
+        width: 12px;
+        height: 12px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #c9bfae;
+        cursor: pointer;
+        transition: background .2s ease;
+      }
+
+      .testi-dot.active {
+        background: #111;
       }
     }
 
@@ -6450,7 +6591,7 @@
      ============================================================ -->
   <section class="testi-section">
     <div class="testi-hero">
-      <h2 class="testi-heading">Staying relevant and driving innovation,<br>since 2005</h2>
+      <h2 class="testi-heading">Staying relevant and driving innovation, <br>since 2005</h2>
     </div>
 
     <div class="testi-grid-wrap">
@@ -6546,8 +6687,72 @@
         </div>
 
       </div>
+
+      <!-- mobile carousel controls (hidden on desktop via CSS) -->
+      <div class="testi-nav" id="testiNav">
+        <button type="button" class="testi-arrow testi-prev" aria-label="Previous testimonial">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
+        </button>
+        <div class="testi-dots">
+          <button type="button" class="testi-dot active" aria-label="Testimonial 1"></button>
+          <button type="button" class="testi-dot" aria-label="Testimonial 2"></button>
+          <button type="button" class="testi-dot" aria-label="Testimonial 3"></button>
+          <button type="button" class="testi-dot" aria-label="Testimonial 4"></button>
+        </div>
+        <button type="button" class="testi-arrow testi-next" aria-label="Next testimonial">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 5 16 12 9 19" />
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
+
+  <script>
+    /* Testimonials carousel (only does anything when the nav is visible, i.e. mobile) */
+    (function () {
+      var track = document.querySelector('.testi-cards');
+      var nav = document.getElementById('testiNav');
+      if (!track || !nav) return;
+      var cards = track.querySelectorAll('.tcard');
+      var dots = nav.querySelectorAll('.testi-dot');
+      var prev = nav.querySelector('.testi-prev');
+      var next = nav.querySelector('.testi-next');
+      var ticking = false;
+
+      function step() {
+        return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+      }
+      function current() {
+        return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
+      }
+      function goTo(i) {
+        i = (i + cards.length) % cards.length;
+        track.scrollTo({ left: i * step(), behavior: 'smooth' });
+      }
+      function sync() {
+        var c = current();
+        for (var k = 0; k < dots.length; k++) dots[k].classList.toggle('active', k === c);
+      }
+
+      prev.addEventListener('click', function () { goTo(current() - 1); });
+      next.addEventListener('click', function () { goTo(current() + 1); });
+      for (var d = 0; d < dots.length; d++) {
+        (function (i) { dots[i].addEventListener('click', function () { goTo(i); }); })(d);
+      }
+      track.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { sync(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+  </script>
 
   <!-- ============================================================
      SECTION 5 — HOW IT WORKS (accordion + crossfade hero + CEO video)
