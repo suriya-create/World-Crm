@@ -466,6 +466,9 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
   gap: 0;
   text-decoration: none;
 }
+.main-nav .nav-links a.active {
+  font-weight: 700;
+}
 .main-nav .logo-svg {
   width: 40px;
   height: 28px;
@@ -1335,7 +1338,6 @@ body{overflow-wrap:break-word}
 .mobile-nav-bar{display:none}
 .nav-backdrop{position:fixed;inset:0;background:rgba(15,15,20,.45);z-index:590;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .nav-backdrop.show{opacity:1;pointer-events:auto}
-body.nav-scroll-lock{overflow:hidden}
 
 /* wide screens: nav + utility bar line up with the centred content */
 @media (min-width:1700px){
@@ -1347,6 +1349,12 @@ body.nav-scroll-lock{overflow:hidden}
 @media (max-width:900px){
   .main-nav{gap:12px}
   .main-nav .nav-actions{margin-left:auto}
+  /* Prevent the page behind the open mobile menu from scrolling/jumping.
+     Plain "overflow:hidden" on body does not reliably stop background
+     scroll on mobile browsers (notably iOS Safari), so the body is also
+     pinned with position:fixed while the sheet is open; the JS restores
+     the exact scroll position on close. Scoped to mobile only. */
+  body.nav-scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .main-nav .nav-links{
     display:flex;position:fixed;left:0;right:0;bottom:60px;top:auto;
     flex-direction:column;align-items:stretch;gap:0;
@@ -1374,6 +1382,8 @@ body.nav-scroll-lock{overflow:hidden}
     width:100%;justify-content:space-between;
     padding:15px 8px;font-size:16px;font-weight:600;border-radius:0;border-bottom:1px solid #f0f0f0;
   }
+  /* mobile: active link keeps the normal light row divider (no dark underline) */
+  .main-nav .nav-links a.active{font-weight:700;border-bottom-color:#f0f0f0}
   .main-nav .nav-item.has-drop::after{display:none}
   /* submenu panel: sits statically right below the tapped item and slides
      open/closed smoothly instead of an instant display:none/flex swap */
@@ -1425,7 +1435,8 @@ body.nav-scroll-lock{overflow:hidden}
   .nav-mobile-extra{display:flex!important;flex-direction:column;padding-top:4px}
   .nav-mobile-extra a{padding:14px 8px;font-size:16px;font-weight:700;border-bottom:1px solid #f0f0f0}
   .nav-mobile-extra a:last-child{border-bottom:none}
-  .nav-mobile-extra .nav-mobile-signin{color:#e53935}
+  .nav-mobile-extra .nav-mobile-signin,
+  .main-nav .nav-links .nav-mobile-extra a.nav-mobile-signin{color:#e53935}
   .nav-mobile-extra .nav-mobile-allproducts{color:#111}
   /* fixed bottom bar */
   .mobile-nav-bar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:610;background:#181818}
@@ -1459,7 +1470,7 @@ body.nav-scroll-lock{overflow:hidden}
   .main-nav .logo{order:2;margin:0 auto;gap:10px;justify-content:center}
   .main-nav .nav-links{order:3}
   .main-nav.scrolled .btn-nav-start{width:100%;justify-content:center}
-  .main-nav .logo-svg{width:40px;height:26px}
+  .main-nav .logo-svg{width:42px;height:26px}
   .main-nav .logo-label{margin-left:0}
   .main-nav .logo-world{font-size:12px;font-weight:500;letter-spacing:.3px}
   .main-nav .logo-crm{font-size:24px}
@@ -1525,12 +1536,34 @@ html, body{overflow-x:hidden;max-width:100vw}
     Array.prototype.forEach.call(links.querySelectorAll('.nd-open'), function (i) {i.classList.remove('nd-open');});
   }
 
+  var scrollLockY = 0;
+  var isScrollLocked = false;
+  function lockBackgroundScroll() {
+    if (isScrollLocked) return;
+    scrollLockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = (-scrollLockY) + 'px';
+    document.body.classList.add('nav-scroll-lock');
+    isScrollLocked = true;
+  }
+  function unlockBackgroundScroll() {
+    if (!isScrollLocked) return;
+    document.body.classList.remove('nav-scroll-lock');
+    document.body.style.top = '';
+    window.scrollTo(0, scrollLockY);
+    isScrollLocked = false;
+  }
+
   function setOpen(open) {
     nav.classList.toggle('nav-open', open);
     btn.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (backdrop) backdrop.classList.toggle('show', open);
-    document.body.classList.toggle('nav-scroll-lock', open && mq.matches);
+    if (open && mq.matches) {
+      lockBackgroundScroll();
+      links.scrollTop = 0;
+    } else {
+      unlockBackgroundScroll();
+    }
     if (!open) closeAllSubmenus();
   }
   btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});

@@ -533,6 +533,10 @@
       gap: 2px;
     }
 
+    .main-nav .nav-links a.active {
+      font-weight: 700;
+    }
+
     .nav-search-item,
     .nav-mobile-extra {
       display: none;
@@ -7307,10 +7311,6 @@
       pointer-events: auto
     }
 
-    body.nav-scroll-lock {
-      overflow: hidden
-    }
-
     /* wide screens: nav + utility bar line up with the centred content */
     @media (min-width:1700px) {
       .main-nav {
@@ -7332,6 +7332,19 @@
 
       .main-nav .nav-actions {
         margin-left: auto
+      }
+
+      /* Prevent the page behind the open mobile menu from scrolling/jumping.
+         Plain "overflow:hidden" on body does not reliably stop background
+         scroll on mobile browsers (notably iOS Safari), so the body is also
+         pinned with position:fixed while the sheet is open; the JS restores
+         the exact scroll position on close. Scoped to mobile only. */
+      body.nav-scroll-lock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        width: 100%;
+        overflow: hidden;
       }
 
       .main-nav .nav-links {
@@ -7400,18 +7413,8 @@
         border-radius: 0;
         border-bottom: 1px solid #f0f0f0;
       }
-
-      /* Plain (non-dropdown) top-level links — e.g. Pricing — get a trailing
-         chevron too, so they read as tappable/navigable rather than static text,
-         matching the reference sheet where every row carries an arrow. */
-      .main-nav .nav-item:not(.has-drop):not(.nav-search-item):not(.nav-mobile-extra)>a::after {
-        content: "\f105";
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-        font-size: 13px;
-        color: #9aa0b4;
-        flex-shrink: 0;
-      }
+      /* mobile: active link keeps the normal light row divider (no dark underline) */
+      .main-nav .nav-links a.active{font-weight:700;border-bottom-color:#f0f0f0}
 
       .main-nav .nav-item.has-drop::after {
         display: none
@@ -7687,6 +7690,7 @@
       }
 
       .hero-left h1 {
+        margin-top: 0px;
         font-size: 44px
       }
     }
@@ -7919,8 +7923,8 @@
       }
 
       /* centered, larger lockup to match the reference logo */
-      .logo-svg {
-        width: 50px;
+      .main-nav .logo-svg {
+        width: 42px;
         height: 26px
       }
 
@@ -8142,12 +8146,34 @@
         Array.prototype.forEach.call(links.querySelectorAll('.nd-open'), function (i) {i.classList.remove('nd-open');});
       }
 
+      var scrollLockY = 0;
+      var isScrollLocked = false;
+      function lockBackgroundScroll() {
+        if (isScrollLocked) return;
+        scrollLockY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = (-scrollLockY) + 'px';
+        document.body.classList.add('nav-scroll-lock');
+        isScrollLocked = true;
+      }
+      function unlockBackgroundScroll() {
+        if (!isScrollLocked) return;
+        document.body.classList.remove('nav-scroll-lock');
+        document.body.style.top = '';
+        window.scrollTo(0, scrollLockY);
+        isScrollLocked = false;
+      }
+
       function setOpen(open) {
         nav.classList.toggle('nav-open', open);
         btn.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (backdrop) backdrop.classList.toggle('show', open);
-        document.body.classList.toggle('nav-scroll-lock', open && mq.matches);
+        if (open && mq.matches) {
+          lockBackgroundScroll();
+          links.scrollTop = 0;
+        } else {
+          unlockBackgroundScroll();
+        }
         if (!open) closeAllSubmenus();
       }
       btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});
