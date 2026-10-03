@@ -1521,10 +1521,12 @@
       font-weight: 400;
     }
 
-    /* Scene wrapper */
+    /* Scene wrapper — Zoho-style showcase panel the phones stand on */
     .fscene-wrap {
-      padding: 40px 0 0;
-      overflow-x: auto;
+      width: calc(100% - 32px);
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding: 56px 24px 44px;
     }
 
     .fscene-outer {
@@ -1533,73 +1535,113 @@
       justify-content: center;
       gap: 0;
       padding: 0;
-      min-width: 900px;
+      min-width: 720px;
     }
 
-    /* QR panels */
-    .fqr-panel {
+    /* Download cards — same card language as the plan cards */
+    .fdl-row {
+      position: relative;
+      z-index: 10;
+      width: calc(100% - 32px);
+      max-width: 1200px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .fdl-card {
+      --accent: var(--world-grn);
+      --accent-btn: #0f7a3c;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 28px;
-    }
-
-    .fqr-box {
-      width: 90px;
-      height: 90px;
+      gap: 22px;
       background: #fff;
-      border-radius: 12px;
-      border: 1px solid #e6e3de;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
+      border: 1px solid #dfe3e8;
+      border-radius: 6px;
+      padding: 22px 26px;
+      transition: box-shadow .2s ease, border-color .2s ease;
     }
 
-    .fqr-box svg {
+    .fdl-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(20, 30, 50, 0.10);
+    }
+
+    .fdl-card.ios {
+      --accent: var(--world-blue);
+      --accent-btn: var(--world-blue);
+    }
+
+    .fdl-qr {
+      flex: 0 0 auto;
+      width: 104px;
+      height: 104px;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #e3e7ec;
+      border-radius: 6px;
+    }
+
+    .fdl-qr svg {
+      display: block;
       width: 100%;
       height: 100%;
     }
 
-    .fqr-label {
-      font-size: 10px;
+    .fdl-info h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
       font-weight: 700;
-      color: #5a5855;
-      letter-spacing: 0.2px;
-      text-align: center;
+      line-height: 1.25;
+      color: #1a1a1a;
     }
 
-    .fqr-sublabel {
-      font-size: 9px;
-      color: #9e9b94;
-      text-align: center;
-      margin-top: -6px;
+    .fdl-info p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #6b7280;
     }
 
-    .fdl-btn {
-      display: flex;
+    .fdl-store {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
       font-family: var(--font);
-      border: none;
-      cursor: pointer;
-      width: 100%;
-      justify-content: center;
+      color: #fff;
+      background: var(--accent-btn);
+      text-decoration: none;
+      transition: filter .15s ease;
     }
 
-    .fdl-btn.android {
-      background: #111;
-      color: #fff;
+    .fdl-store:hover {
+      filter: brightness(0.92);
     }
 
-    .fdl-btn.ios {
-      background: var(--world-blue);
-      color: #fff;
+    .fdl-store:focus-visible {
+      outline: 2px solid #1a1a1a;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .fdl-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .fdl-card {
+        padding: 18px 18px;
+        gap: 16px;
+      }
+
+      .fdl-qr {
+        width: 88px;
+        height: 88px;
+      }
     }
 
     /* Devices */
@@ -2702,9 +2744,6 @@
         font-size: 36px;
       }
 
-      .fscene-outer {
-        min-width: 800px;
-      }
     }
 
     @media (max-width: 640px) {
@@ -2962,6 +3001,7 @@
 
     .crm-images-shot {
       width: 100%;
+      height: auto;
       max-width: 1100px;
       border-radius: 20px;
       box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
@@ -3333,9 +3373,9 @@
 
     .section-title {
       font-size: clamp(32px, 4vw, 52px);
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.1;
-      letter-spacing: -1.5px;
+      letter-spacing: -1.2px;
       color: var(--dark);
     }
 
@@ -3357,7 +3397,7 @@
       background: var(--red);
       color: #fff;
       border: none;
-      border-radius: 980px;
+      border-radius: 4px;
       padding: 12px 24px;
       font-size: 13.5px;
       font-weight: 600;
@@ -3366,13 +3406,14 @@
       gap: 8px;
       font-family: var(--font);
       cursor: pointer;
+      text-decoration: none;
     }
 
     .btn-cta-dark {
       background: var(--dark);
       color: #fff;
       border: none;
-      border-radius: 980px;
+      border-radius: 4px;
       padding: 12px 24px;
       font-size: 13.5px;
       font-weight: 600;
@@ -3381,9 +3422,14 @@
       gap: 8px;
       font-family: var(--font);
       cursor: pointer;
+      text-decoration: none;
     }
 
-    /* Grid — World pricing-page style: 3 EQUAL fixed-size columns, no resizing */
+    /* ============================================================
+   PLANS — Zoho product / edition card style
+   white cards, thin border, coloured top rule, icon tile,
+   price, full-width button, tick list
+   ============================================================ */
     .plans-grid-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -3391,316 +3437,203 @@
 
     .plans-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      row-gap: 0;
       align-items: stretch;
     }
 
-    /* ── Unified plan card — fixed size always, never grows/shrinks ── */
-    .plan-card {
+    .zp-card {
+      --accent: var(--blue);
+      --accent-btn: var(--blue);
+      --accent-tint: rgba(34, 109, 180, 0.10);
       position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      height: 480px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 32px 28px 24px;
-      cursor: pointer;
-      background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
-      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+      background: #fff;
+      border: 1px solid #dfe3e8;
+      border-radius: 6px;
+      padding: 28px 28px 26px;
+      transition: box-shadow .2s ease, border-color .2s ease;
     }
 
-    .plan-card.plan-card-featured {
-      border-color: rgba(34, 109, 180, 0.35);
-      box-shadow: 0 8px 32px rgba(34, 109, 180, 0.14);
+    .zp-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(20, 30, 50, 0.10);
     }
 
-    /* Background image fills the card top area only (not full bleed) */
-    .plan-card-img {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      opacity: 0.16;
-      transition: opacity 0.4s ease;
+    .zp-card.zp-green {
+      --accent: var(--green);
+      --accent-btn: #067a3a;
+      --accent-tint: rgba(8, 153, 73, 0.10);
     }
 
-    .plan-card.plan-card-featured .plan-card-img {
-      opacity: 0.22;
+    .zp-card.zp-red {
+      --accent: var(--red);
+      --accent-btn: var(--red);
+      --accent-tint: rgba(228, 37, 39, 0.09);
     }
 
-    /* Overlay gradient for readability — consistent on every card */
-    .plan-card-img-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.88) 35%, #ffffff 70%);
-      transition: opacity 0.35s ease;
+    /* Where subgrid is supported, name / description / price / button / list
+       line up across all three cards even when copy wraps differently */
+    @supports (grid-template-rows: subgrid) {
+      .zp-card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+      }
     }
 
-    /* Radial glow on coloured cards (kept subtle, no layout shift) */
-    .plan-card-glow {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      border-radius: 20px;
-      opacity: 0.6;
-      transition: opacity 0.35s ease;
-    }
-
-    /* Content sits on top */
-    .plan-card-top,
-    .plan-card-bottom {
-      position: relative;
-      z-index: 3;
-    }
-
-    .plan-card-bottom {
+    .zp-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 18px;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      gap: 14px;
     }
 
-    /* ── Card content — same structure & size on every card ── */
-    .plan-card-label {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 14px;
-      color: #226DB4;
-      background: rgba(34, 109, 180, 0.09);
-      border: 1px solid rgba(34, 109, 180, 0.18);
-      transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
-    }
-
-    .plan-card-title {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      color: #1a1a1a;
-      transition: color 0.35s ease;
-    }
-
-    .plan-card-body {
-      font-size: 13px;
-      line-height: 1.6;
-      margin-bottom: 16px;
-      color: #555;
-      min-height: 62px;
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transition: opacity 0.3s ease, max-height 0.4s ease, margin-bottom 0.3s ease;
-    }
-
-    .plan-card.plan-card-featured .plan-card-body {
-      opacity: 1;
-      max-height: 80px;
-      margin-bottom: 16px;
-    }
-
-    .plan-card-chips {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transition: opacity 0.3s ease, max-height 0.45s ease;
-    }
-
-    .plan-card.plan-card-featured .plan-card-chips {
-      opacity: 1;
-      max-height: 220px;
-    }
-
-    .plan-chip {
-      border-radius: 100px;
-      padding: 7px 13px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      font-weight: 500;
-      background: #f5f5f7;
-      color: #333;
-    }
-
-    .plan-chip .chip-icon {
-      font-size: 12px;
-      width: 14px;
-      text-align: center;
-    }
-
-    .plan-chip .chip-blue {
-      color: var(--blue);
-    }
-
-    .plan-chip .chip-red {
-      color: var(--red);
-    }
-
-    /* Price — shows on non-featured cards only */
-    .plan-card-price-mini {
-      font-size: 22px;
-      font-weight: 900;
-      color: #1a1a1a;
-      letter-spacing: -0.5px;
-      line-height: 1;
-      opacity: 1;
-      transition: opacity 0.3s ease;
-    }
-
-    .plan-card-price-mini span {
-      font-size: 11px;
-      font-weight: 400;
-      opacity: .6;
-    }
-
-    .plan-card.plan-card-featured .plan-card-price-mini {
-      opacity: 0;
-      width: 0;
-      overflow: hidden;
-    }
-
-    /* Colour variants — applied always, subtle and don't affect size */
-    .plan-card-business .plan-card-glow {
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(26, 115, 232, .10) 0%, transparent 65%);
-    }
-
-    .plan-card-enterprise .plan-card-glow {
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(83, 52, 131, .10) 0%, transparent 65%);
-    }
-
-    .plan-card-business.plan-card-featured {
-      border-color: rgba(26, 115, 232, 0.35);
-      box-shadow: 0 8px 32px rgba(26, 115, 232, 0.14);
-    }
-
-    .plan-card-business.plan-card-featured .plan-card-label {
-      color: #1557b0;
-      background: rgba(26, 115, 232, 0.09);
-      border-color: rgba(26, 115, 232, 0.18);
-    }
-
-    .plan-card-enterprise.plan-card-featured {
-      border-color: rgba(83, 52, 131, 0.35);
-      box-shadow: 0 8px 32px rgba(83, 52, 131, 0.14);
-    }
-
-    .plan-card-enterprise.plan-card-featured .plan-card-label {
-      color: #533483;
-      background: rgba(83, 52, 131, 0.09);
-      border-color: rgba(83, 52, 131, 0.18);
-    }
-
-    /* Dots + arrow — visible only on the featured card's bottom row */
-    .carousel-dots {
-      display: none;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .plan-card.plan-card-featured .carousel-dots {
-      display: flex;
-    }
-
-    /* Arrow button — always same size, no growth */
-    .card-personal-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #1a1a1a;
-      border: none;
-      color: #fff;
-      font-size: 13px;
+    .zp-ico {
+      flex: 0 0 auto;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: background .25s ease;
-      flex-shrink: 0;
+      font-size: 20px;
+      color: var(--accent);
+      background: var(--accent-tint);
     }
 
-    .card-personal-arrow.flash {
-      animation: arrowFlash .35s ease;
+    .zp-name {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
     }
 
-    @keyframes arrowFlash {
-      0% {
-        transform: scale(1)
-      }
-
-      40% {
-        transform: scale(1.15)
-      }
-
-      100% {
-        transform: scale(1)
-      }
+    .zp-sub {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 2px;
     }
 
-    .c-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.18);
-      transition: background .3s ease, transform .3s ease;
+    .zp-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #333;
+      margin: 18px 0 22px;
     }
 
-    .c-dot.active {
-      background: #1a1a1a;
-      transform: scale(1.3);
+    .zp-price {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 20px;
     }
 
-    .card-plan-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      background: rgba(34, 109, 180, 0.08);
-      border: 1px solid rgba(34, 109, 180, 0.18);
-      border-radius: 100px;
-      color: #226DB4;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .zp-amt {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .zp-per {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .zp-btn {
+      display: block;
+      align-self: start;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
       font-family: var(--font);
-      transition: background .25s ease;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent-btn);
+      border: 1px solid var(--accent-btn);
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      transition: filter .15s ease;
     }
 
-    .card-plan-btn .arr {
-      font-size: 10px;
+    .zp-btn:hover {
+      filter: brightness(0.92);
     }
 
-    .plan-card-business .card-plan-btn {
-      background: rgba(26, 115, 232, 0.08);
-      border-color: rgba(26, 115, 232, 0.18);
-      color: #1557b0;
+    .zp-btn:focus-visible,
+    .zp-more:focus-visible {
+      outline: 2px solid var(--dark);
+      outline-offset: 2px;
     }
 
-    .plan-card-enterprise .card-plan-btn {
-      background: rgba(83, 52, 131, 0.08);
-      border-color: rgba(83, 52, 131, 0.18);
-      color: #533483;
+    .zp-list {
+      list-style: none;
+      margin: 0;
+      padding: 22px 0 0;
+      border-top: 1px solid #e8ebef;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
+    .zp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #1f2937;
+    }
 
+    .zp-list li i {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .plans-compare {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      font-size: 14.5px;
+      color: #333;
+    }
+
+    .zp-more {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .zp-more:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 641px) and (max-width: 760px) {
+      .plans-section .section-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+        max-width: none;
+        margin: 0;
+      }
+
+      .zp-card {
+        display: flex;
+        grid-row: auto;
+      }
+    }
 
     /* ============================================================
    SECTION 3 — AI AGENT
@@ -3789,48 +3722,22 @@
       text-decoration: none;
     }
 
-    /* ── Agent card — clean full-bleed product screenshot ── */
-    .agent-card {
-      border-radius: 28px;
+    /* ── CRM product video ── */
+    .agent-video {
+      max-width: 1000px;
+      margin: 0 auto 64px;
+      border: 1px solid #dfe3e8;
+      border-radius: 5px;
       overflow: hidden;
-      position: relative;
-      min-height: 800px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      margin-bottom: 48px;
-      background: #0d1a2d;
+      background: #eef1f5;
+      box-shadow: 0 12px 36px rgba(20, 30, 50, 0.10);
     }
 
-    /* World CRM product screenshot as main background */
-    .agent-card-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
+    .agent-video video {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 28px;
-    }
-
-    /* Dark gradient overlay for readability */
-    .agent-card-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: 28px;
-      background:
-        linear-gradient(180deg, rgba(0, 20, 60, 0.45) 0%, rgba(0, 10, 30, 0.15) 40%, transparent 60%),
-        linear-gradient(0deg, rgba(0, 10, 30, 0.85) 0%, rgba(0, 15, 40, 0.5) 30%, transparent 55%);
-    }
-
-    .agent-card-content {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
     }
 
     /* World CRM product screenshots */
@@ -4781,10 +4688,6 @@
    RESPONSIVE
    ============================================================ */
     @media (max-width: 1024px) {
-      .plans-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
       .hero-inner {
         gap: 48px;
       }
@@ -4826,15 +4729,6 @@
       .plans-section,
       .agent-section {
         padding: 60px 20px;
-      }
-
-      .plans-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .plan-card {
-        height: auto;
-        min-height: 420px;
       }
 
       .features-grid {
@@ -5933,7 +5827,9 @@
 
   <!-- CRM IMAGES SECTION -->
   <section class="crm-images-section">
-    <img class="crm-images-shot" src="{% static 'pages/img/crm-leads-shot.jpg' %}" alt="World CRM Lead Management" />
+    <img class="crm-images-shot" src="{% static 'pages/img/crm-deal-dashboards.jpeg' %}"
+      alt="World CRM deal dashboards with pipeline by stage, pipeline by probability and deals by type charts"
+      width="2200" height="1434" loading="lazy" />
   </section>
 
   <!-- ============================================================
@@ -5985,45 +5881,6 @@
     <div class="fscene-wrap">
       <div class="fscene-outer">
 
-        <!-- LEFT QR — Google Play -->
-        <div class="fqr-panel" style="margin-right:16px">
-          <div class="fqr-box">
-            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-              <rect width="60" height="60" fill="#fff" />
-              <rect x="2" y="2" width="20" height="20" rx="2" fill="#111" />
-              <rect x="5" y="5" width="14" height="14" rx="1" fill="#fff" />
-              <rect x="8" y="8" width="8" height="8" fill="#111" />
-              <rect x="38" y="2" width="20" height="20" rx="2" fill="#111" />
-              <rect x="41" y="5" width="14" height="14" rx="1" fill="#fff" />
-              <rect x="44" y="8" width="8" height="8" fill="#111" />
-              <rect x="2" y="38" width="20" height="20" rx="2" fill="#111" />
-              <rect x="5" y="41" width="14" height="14" rx="1" fill="#fff" />
-              <rect x="8" y="44" width="8" height="8" fill="#111" />
-              <rect x="26" y="2" width="8" height="4" fill="#111" />
-              <rect x="26" y="8" width="4" height="4" fill="#111" />
-              <rect x="30" y="6" width="4" height="6" fill="#111" />
-              <rect x="26" y="26" width="4" height="4" fill="#111" />
-              <rect x="32" y="26" width="4" height="4" fill="#111" />
-              <rect x="38" y="26" width="6" height="4" fill="#111" />
-              <rect x="46" y="26" width="4" height="4" fill="#111" />
-              <rect x="52" y="26" width="6" height="4" fill="#111" />
-              <rect x="26" y="32" width="8" height="4" fill="#111" />
-              <rect x="36" y="32" width="4" height="4" fill="#111" />
-              <rect x="42" y="30" width="4" height="6" fill="#111" />
-              <rect x="48" y="32" width="6" height="4" fill="#111" />
-              <rect x="26" y="38" width="4" height="8" fill="#111" />
-              <rect x="32" y="38" width="8" height="4" fill="#111" />
-              <rect x="32" y="44" width="4" height="6" fill="#111" />
-              <rect x="38" y="42" width="6" height="4" fill="#111" />
-              <rect x="46" y="38" width="4" height="4" fill="#111" />
-              <rect x="52" y="40" width="6" height="8" fill="#111" />
-              <rect x="46" y="46" width="6" height="4" fill="#111" />
-            </svg>
-          </div>
-          <p class="fqr-label">Scan to download</p>
-          <p class="fqr-sublabel">Android</p>
-          <button class="fdl-btn android"><i class="fab fa-google-play"></i> Google Play</button>
-        </div>
 
         <!-- LEFT PHONE — iPhone silver -->
         <div class="fdevice" style="margin-right:-16px;z-index:2">
@@ -6333,10 +6190,53 @@
           </div>
         </div>
 
-        <!-- RIGHT QR — App Store -->
-        <div class="fqr-panel" style="margin-left:16px">
-          <div class="fqr-box">
-            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+
+      </div>
+    </div>
+
+    <!-- DOWNLOAD CARDS -->
+    <div class="fdl-row">
+      <div class="fdl-card">
+        <div class="fdl-qr"><svg aria-hidden="true" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <rect width="60" height="60" fill="#fff" />
+              <rect x="2" y="2" width="20" height="20" rx="2" fill="#111" />
+              <rect x="5" y="5" width="14" height="14" rx="1" fill="#fff" />
+              <rect x="8" y="8" width="8" height="8" fill="#111" />
+              <rect x="38" y="2" width="20" height="20" rx="2" fill="#111" />
+              <rect x="41" y="5" width="14" height="14" rx="1" fill="#fff" />
+              <rect x="44" y="8" width="8" height="8" fill="#111" />
+              <rect x="2" y="38" width="20" height="20" rx="2" fill="#111" />
+              <rect x="5" y="41" width="14" height="14" rx="1" fill="#fff" />
+              <rect x="8" y="44" width="8" height="8" fill="#111" />
+              <rect x="26" y="2" width="8" height="4" fill="#111" />
+              <rect x="26" y="8" width="4" height="4" fill="#111" />
+              <rect x="30" y="6" width="4" height="6" fill="#111" />
+              <rect x="26" y="26" width="4" height="4" fill="#111" />
+              <rect x="32" y="26" width="4" height="4" fill="#111" />
+              <rect x="38" y="26" width="6" height="4" fill="#111" />
+              <rect x="46" y="26" width="4" height="4" fill="#111" />
+              <rect x="52" y="26" width="6" height="4" fill="#111" />
+              <rect x="26" y="32" width="8" height="4" fill="#111" />
+              <rect x="36" y="32" width="4" height="4" fill="#111" />
+              <rect x="42" y="30" width="4" height="6" fill="#111" />
+              <rect x="48" y="32" width="6" height="4" fill="#111" />
+              <rect x="26" y="38" width="4" height="8" fill="#111" />
+              <rect x="32" y="38" width="8" height="4" fill="#111" />
+              <rect x="32" y="44" width="4" height="6" fill="#111" />
+              <rect x="38" y="42" width="6" height="4" fill="#111" />
+              <rect x="46" y="38" width="4" height="4" fill="#111" />
+              <rect x="52" y="40" width="6" height="8" fill="#111" />
+              <rect x="46" y="46" width="6" height="4" fill="#111" />
+            </svg></div>
+        <div class="fdl-info">
+          <h3>Android</h3>
+          <p>Scan to download</p>
+          <a class="fdl-store" href="https://www.zoho.com/crm/signup.html?source_from=crm_home" target="_blank"
+            rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
+        </div>
+      </div>
+      <div class="fdl-card ios">
+        <div class="fdl-qr"><svg aria-hidden="true" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
               <rect width="60" height="60" fill="#fff" />
               <rect x="2" y="2" width="20" height="20" rx="2" fill="#111" />
               <rect x="5" y="5" width="14" height="14" rx="1" fill="#fff" />
@@ -6365,13 +6265,13 @@
               <rect x="46" y="38" width="8" height="4" fill="#111" />
               <rect x="46" y="44" width="4" height="6" fill="#111" />
               <rect x="52" y="42" width="6" height="6" fill="#111" />
-            </svg>
-          </div>
-          <p class="fqr-label">Scan to download</p>
-          <p class="fqr-sublabel">iPhone / iPad</p>
-          <button class="fdl-btn ios"><i class="fab fa-apple"></i> App Store</button>
+            </svg></div>
+        <div class="fdl-info">
+          <h3>iPhone / iPad</h3>
+          <p>Scan to download</p>
+          <a class="fdl-store" href="https://www.zoho.com/crm/signup.html?source_from=crm_home" target="_blank"
+            rel="noopener"><i class="fab fa-apple"></i> App Store</a>
         </div>
-
       </div>
     </div>
   </section>
@@ -6382,7 +6282,6 @@
   <section class="plans-section" id="plans">
     <div class="section-header reveal">
       <div>
-        <!-- t-underline span removed — plain text -->
         <h2 class="section-title">
           Discover the freedom<br>of CRM on your terms
         </h2>
@@ -6392,12 +6291,8 @@
           Every team is different. Pick the plan that fits your workflow — personal, business, or enterprise scale.
         </p>
         <div class="plans-cta-buttons">
-          <a href="{% url 'signup' %}">
-            <button class="btn-cta-red">GET STARTED</button>
-          </a>
-          <a href="{% url 'pricing' %}">
-            <button class="btn-cta-dark">See Pricing</button>
-          </a>
+          <a class="btn-cta-red" href="{% url 'signup' %}">GET STARTED</a>
+          <a class="btn-cta-dark" href="{% url 'pricing' %}">See Pricing</a>
         </div>
       </div>
     </div>
@@ -6405,101 +6300,82 @@
     <div class="plans-grid-wrap">
       <div class="plans-grid" id="plansGrid">
 
-        <!-- Card 1: Standard / Personal -->
-        <div class="plan-card plan-card-featured" id="cardPersonal" data-index="0">
-          <!-- Background image (shown when featured) -->
-          <img class="plan-card-img" src="https://www.zoho.com/crm/zia/agentic-ai/images/ai-agent-banner.png"
-            alt="World CRM"
-            onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&fit=crop&crop=top'" />
-          <div class="plan-card-img-overlay"></div>
-
-          <!-- Content -->
-          <div class="plan-card-top">
-            <div class="plan-card-label">Standard</div>
-            <h3 class="plan-card-title">Personal &amp;<br>Small Business</h3>
-            <p class="plan-card-body">The all-in-one plan for leads, contacts, automation. Manage your pipeline with
-              powerful AI tools built for every team size.</p>
-            <div class="plan-card-chips">
-              <div class="plan-chip"><i class="fas fa-robot chip-icon chip-blue"></i>Zia AI Assistant</div>
-              <div class="plan-chip"><i class="fas fa-bolt chip-icon chip-red"></i>Workflow Automation</div>
-              <div class="plan-chip"><i class="fas fa-chart-line chip-icon" style="color:var(--green)"></i>Sales
-                Forecasting</div>
-              <div class="plan-chip"><i class="fas fa-users chip-icon chip-blue"></i>Up to 10 users · Free 15 days</div>
+        <!-- Plan 1: Standard -->
+        <article class="zp-card" id="cardPersonal">
+          <div class="zp-head">
+            <span class="zp-ico" aria-hidden="true"><i class="fas fa-user"></i></span>
+            <div>
+              <h3 class="zp-name">Standard</h3>
+              <div class="zp-sub">Personal &amp; Small Business</div>
             </div>
           </div>
-          <div class="plan-card-bottom">
-            <div class="plan-card-price-mini">Free <span>15-day trial</span></div>
-            <div class="carousel-dots">
-              <div class="c-dot active" id="dot0"></div>
-              <div class="c-dot" id="dot1"></div>
-              <div class="c-dot" id="dot2"></div>
-            </div>
-            <button class="card-personal-arrow" id="carouselArrow" aria-label="Next plan">
-              <i class="fas fa-arrow-right"></i>
-            </button>
+          <p class="zp-desc">The all-in-one plan for leads, contacts and automation. Manage your pipeline with
+            powerful AI tools built for every team size.</p>
+          <div class="zp-price">
+            <span class="zp-amt">Free</span>
+            <span class="zp-per">for 15 days</span>
           </div>
-        </div>
+          <a class="zp-btn" href="{% url 'signup' %}">Start free trial</a>
+          <ul class="zp-list">
+            <li><i class="fas fa-check" aria-hidden="true"></i>Zia AI Assistant</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Workflow Automation</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Sales Forecasting</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Up to 10 users</li>
+          </ul>
+        </article>
 
-        <!-- Card 2: Business -->
-        <div class="plan-card plan-card-business" id="cardBusiness" data-index="1">
-          <img class="plan-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&fit=crop"
-            alt="Business" />
-          <div class="plan-card-img-overlay"></div>
-          <div class="plan-card-glow"></div>
-
-          <div class="plan-card-top">
-            <div class="plan-card-label">Business</div>
-            <h3 class="plan-card-title">Business<br>Growth</h3>
-            <p class="plan-card-body">Advanced pipeline management, multi-currency, territory rules, and dedicated
-              onboarding for growing teams.</p>
-            <div class="plan-card-chips">
-              <div class="plan-chip"><i class="fas fa-globe chip-icon chip-blue"></i>Multi-currency</div>
-              <div class="plan-chip"><i class="fas fa-map chip-icon chip-red"></i>Territory Management</div>
-              <div class="plan-chip"><i class="fas fa-headset chip-icon" style="color:var(--green)"></i>Dedicated
-                Onboarding</div>
-              <div class="plan-chip"><i class="fas fa-chart-bar chip-icon chip-blue"></i>Advanced Analytics</div>
+        <!-- Plan 2: Business -->
+        <article class="zp-card zp-green" id="cardBusiness">
+          <div class="zp-head">
+            <span class="zp-ico" aria-hidden="true"><i class="fas fa-briefcase"></i></span>
+            <div>
+              <h3 class="zp-name">Business</h3>
+              <div class="zp-sub">Business Growth</div>
             </div>
           </div>
-          <div class="plan-card-bottom">
-            <div class="plan-card-price-mini">₹1,440 <span>/ user / mo</span></div>
-            <a href="{% url 'signup' %}">
-              <button class="card-plan-btn">Start Free Trial <span class="arr"><i
-                    class="fas fa-arrow-right"></i></span></button>
-            </a>
+          <p class="zp-desc">Advanced pipeline management, multi-currency, territory rules, and dedicated onboarding
+            for growing teams.</p>
+          <div class="zp-price">
+            <span class="zp-amt">₹1,440</span>
+            <span class="zp-per">per user / month</span>
           </div>
-        </div>
+          <a class="zp-btn" href="{% url 'signup' %}">Start free trial</a>
+          <ul class="zp-list">
+            <li><i class="fas fa-check" aria-hidden="true"></i>Multi-currency</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Territory Management</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Dedicated Onboarding</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Advanced Analytics</li>
+          </ul>
+        </article>
 
-        <!-- Card 3: Enterprise -->
-        <div class="plan-card plan-card-enterprise" id="cardEnterprise" data-index="2">
-          <img class="plan-card-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80&fit=crop"
-            alt="Enterprise" />
-          <div class="plan-card-img-overlay"></div>
-          <div class="plan-card-glow"></div>
-
-          <div class="plan-card-top">
-            <div class="plan-card-label">Enterprise</div>
-            <h3 class="plan-card-title">Enterprise<br>Scale</h3>
-            <p class="plan-card-body">Custom modules, AI predictions, advanced BI, Canvas design studio, and 24/7
-              priority support for large teams.</p>
-            <div class="plan-card-chips">
-              <div class="plan-chip"><i class="fas fa-cube chip-icon chip-blue"></i>Custom Modules</div>
-              <div class="plan-chip"><i class="fas fa-brain chip-icon chip-red"></i>AI Predictions</div>
-              <div class="plan-chip"><i class="fas fa-palette chip-icon" style="color:var(--green)"></i>Canvas Studio
-              </div>
-              <div class="plan-chip"><i class="fas fa-clock chip-icon chip-blue"></i>24/7 Priority Support</div>
+        <!-- Plan 3: Enterprise -->
+        <article class="zp-card zp-red" id="cardEnterprise">
+          <div class="zp-head">
+            <span class="zp-ico" aria-hidden="true"><i class="fas fa-building"></i></span>
+            <div>
+              <h3 class="zp-name">Enterprise</h3>
+              <div class="zp-sub">Enterprise Scale</div>
             </div>
           </div>
-          <div class="plan-card-bottom">
-            <div class="plan-card-price-mini">₹2,400 <span>/ user / mo</span></div>
-            <a href="{% url 'request' %}">
-              <button class="card-plan-btn">Contact Sales <span class="arr"><i
-                    class="fas fa-arrow-right"></i></span></button>
-            </a>
+          <p class="zp-desc">Custom modules, AI predictions, advanced BI, Canvas design studio, and 24/7 priority
+            support for large teams.</p>
+          <div class="zp-price">
+            <span class="zp-amt">₹2,400</span>
+            <span class="zp-per">per user / month</span>
           </div>
-        </div>
+          <a class="zp-btn" href="{% url 'request' %}">Contact sales</a>
+          <ul class="zp-list">
+            <li><i class="fas fa-check" aria-hidden="true"></i>Custom Modules</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>AI Predictions</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Canvas Studio</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>24/7 Priority Support</li>
+          </ul>
+        </article>
 
       </div>
     </div>
+
+    <p class="plans-compare">Not sure which plan fits? <a class="zp-more" href="{% url 'compare' %}">Compare all plans</a></p>
   </section>
 
   <!-- ============================================================
@@ -6523,9 +6399,14 @@
         </div>
       </div>
 
-      <!-- Agent card — World CRM product screenshot as background -->
-      <div class="agent-card reveal">
-        <img class="agent-card-bg" src="{% static 'pages/img/crm-dashboard-shot.jpg' %}" alt="World CRM AI Interface" />
+      <!-- CRM product video -->
+      <div class="agent-video">
+        <video id="crmVideo" muted loop playsinline controls preload="metadata"
+          poster="{% static 'pages/video/crm_video_poster.jpg' %}"
+          aria-label="World CRM lead management walkthrough">
+          <source src="{% static 'pages/video/crm_video.mp4' %}" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
       </div>
 
       <!-- Feature cards grid -->
@@ -6904,54 +6785,23 @@
       }
     }
 
-    /* ── Plans carousel: smooth content crossfade only — cards never resize ── */
-    (function initCarousel() {
-      var cards = [
-        document.getElementById('cardPersonal'),
-        document.getElementById('cardBusiness'),
-        document.getElementById('cardEnterprise')
-      ];
-      var dots = [
-        document.getElementById('dot0'),
-        document.getElementById('dot1'),
-        document.getElementById('dot2')
-      ];
-      var current = 0;
-
-      function setActiveDot(idx) {
-        dots.forEach(function (d, i) {if (d) d.classList.toggle('active', i === idx);});
-      }
-
-      function activate(idx) {
-        cards.forEach(function (c) {if (c) c.classList.remove('plan-card-featured');});
-        if (cards[idx]) cards[idx].classList.add('plan-card-featured');
-
-        var arrowEl = document.getElementById('carouselArrow');
-        var dotsEl = document.querySelector('.carousel-dots');
-        var bottom = cards[idx] ? cards[idx].querySelector('.plan-card-bottom') : null;
-        if (bottom) {
-          if (dotsEl) bottom.prepend(dotsEl);
-          if (arrowEl) bottom.appendChild(arrowEl);
-        }
-
-        setActiveDot(idx);
-
-        if (arrowEl) {
-          arrowEl.style.background = idx === 1 ? '#1557b0' : idx === 2 ? '#533483' : '#1a1a1a';
-          arrowEl.querySelector('i').style.transform = 'rotate(' + (idx * 45) + 'deg)';
-          arrowEl.onclick = function () {
-            arrowEl.classList.remove('flash');
-            void arrowEl.offsetWidth;
-            arrowEl.classList.add('flash');
-            current = (current + 1) % 3;
-            activate(current);
-          };
-        }
-      }
-
-      activate(0);
+    /* ── CRM video: autoplay muted while on screen, pause when scrolled away ── */
+    (function initCrmVideo() {
+      var v = document.getElementById('crmVideo');
+      if (!v || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, {threshold: 0.4});
+      io.observe(v);
     })();
-
 
     /* ── Scroll reveal ── */
     (function initReveal() {
@@ -7951,15 +7801,9 @@
       }
 
       /* mobile-only tweaks (requested pass) */
-      .agent-card-bg {
-        border-radius: 0;
-        width: 100%;
-        height: 100%
-      }
-
-      .agent-card {
-        min-height: 200px;
-        border-radius: 0
+      .agent-video {
+        border-radius: 5px;
+        margin-bottom: 40px
       }
 
       .agent-hero-text p {
@@ -8316,15 +8160,16 @@
     /* "Track deals... in your pocket" phone scene: scaled the same way instead of
    scrolling sideways, so both phones + QR panels are always fully visible */
     .fscene-wrap {
-      overflow: visible;
       min-width: 0;
       display: flex;
-      justify-content: center
+      justify-content: center;
+      align-items: flex-start;
+      padding: 36px 12px 28px
     }
 
     .fscene-outer {
       min-width: 0 !important;
-      width: 900px;
+      width: 720px;
       flex: none;
       transform-origin: top center;
       margin: 0
@@ -8507,7 +8352,7 @@
         };
       }
       var fitMock = fitter('.tr-crm-shot-outer', '.tr-crm-shot-inner', 1040, 1160);
-      var fitScene = fitter('.fscene-wrap', '.fscene-outer', 900, 1160);
+      var fitScene = fitter('.fscene-wrap', '.fscene-outer', 720, 1160);
       function run() {fitMock(); fitScene();}
       window.addEventListener('load', run);
       window.addEventListener('resize', run);
@@ -8515,6 +8360,20 @@
     })();
 
   </script>
+<style id="rwd-polish">
+/* ===== RWD polish — responsive-only; laptop/desktop (>1024px, mouse) is untouched ===== */
+@media (max-width:1024px), (hover:none) and (pointer:coarse){
+  /* stop iOS from inflating text in landscape */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* 16px inputs: iPhone/iPad Safari auto-zooms the page on focus when a field is smaller */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not([type=button]),
+  select, textarea{font-size:16px!important}
+  /* bigger invisible hit areas for tiny controls (visual size unchanged) */
+  .toggle-pw::after,.pw-eye::after{content:"";position:absolute;inset:-10px}
+  .testi-dot{position:relative}
+  .testi-dot::after{content:"";position:absolute;inset:-10px}
+}
+</style>
 </body>
 
 </html>

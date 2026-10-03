@@ -518,10 +518,11 @@ def admit_chart_data_api(request):
     """Aggregated series for Chart.js widgets on admit.html."""
     from django.db.models.functions import TruncDate
 
-    orders_by_day = (
+    # last 14 days, oldest first (Django querysets do not support negative slicing)
+    orders_by_day = list(
         Order.objects.annotate(day=TruncDate("created_at"))
-        .values("day").order_by("day").annotate(count=Sum("total_amount"))
-    )[-14:]
+        .values("day").order_by("-day").annotate(count=Sum("total_amount"))[:14]
+    )[::-1]
     admits_by_status = AdmitRecord.objects.values("status").annotate(count=Count("id")).order_by("status")
 
     return JsonResponse({
