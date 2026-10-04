@@ -129,12 +129,12 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
 .success-banner-text p{font-size:13px;color:#2e7d32;line-height:1.6}
 
 /* ─── FOOTER ─── */
-.site-footer{border-top:1px solid #e5e5e5;background:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;padding:14px 40px;min-height:52px}
-.footer-links{display:flex;align-items:center;gap:14px}
-.footer-links a{font-size:12.5px;color:#555;text-decoration:none}
-.footer-links a:hover{text-decoration:underline}
-.footer-sep{color:#ccc}
-.footer-copy{font-size:12.5px;color:#777}
+
+
+
+
+
+
 
 /* ── TOP UTILITY BAR (shared across pages) ── */
 .top-bar {
@@ -656,6 +656,15 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
 }
 
 </style>
+<style id="site-footer-fonts">
+@font-face{font-family:'ZohoPuvi';src:url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Regular.woff2') format('woff2'),url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'ZohoPuvi';src:url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Medium.woff2') format('woff2'),url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Medium.woff') format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'ZohoPuvi';src:url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-SemiBold.woff2') format('woff2'),url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-SemiBold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'ZohoPuvi';src:url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Bold.woff2') format('woff2'),url('https://static.zohocdn.com/fonts/puvi/ZohoPuvi-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -1042,14 +1051,146 @@ body{font-family:'Inter',-apple-system,sans-serif;background:#fff;color:#1a1a1a;
 </div>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-  <div class="footer-links">
-    <a href="#">Terms of Service</a>
-    <span class="footer-sep">|</span>
-    <a href="#">Privacy Policy</a>
-  </div>
-  <span class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</span>
-</footer>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-webinar">
+        <div class="wb-tag">Live Webinars</div>
+        <div class="wb-sub">Register for engaging live sessions with our CRM experts</div>
+        <button class="wb-btn">SAVE A SEAT <svg viewBox="0 0 14 14">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></button>
+      </div>
+      <div class="footer-col">
+        <h4>Explore CRM <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">CRM Essentials</a></li>
+          <li><a href="#">CRM for Free</a></li>
+          <li><a href="#">CRM for SMB</a></li>
+          <li><a href="#">AI-Powered CRM</a></li>
+          <li><a href="#">Google Workspace CRM</a></li>
+          <li><a href="#">Social CRM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">What is CRM?</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Find a Partner</a></li>
+          <li><a href="#">Customer Forum</a></li>
+          <li><a href="#">Release Notes</a></li>
+          <li><a href="#">Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Started <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">Request Demo</a></li>
+          <li><a href="#">Why World CRM?</a></li>
+          <li><a href="#">Compare CRMs</a></li>
+          <li><a href="#">Get Price Quote</a></li>
+          <li><a href="#">Contact Sales</a></li>
+          <li><a href="#">ROI Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-email">
+        <svg viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="4" width="16" height="12" rx="2" stroke="#f5c842" stroke-width="1.8" />
+          <polyline points="2,4 10,12 18,4" stroke="#f5c842" stroke-width="1.8" />
+        </svg>
+        sales@zohocorp.com
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="si li">in</a>
+        <a href="#" class="si tw">✕</a>
+        <a href="#" class="si ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="#fff" stroke-width="2" />
+            <circle cx="12" cy="12" r="5" stroke="#fff" stroke-width="2" />
+          </svg></a>
+        <a href="#" class="si yt"><svg width="16" height="12" viewBox="0 0 18 14">
+            <rect width="18" height="14" rx="3" fill="red" />
+            <polygon points="7,3 7,11 13,7" fill="#fff" />
+          </svg></a>
+        <a href="#" class="si fb">f</a>
+      </div>
+    </div>
+    <div class="footer-privacy">
+      <p>Choose Privacy. Choose World.</p>
+      <div class="cert-badges">
+        <div class="cert-badge">
+          <div class="cbt">bsi.</div>
+          <div class="cbs">ISO/IEC 27001</div>
+        </div>
+        <div class="cert-badge">
+          <div class="cbt">bsi.</div>
+          <div class="cbs">ISO/IEC 27017</div>
+        </div>
+        <div class="cert-badge aicpa">
+          <div class="cbt">AICPA<br>SOC</div>
+        </div>
+        <div class="cert-badge gdpr">
+          <div class="cbt">★★★<br>GDPR</div>
+        </div>
+        <div class="cert-badge hipaa">
+          <div class="cbt">HIPAA</div>
+          <div class="cbs">Compliant</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="#">Contact Us</a><a href="#">Security</a><a href="#">Terms of Service</a><a href="#">Privacy
+          Policy</a><a href="#" class="blue">GDPR Compliance</a>
+      </div>
+      <div class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</div>
+    </div>
+  </footer>
+<script id="site-footer-sync-js">
+/* Footer accordion — collapses "Explore CRM / Resources / Get Started" on mobile */
+    (function () {
+      var cols = document.querySelectorAll('.footer-col');
+      if (!cols.length) return;
+      var mq = window.matchMedia('(max-width: 700px)');
+
+      function closeCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.remove('open');
+        if (ul) ul.style.maxHeight = '0px';
+      }
+      function openCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.add('open');
+        if (ul) ul.style.maxHeight = ul.scrollHeight + 'px';
+      }
+
+      Array.prototype.forEach.call(cols, function (col) {
+        var h4 = col.querySelector('h4');
+        if (!h4) return;
+        h4.addEventListener('click', function () {
+          if (!mq.matches) return;
+          var isOpen = col.classList.contains('open');
+          Array.prototype.forEach.call(cols, closeCol);
+          if (!isOpen) openCol(col);
+        });
+      });
+
+      var onFooterChange = function () {
+        if (!mq.matches) {
+          Array.prototype.forEach.call(cols, function (col) {
+            col.classList.remove('open');
+            var ul = col.querySelector('ul');
+            if (ul) ul.style.maxHeight = '';
+          });
+        } else {
+          Array.prototype.forEach.call(cols, closeCol);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onFooterChange); else mq.addListener(onFooterChange);
+      onFooterChange();
+    })();
+</script>
 
 <script>
   // ── Build plus-grid (top-right corner, 22 cols × 8 rows) ──
@@ -1477,16 +1618,9 @@ body{overflow-wrap:break-word}
 }
 
 /* ---------- shared dark footer ---------- */
-@media (max-width:900px){
-  .footer-top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}
-  .footer-top>*{min-width:0}
-  .footer-top>*:first-child{grid-column:1/-1}
-}
-@media (max-width:520px){
-  .footer-top{grid-template-columns:minmax(0,1fr)!important}
-  .footer-inner{padding-left:20px!important;padding-right:20px!important}
-}
-.footer-top a,.footer-col a{overflow-wrap:anywhere}
+
+
+
 
 /* Hard safety net: absolutely no page-level horizontal scroll, on any browser,
    no matter what a fixed-width mockup below tries to do. */
@@ -1516,8 +1650,8 @@ html, body{overflow-x:hidden;max-width:100vw}
   .form-card{padding:22px 16px 26px}
   .trust-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .captcha-chars{font-size:22px;letter-spacing:4px}
-  .site-footer{padding:14px 16px;gap:10px}
-  .footer-links{flex-wrap:wrap;gap:8px 12px}
+  
+  
 }
 
 </style>
@@ -1627,6 +1761,460 @@ html, body{overflow-x:hidden;max-width:100vw}
 
 
 </script>
+<style id="site-footer-sync">
+/* ===== SITE FOOTER SYNC — single source of truth: home.html footer =====
+   Dependencies the footer relied on in home.html, scoped to the footer so they
+   work identically whatever the host page's own body/base styles are. */
+.site-footer{
+  --font:'ZohoPuvi','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  font-family:var(--font);font-size:16px;font-weight:400;line-height:normal;
+  letter-spacing:normal;text-transform:none;font-style:normal;
+  -webkit-font-smoothing:antialiased;
+}
+:where(.site-footer, .site-footer *, .site-footer *::before, .site-footer *::after){box-sizing:border-box;margin:0;padding:0}
+:where(.site-footer) a{text-decoration:none;color:inherit}
+:where(.site-footer) ul{list-style:none}
+:where(.site-footer) button{font-family:var(--font);cursor:pointer}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+    .site-footer {
+      background: #2d2d2d;
+      color: #ccc;
+      padding: 52px 40px 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 320px 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 40px;
+    }
+
+    /* Webinar card */
+    .footer-webinar {
+      background: linear-gradient(135deg, #1a3cff, #0a1acc 60%, #1a3cff);
+      border-radius: 12px;
+      padding: 28px 24px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wb-tag {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fdd835;
+      margin-bottom: 8px;
+    }
+
+    .wb-sub {
+      font-size: 13px;
+      color: #e0e8ff;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .wb-btn {
+      background: #e53935;
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      font-family: var(--font);
+      transition: background .2s, transform .15s;
+    }
+
+    .wb-btn:hover {
+      background: #c62828;
+      transform: translateY(-1px);
+    }
+
+    .wb-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: #fff;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Footer nav columns */
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col-chev {
+      display: none;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: #aaa;
+      text-decoration: none;
+      transition: color .15s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    /* Bottom bar: email + socials */
+    .footer-bottom {
+      border-top: 1px solid #444;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-email {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f5c842;
+    }
+
+    .footer-email svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .si {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .si.li {
+      background: #0077b5;
+      color: #fff;
+    }
+
+    .si.tw {
+      background: #111;
+      color: #fff;
+    }
+
+    .si.ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497, #fd5949 45%, #d6249f 60%, #285AEB);
+      color: #fff;
+    }
+
+    .si.yt {
+      background: red;
+      color: #fff;
+    }
+
+    .si.fb {
+      background: #1877f2;
+      color: #fff;
+    }
+
+    /* Privacy + certs */
+    .footer-privacy {
+      border-top: 1px solid #444;
+      padding: 28px 0 24px;
+      text-align: center;
+    }
+
+    .footer-privacy p {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .cert-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cert-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid #555;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #3a3a3a;
+      flex-direction: column;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .cert-badge .cbt {
+      font-size: 7px;
+      font-weight: 800;
+      color: #e0c97c;
+      line-height: 1.1;
+    }
+
+    .cert-badge .cbs {
+      font-size: 5px;
+      color: #bbb;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .cert-badge.aicpa {
+      border-color: #1a6fd4;
+      background: #1a3a6d;
+    }
+
+    .cert-badge.aicpa .cbt {
+      color: #fff;
+      font-size: 9px;
+    }
+
+    .cert-badge.gdpr {
+      background: #003090;
+      border-color: #0040c0;
+    }
+
+    .cert-badge.gdpr .cbt {
+      color: #fdd835;
+      font-size: 8px;
+    }
+
+    .cert-badge.hipaa {
+      background: #3a6b8a;
+      border-color: #5a9abf;
+    }
+
+    .cert-badge.hipaa .cbt {
+      color: #7dd4f8;
+    }
+
+    /* Legal row */
+    .footer-legal {
+      border-top: 1px solid #444;
+      padding: 16px 0 20px;
+      text-align: center;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .footer-legal-links a {
+      font-size: 11px;
+      color: #999;
+      padding: 3px 10px;
+      border-right: 1px solid #555;
+      text-decoration: none;
+      transition: color .15s;
+    }
+
+    .footer-legal-links a:last-child {
+      border-right: none;
+    }
+
+    .footer-legal-links a:hover {
+      color: #fff;
+    }
+
+    .footer-legal-links a.blue {
+      color: #5b9cf6;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* Footer responsive */
+    @media (max-width: 1024px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-webinar {
+        grid-column: span 2;
+        max-width: 400px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-footer {
+        padding: 40px 20px 0;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-webinar {
+        grid-column: span 1;
+        max-width: 100%;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+/* ---------- footer: collapsible accordion columns on mobile ---------- */
+    @media (max-width:700px) {
+      .site-footer {
+        padding: 36px 20px 0
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+        padding-bottom: 8px
+      }
+
+      .footer-webinar {
+        margin-bottom: 20px
+      }
+
+      .footer-col {
+        border-top: 1px solid #444
+      }
+
+      .footer-col:last-child {
+        border-bottom: 1px solid #444;
+        margin-bottom: 8px
+      }
+
+      .footer-col h4 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0;
+        padding: 16px 2px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .footer-col-chev {
+        display: inline-block;
+        font-size: 12px;
+        color: #999;
+        transition: transform .2s ease
+      }
+
+      .footer-col.open .footer-col-chev {
+        transform: rotate(180deg)
+      }
+
+      .footer-col ul {
+        max-height: 0;
+        overflow: hidden;
+        margin: 0;
+        transition: max-height .25s ease;
+      }
+
+      .footer-col.open ul {
+        padding-bottom: 14px
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center
+      }
+
+      .footer-socials {
+        flex-wrap: wrap;
+        justify-content: center
+      }
+
+      .cert-badges {
+        gap: 10px
+      }
+
+      .cert-badge {
+        width: 58px;
+        height: 58px
+      }
+    }
+
+    /* ---------- shared dark footer ---------- */
+    @media (max-width:900px) {
+      .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 28px 24px !important
+      }
+
+      .footer-top>* {
+        min-width: 0
+      }
+
+      .footer-top>*:first-child {
+        grid-column: 1/-1
+      }
+    }
+
+    @media (max-width:520px) {
+      .footer-top {
+        grid-template-columns: minmax(0, 1fr) !important
+      }
+
+      .footer-inner {
+        padding-left: 20px !important;
+        padding-right: 20px !important
+      }
+    }
+
+    .footer-top a,
+    .footer-col a {
+      overflow-wrap: anywhere
+    }
+
+@media (max-width:640px){.footer-copy{color:#111}}
+</style>
 <style id="rwd-polish">
 /* ===== RWD polish — responsive-only; laptop/desktop (>1024px, mouse) is untouched ===== */
 @media (max-width:1024px), (hover:none) and (pointer:coarse){
@@ -1646,5 +2234,69 @@ html, body{overflow-x:hidden;max-width:100vw}
   .faq-card-a a,.calc-note a{padding-block:6px}
 }
 </style>
+<!-- MOBILE-REF:START -->
+<style id="mobile-ref">
+/* ===== MOBILE REFERENCE UI (phones only, <=767px) — shared =====
+   Everything below lives inside @media (max-width:767px): desktop and tablet are untouched. */
+.zia-fab{display:none}
+@media (max-width:767px){
+  :root{--m-red:#e42527;--m-blue:#0b6bff;--m-ink:#111;--m-cream:#fdf2e3;--m-bar:47px;
+        --m-safe-b:env(safe-area-inset-bottom,0px)}
+  html{-webkit-text-size-adjust:100%}
+  /* ---- fixed bottom bar: black burger square + red CTA ---- */
+  .mobile-nav-bar{height:calc(var(--m-bar) + var(--m-safe-b));padding-bottom:var(--m-safe-b);background:var(--m-red);box-sizing:border-box}
+  .mobile-nav-bar .nav-burger{flex:0 0 var(--m-bar);width:var(--m-bar);height:var(--m-bar);margin:0;padding:0;border:0;border-radius:0;background:#000;
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .mobile-nav-bar .nav-burger span{width:24px;height:2px;border-radius:0;background:#fff}
+  .mobile-nav-signup{height:var(--m-bar);background:var(--m-red);font-size:16px;font-weight:600;letter-spacing:.2px;text-transform:uppercase}
+  body{padding-bottom:calc(var(--m-bar) + var(--m-safe-b))}
+  .main-nav .nav-links{bottom:calc(var(--m-bar) + var(--m-safe-b))}
+  /* ---- floating Zia button ---- */
+  .zia-fab{display:flex;align-items:center;justify-content:center;position:fixed;z-index:605;right:14px;
+    bottom:calc(var(--m-bar) + var(--m-safe-b) + 14px);width:39px;height:39px;padding:0;border-radius:50%;
+    background:#fff;border:1px solid #86d3dc;box-shadow:0 2px 8px rgba(20,40,80,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .zia-fab svg{width:21px;height:21px;display:block}
+  .zia-fab.no-bar{bottom:calc(16px + var(--m-safe-b))}
+}
+
+/* ===== request-demo — mobile reference (<=767px) ===== */
+@media (max-width:767px){
+  body{background:#fff}
+  .main-nav{position:relative;background:#fff!important;box-shadow:none!important;border-bottom:1px solid #eee!important;padding:10px 14px 8px!important}
+  .left-top{padding:26px 18px 30px!important}
+  .page-heading{font-size:clamp(26px,8.2vw,32px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.3px!important;margin:0 0 14px!important;color:#111}
+  .page-desc{font-size:16.5px!important;line-height:1.55!important;color:#222!important;margin-bottom:22px!important}
+  .page-desc strong{font-weight:600}
+  .write-label{font-size:16px!important;color:#444!important;margin-bottom:8px!important}
+  .contact-row a,.contact-row .email-text,.contact-row span{font-size:19px!important;font-weight:600!important}
+  .blue-section{padding:30px 18px 34px!important}
+  .testimonial-text{font-size:17px!important;line-height:1.6!important}
+  .author-name{font-size:17px!important;font-weight:600!important}
+  .trust-heading{font-size:20px!important;font-weight:600!important;margin:6px 0 16px!important}
+  .right-panel{background:#fff!important;padding:0!important}
+  .plus-grid-corner{display:none!important}
+  .form-wrap{padding:28px 18px 40px!important;max-width:none!important}
+  .form-card{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+  .form-subtitle{font-size:25px!important;font-weight:600!important;line-height:1.25!important;margin:0 0 22px!important;color:#111}
+  .field-row{gap:0!important}
+  .field{margin-bottom:20px!important}
+  .field label{display:block;font-size:17px!important;font-weight:400!important;color:#111!important;margin:0 0 8px!important;letter-spacing:0!important;text-transform:none!important}
+  .field input,.field select,.field textarea,.phone-row input,.phone-code{min-height:44px;padding:0 12px!important;font-size:17px!important;color:#111;background-color:#f0f6ff!important;border:1px solid #c3d3ea!important;border-radius:0!important;box-shadow:none!important}
+  .field input,.field select{height:44px}
+  .field textarea{height:112px;padding:10px 12px!important}
+  .phone-row{display:flex;align-items:stretch}
+  .phone-row .phone-num{flex:1;min-width:0}
+  .captcha-img-box{border-radius:0!important;border:1px solid #c3d3ea!important;background:#f0f6ff!important}
+  .privacy{font-size:14.5px!important;line-height:1.55!important;color:#333!important;margin:6px 0 18px!important}
+  .submit-btn{width:100%;height:48px;padding:0!important;border-radius:0!important;background:var(--m-red)!important;color:#fff;font-size:17.5px!important;font-weight:600!important;letter-spacing:.2px!important}
+}
+
+</style>
+<button type="button" class="zia-fab" id="ziaFab" aria-label="Ask Zia"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ziaG" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#3f8cff"/></linearGradient></defs><path d="M10 3.2l1.9 5.4 5.4 1.9-5.4 1.9L10 17.8l-1.9-5.4L2.7 10.5l5.4-1.9z" fill="url(#ziaG)"/><path d="M18.2 2.4l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="url(#ziaG)"/><path d="M17.6 14.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="url(#ziaG)" opacity=".85"/></svg></button>
+<script>
+(function(){var f=document.getElementById('ziaFab');if(!f)return;
+  f.addEventListener('click',function(){var z=document.querySelector('.btn-zia,.zia-btn,.zia-trigger');if(z&&z!==f)z.click();});})();
+</script>
+<!-- MOBILE-REF:END -->
 </body>
 </html>
