@@ -561,6 +561,60 @@
 .server-messages .error-message { background: #fde8e8; color: #b91c1c; border: 1px solid #f5b5b5; }
 .server-messages .success-message { background: #e6f7ec; color: #087443; border: 1px solid #a7e3bd; }
 </style>
+<!-- responsive + mobile styles: kept in <head> so the first paint already has the final mobile design -->
+<style id="rwd-signup">
+/* ===== sign up ===== */
+/* laptops: when form + help panel no longer fit side by side, help panel drops underneath */
+.right-panel{flex-wrap:wrap;align-content:flex-start;gap:32px 0}
+.form-area{width:min(460px,100%)}
+.aside{width:min(260px,100%)}
+@media (max-width:1180px){
+  .right-panel{padding:36px 32px}
+}
+@media (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  body{display:flex;flex-direction:column}
+  .page-layout{display:contents}
+  .left-panel{order:1;position:relative;left:auto;top:auto;width:100%;height:auto;min-height:240px}
+  .left-content{padding:64px 24px 36px}
+  .left-logo{left:16px;top:16px}
+  .topnav{order:2;position:static;left:auto;right:auto;height:auto;padding:14px 20px;justify-content:center}
+  .right-panel{order:3;margin:0;height:auto;overflow:visible;padding:28px 20px 40px;flex-direction:column;align-items:center;flex-wrap:nowrap}
+  .form-area,.aside{width:100%;max-width:460px}
+}
+@media (max-width:420px){
+  .right-panel{padding:24px 16px 36px}
+  .left-content{padding:60px 18px 28px}
+}
+
+</style>
+<style id="rwd-polish">
+/* ===== RWD polish — responsive-only; laptop/desktop (>1024px, mouse) is untouched ===== */
+@media (max-width:1024px), (hover:none) and (pointer:coarse){
+  /* stop iOS from inflating text in landscape */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  /* 16px inputs: iPhone/iPad Safari auto-zooms the page on focus when a field is smaller */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not([type=button]),
+  select, textarea{font-size:16px!important}
+  /* bigger invisible hit areas for tiny controls (visual size unchanged) */
+  .toggle-pw::after,.pw-eye::after{content:"";position:absolute;inset:-10px}
+  .testi-dot{position:relative}
+  .testi-dot::after{content:"";position:absolute;inset:-10px}
+  /* standalone text links (footer, breadcrumbs, contact rows): >=24px tap height (WCAG 2.2 AA 2.5.8).
+     padding-block only — no width/colour/font change, so layout stays visually the same */
+  footer a:not(.si):not(.wb-btn),.footer-top a,.footer-col a,.footer-links a,.f-links a,
+  .tr-explore-link,.gartner-text a,.contact-row a,.hero-breadcrumb a,.aside-email,
+  .faq-card-a a,.calc-note a{padding-block:6px}
+}
+
+/* signup: iPad-landscape side-by-side layout should track the visible viewport */
+@supports (height:100dvh){
+  @media (min-width:901px) and (max-width:1400px) and (hover:none){
+    .left-panel{height:100dvh}
+    .right-panel{height:calc(100dvh - 62px)}
+  }
+}
+</style>
 </head>
 <body>
 
@@ -1030,58 +1084,5 @@
   });
 </script>
 
-<style id="rwd-signup">
-/* ===== sign up ===== */
-/* laptops: when form + help panel no longer fit side by side, help panel drops underneath */
-.right-panel{flex-wrap:wrap;align-content:flex-start;gap:32px 0}
-.form-area{width:min(460px,100%)}
-.aside{width:min(260px,100%)}
-@media (max-width:1180px){
-  .right-panel{padding:36px 32px}
-}
-@media (max-width:900px){
-  html,body{height:auto;min-height:100%;overflow:auto}
-  body{display:flex;flex-direction:column}
-  .page-layout{display:contents}
-  .left-panel{order:1;position:relative;left:auto;top:auto;width:100%;height:auto;min-height:240px}
-  .left-content{padding:64px 24px 36px}
-  .left-logo{left:16px;top:16px}
-  .topnav{order:2;position:static;left:auto;right:auto;height:auto;padding:14px 20px;justify-content:center}
-  .right-panel{order:3;margin:0;height:auto;overflow:visible;padding:28px 20px 40px;flex-direction:column;align-items:center;flex-wrap:nowrap}
-  .form-area,.aside{width:100%;max-width:460px}
-}
-@media (max-width:420px){
-  .right-panel{padding:24px 16px 36px}
-  .left-content{padding:60px 18px 28px}
-}
-
-</style>
-<style id="rwd-polish">
-/* ===== RWD polish — responsive-only; laptop/desktop (>1024px, mouse) is untouched ===== */
-@media (max-width:1024px), (hover:none) and (pointer:coarse){
-  /* stop iOS from inflating text in landscape */
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  /* 16px inputs: iPhone/iPad Safari auto-zooms the page on focus when a field is smaller */
-  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not([type=button]),
-  select, textarea{font-size:16px!important}
-  /* bigger invisible hit areas for tiny controls (visual size unchanged) */
-  .toggle-pw::after,.pw-eye::after{content:"";position:absolute;inset:-10px}
-  .testi-dot{position:relative}
-  .testi-dot::after{content:"";position:absolute;inset:-10px}
-  /* standalone text links (footer, breadcrumbs, contact rows): >=24px tap height (WCAG 2.2 AA 2.5.8).
-     padding-block only — no width/colour/font change, so layout stays visually the same */
-  footer a:not(.si):not(.wb-btn),.footer-top a,.footer-col a,.footer-links a,.f-links a,
-  .tr-explore-link,.gartner-text a,.contact-row a,.hero-breadcrumb a,.aside-email,
-  .faq-card-a a,.calc-note a{padding-block:6px}
-}
-
-/* signup: iPad-landscape side-by-side layout should track the visible viewport */
-@supports (height:100dvh){
-  @media (min-width:901px) and (max-width:1400px) and (hover:none){
-    .left-panel{height:100dvh}
-    .right-panel{height:calc(100dvh - 62px)}
-  }
-}
-</style>
 </body>
 </html>

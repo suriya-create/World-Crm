@@ -435,12 +435,13 @@ tr.feat-row:last-child td{border-bottom:none}
   font-weight: 700;
   text-decoration: none;
 }
-@media (max-width: 900px) {
-  .top-bar-links,
-  .top-bar-lang {
+
+@media (max-width: 900px) and (min-width:768px){
+.top-bar-links,.top-bar-lang{
     display: none;
   }
 }
+
 
 /* ============================================================
    MAIN NAVIGATION (shared across pages)
@@ -536,12 +537,13 @@ tr.feat-row:last-child td{border-bottom:none}
   gap: 7px;
   cursor: pointer;
 }
-@media (max-width: 900px) {
-  .main-nav .nav-links { display: none; }
+
+@media (max-width: 900px) and (min-width:768px){
+.main-nav .nav-links{ display: none; }
 }
-@media (max-width: 640px) {
-  .main-nav { padding: 0 20px; height: 60px; }
-}
+
+
+
 /* NAV DROPDOWNS — hover open, World style */
 .main-nav .nav-item { position: relative; }
 .main-nav .nav-item > a {
@@ -654,9 +656,8 @@ tr.feat-row:last-child td{border-bottom:none}
   background: #f0f5ff;
   color: #226DB4;
 }
-@media (max-width: 420px) {
-  .main-nav .nav-drop { min-width: 90vw; }
-}
+
+
 
 </style>
 <style id="site-footer-fonts">
@@ -668,609 +669,7 @@ tr.feat-row:last-child td{border-bottom:none}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-</head>
-<body>
-
-    <!-- TOP UTILITY BAR -->
-  <div class="top-bar">
-    <div class="top-bar-left">
-      <a href="{% url 'home' %}" class="top-bar-logo">
-        <svg viewBox="0 0 92 46" fill="none" width="38" height="19">
-          <rect x="3" y="8" width="26" height="26" rx="8" stroke="#e53935" stroke-width="4" />
-          <rect x="23" y="8" width="26" height="26" rx="8" stroke="#43a047" stroke-width="4" />
-          <rect x="43" y="8" width="26" height="26" rx="8" stroke="#1e88e5" stroke-width="4" />
-          <rect x="63" y="8" width="26" height="26" rx="8" stroke="#fdbb2d" stroke-width="4" />
-        </svg>
-        <span class="top-bar-spelled">W&nbsp;O&nbsp;R&nbsp;L&nbsp;D</span>
-      </a>
-
-      <ul class="top-bar-links">
-        <li><a href="#">Bigin</a></li>
-        <li><a href="#">CRM Plus</a></li>
-        <li><a href="#">Desk</a></li>
-        <li><a href="#">Campaigns</a></li>
-        <li><a href="#">FSM</a></li>
-        <li><a href="#">Agents</a></li>
-        <li><a href="#">All Products <i class="fas fa-chevron-down"></i></a></li>
-      </ul>
-    </div>
-
-    <div class="top-bar-actions">
-      <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
-      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
-      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
-    </div>
-  </div>
-
-  <nav class="main-nav" id="mainNav">
-    <a href="{% url 'home' %}" class="logo">
-      <svg class="logo-svg" viewBox="0 0 54 36" fill="none">
-        <path
-          d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
-          stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
-        <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
-        <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
-      </svg>
-      <div class="logo-label">
-        <span class="logo-world">World</span>
-        <span class="logo-crm">CRM</span>
-      </div>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <!-- Mobile-only search row -->
-      <li class="nav-search-item">
-        <div class="nav-search-box">
-          <input type="text" class="nav-search-input" placeholder="Search World CRM" />
-          <i class="fas fa-search"></i>
-        </div>
-      </li>
-
-      <!-- Features -->
-      <li class="nav-item has-drop" data-drop="features">
-        <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
-        <div class="nav-drop" id="drop-features">
-          <div class="nd-col">
-            <div class="nd-head">Sales</div>
-            <a href="#" class="nd-link"><i class="fas fa-funnel-dollar"></i> Pipeline Management</a>
-            <a href="#" class="nd-link"><i class="fas fa-robot"></i> AI Predictions</a>
-            <a href="#" class="nd-link"><i class="fas fa-bolt"></i> Workflow Automation</a>
-            <a href="#" class="nd-link"><i class="fas fa-envelope"></i> Email Intelligence</a>
-          </div>
-          <div class="nd-col">
-            <div class="nd-head">Marketing</div>
-            <a href="#" class="nd-link"><i class="fas fa-bullhorn"></i> Campaign Management</a>
-            <a href="#" class="nd-link"><i class="fas fa-users"></i> Lead Segmentation</a>
-            <a href="#" class="nd-link"><i class="fas fa-chart-bar"></i> Marketing Analytics</a>
-            <a href="#" class="nd-link"><i class="fas fa-share-nodes"></i> Social Media</a>
-          </div>
-          <div class="nd-col">
-            <div class="nd-head">Support</div>
-            <a href="#" class="nd-link"><i class="fas fa-headset"></i> Customer Portal</a>
-            <a href="#" class="nd-link"><i class="fas fa-ticket"></i> Case Management</a>
-            <a href="#" class="nd-link"><i class="fas fa-comment-dots"></i> Live Chat</a>
-            <a href="#" class="nd-link"><i class="fas fa-star"></i> Customer Satisfaction</a>
-          </div>
-        </div>
-      </li>
-
-      <!-- Pricing — no dropdown -->
-      <li class="nav-item"><a href="{% url 'pricing' %}">Pricing</a></li>
-
-      <!-- Platform -->
-      <li class="nav-item has-drop" data-drop="platform">
-        <a href="#">Platform <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
-        <div class="nav-drop" id="drop-platform">
-          <div class="nd-col">
-            <div class="nd-head">Build & Extend</div>
-            <a href="#" class="nd-link"><i class="fas fa-code"></i> Developer APIs</a>
-            <a href="#" class="nd-link"><i class="fas fa-puzzle-piece"></i> Custom Modules</a>
-            <a href="#" class="nd-link"><i class="fas fa-palette"></i> Canvas Design Studio</a>
-            <a href="#" class="nd-link"><i class="fas fa-plug"></i> Marketplace</a>
-          </div>
-          <div class="nd-col">
-            <div class="nd-head">Intelligence</div>
-            <a href="#" class="nd-link"><i class="fas fa-wand-magic-sparkles"></i> Zia AI</a>
-            <a href="#" class="nd-link"><i class="fas fa-chart-line"></i> Analytics & BI</a>
-            <a href="#" class="nd-link"><i class="fas fa-shield-halved"></i> Security & Compliance</a>
-            <a href="#" class="nd-link"><i class="fas fa-mobile-screen"></i> Mobile CRM</a>
-          </div>
-        </div>
-      </li>
-
-      <!-- Customers -->
-      <li class="nav-item has-drop" data-drop="customers">
-        <a href="#">Customers <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
-        <div class="nav-drop" id="drop-customers">
-          <div class="nd-col">
-            <div class="nd-head">Success Stories</div>
-            <a href="#" class="nd-link"><i class="fas fa-building"></i> Enterprise Case Studies</a>
-            <a href="#" class="nd-link"><i class="fas fa-store"></i> SMB Success Stories</a>
-            <a href="#" class="nd-link"><i class="fas fa-globe"></i> Global Customers</a>
-          </div>
-          <div class="nd-col">
-            <div class="nd-head">Community</div>
-            <a href="#" class="nd-link"><i class="fas fa-comments"></i> Customer Forum</a>
-            <a href="#" class="nd-link"><i class="fas fa-trophy"></i> Awards & Recognition</a>
-            <a href="#" class="nd-link"><i class="fas fa-handshake"></i> Partner Network</a>
-          </div>
-        </div>
-      </li>
-
-      <!-- Resources -->
-      <li class="nav-item has-drop" data-drop="resources">
-        <a href="#">Resources <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
-        <div class="nav-drop" id="drop-resources">
-          <div class="nd-col">
-            <div class="nd-head">Learn</div>
-            <a href="#" class="nd-link"><i class="fas fa-book"></i> Documentation</a>
-            <a href="#" class="nd-link"><i class="fas fa-graduation-cap"></i> Training & Certification</a>
-            <a href="#" class="nd-link"><i class="fas fa-video"></i> Webinars</a>
-            <a href="#" class="nd-link"><i class="fas fa-rss"></i> Blog</a>
-          </div>
-          <div class="nd-col">
-            <div class="nd-head">Support</div>
-            <a href="#" class="nd-link"><i class="fas fa-circle-question"></i> Help Center</a>
-            <a href="#" class="nd-link"><i class="fas fa-user-tie"></i> Find a Partner</a>
-            <a href="#" class="nd-link"><i class="fas fa-file-alt"></i> Release Notes</a>
-            <a href="#" class="nd-link"><i class="fas fa-calculator"></i> ROI Calculator</a>
-          </div>
-        </div>
-      </li>
-
-      <!-- Free Tools -->
-      <li class="nav-item has-drop" data-drop="freetools">
-        <a href="#">Free Tools <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
-        <div class="nav-drop" id="drop-freetools">
-          <div class="nd-col">
-            <div class="nd-head">Free Tools</div>
-            <a href="#" class="nd-link"><i class="fas fa-gift"></i> Free CRM</a>
-            <a href="#" class="nd-link"><i class="fas fa-envelope-open-text"></i> Email Templates</a>
-            <a href="#" class="nd-link"><i class="fas fa-chart-pie"></i> Sales Forecasting</a>
-            <a href="#" class="nd-link"><i class="fas fa-dollar-sign"></i> Price Quote Tool</a>
-          </div>
-        </div>
-      </li>
-    
-      <!-- Mobile-only: Sign In + All Products -->
-      <li class="nav-mobile-extra">
-        {% if not user.is_authenticated %}
-        <a href="{% url 'signin' %}" class="nav-mobile-signin">Sign In</a>
-        {% endif %}
-        <a href="{% url 'home' %}" class="nav-mobile-allproducts">All Products</a>
-      </li>
-</ul>
-
-    <div class="nav-actions">
-      <button class="btn-zia">Ask Zia ✦</button>
-    </div>
-  </nav>
-
-  <!-- Mobile menu backdrop -->
-  <div class="nav-backdrop" id="navBackdrop"></div>
-
-  <!-- Fixed mobile bottom bar: menu toggle + Sign Up CTA (matches reference mobile layout) -->
-  <div class="mobile-nav-bar" id="mobileNavBar">
-    <button type="button" class="nav-burger" id="navBurgerBtn" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    {% if user.is_authenticated %}
-    <a href="{% url 'admit_dashboard' %}" class="mobile-nav-signup">DASHBOARD</a>
-    {% else %}
-    <a href="{% url 'signup' %}" class="mobile-nav-signup">SIGN UP</a>
-    {% endif %}
-  </div>
-
-<section class="hero">
-  <h1>Compare World CRM Editions</h1>
-  <p>Find the right plan for your business. Compare features across Standard, Professional, Enterprise, and Ultimate editions side by side.</p>
-</section>
-
-<div class="toolbar">
-  <div class="search-wrap">
-    <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4" stroke-linecap="round"/></svg>
-    <input type="text" id="featSearch" placeholder="Search features..." oninput="filterFeatures()">
-  </div>
-  <div class="billing-toggle">
-    <button class="bt-opt active" id="btA" onclick="setBilling('annually')">Annually</button>
-    <button class="bt-opt" id="btM" onclick="setBilling('monthly')">Monthly</button>
-  </div>
-</div>
-
-<div class="table-wrap">
-  <table class="cmp" id="cmpTable">
-    <thead>
-      <tr>
-        <th class="feat-col-head"><span>Features</span></th>
-        <th class="plan-head">
-          <div class="ph-name">Standard</div>
-          <div class="ph-price"><sup>₹</sup><span id="price-standard">800</span></div>
-          <div class="ph-per">/user/month</div>
-          <button class="ph-btn outline">START TRIAL</button>
-        </th>
-        <th class="plan-head">
-          <div class="ph-name">Professional</div>
-          <div class="ph-price"><sup>₹</sup><span id="price-professional">1,400</span></div>
-          <div class="ph-per">/user/month</div>
-          <button class="ph-btn outline">START TRIAL</button>
-        </th>
-        <th class="plan-head popular">
-          <div class="ph-badge">MOST POPULAR</div>
-          <div class="ph-name">Enterprise</div>
-          <div class="ph-price"><sup>₹</sup><span id="price-enterprise">2,400</span></div>
-          <div class="ph-per">/user/month</div>
-          <button class="ph-btn solid">START TRIAL</button>
-        </th>
-        <th class="plan-head">
-          <div class="ph-name">Ultimate</div>
-          <div class="ph-price"><sup>₹</sup><span id="price-ultimate">2,600</span></div>
-          <div class="ph-per">/user/month</div>
-          <button class="ph-btn outline">START TRIAL</button>
-        </th>
-      </tr>
-    </thead>
-    <tbody id="cmpBody">
-
-      <tr class="cat-row" data-cat="core"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('core')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Core Sales Features</div></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Leads, Contacts &amp; Accounts</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Deal &amp; Sales Pipeline</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Workflow Rules</td><td><span class="feat-val">10 / module</span></td><td><span class="feat-val">20 / module</span></td><td><span class="feat-val">50 / module</span></td><td><span class="feat-val">200 / module</span></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Custom Fields per Module</td><td><span class="feat-val">160</span></td><td><span class="feat-val">285</span></td><td><span class="feat-val">585</span></td><td><span class="feat-val">885</span></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Sales Forecasting</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="core"><td>Self-Service Kiosks</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-
-      <tr class="cat-row" data-cat="ai"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('ai')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI &amp; Automation</div></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>Zia AI Agents</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>Email Intelligence</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>Process Automation (Blueprint)</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>AI Sales Assistant</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>Custom AI / ML Models</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="ai"><td>Cadences</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-
-      <tr class="cat-row" data-cat="reports"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('reports')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Reports &amp; Dashboards</div></td></tr>
-      <tr class="feat-row" data-cat="reports"><td>Standard Reports</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="reports"><td>Custom Dashboards</td><td><span class="feat-val">3 / org</span></td><td><span class="feat-val">10 / org</span></td><td><span class="feat-val">25 / org</span></td><td><span class="feat-val">Unlimited</span></td></tr>
-      <tr class="feat-row" data-cat="reports"><td>Custom Reports</td><td><span class="feat-val">100</span></td><td><span class="feat-val">300</span></td><td><span class="feat-val">500</span></td><td><span class="feat-val">Unlimited</span></td></tr>
-      <tr class="feat-row" data-cat="reports"><td>Territory Management</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-
-      <tr class="cat-row" data-cat="custom"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('custom')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Customization &amp; Developer</div></td></tr>
-      <tr class="feat-row" data-cat="custom"><td>CPQ (Configure Price Quote)</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="custom"><td>Custom Functions</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="custom"><td>Sandbox Environment</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="custom"><td>API Requests / Day</td><td><span class="feat-val">5,000</span></td><td><span class="feat-val">10,000</span></td><td><span class="feat-val">20,000</span></td><td><span class="feat-val">25,000</span></td></tr>
-      <tr class="feat-row" data-cat="custom"><td>Customer Portals</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-
-      <tr class="cat-row" data-cat="support"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('support')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Support &amp; Services</div></td></tr>
-      <tr class="feat-row" data-cat="support"><td>Email &amp; Phone Support</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="support"><td>Migration Assistance</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="support"><td>Dedicated Onboarding Consultant</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-      <tr class="feat-row" data-cat="support"><td>Data Preparation Service</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
-
-    </tbody>
-  </table>
-</div>
-
-<div class="bottom-note">
-  <p>Need help choosing the right plan? <a href="#">Request a free demo</a> or use our <a href="{% url 'calculator' %}">price calculator</a> to get a custom estimate.</p>
-</div>
-
-<!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-top">
-      <div class="footer-webinar">
-        <div class="wb-tag">Live Webinars</div>
-        <div class="wb-sub">Register for engaging live sessions with our CRM experts</div>
-        <button class="wb-btn">SAVE A SEAT <svg viewBox="0 0 14 14">
-            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg></button>
-      </div>
-      <div class="footer-col">
-        <h4>Explore CRM <i class="fas fa-chevron-down footer-col-chev"></i></h4>
-        <ul>
-          <li><a href="#">CRM Essentials</a></li>
-          <li><a href="#">CRM for Free</a></li>
-          <li><a href="#">CRM for SMB</a></li>
-          <li><a href="#">AI-Powered CRM</a></li>
-          <li><a href="#">Google Workspace CRM</a></li>
-          <li><a href="#">Social CRM</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Resources <i class="fas fa-chevron-down footer-col-chev"></i></h4>
-        <ul>
-          <li><a href="#">What is CRM?</a></li>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Find a Partner</a></li>
-          <li><a href="#">Customer Forum</a></li>
-          <li><a href="#">Release Notes</a></li>
-          <li><a href="#">Training</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Get Started <i class="fas fa-chevron-down footer-col-chev"></i></h4>
-        <ul>
-          <li><a href="#">Request Demo</a></li>
-          <li><a href="#">Why World CRM?</a></li>
-          <li><a href="#">Compare CRMs</a></li>
-          <li><a href="#">Get Price Quote</a></li>
-          <li><a href="#">Contact Sales</a></li>
-          <li><a href="#">ROI Calculator</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-email">
-        <svg viewBox="0 0 20 20" fill="none">
-          <rect x="2" y="4" width="16" height="12" rx="2" stroke="#f5c842" stroke-width="1.8" />
-          <polyline points="2,4 10,12 18,4" stroke="#f5c842" stroke-width="1.8" />
-        </svg>
-        sales@zohocorp.com
-      </div>
-      <div class="footer-socials">
-        <a href="#" class="si li">in</a>
-        <a href="#" class="si tw">✕</a>
-        <a href="#" class="si ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="5" stroke="#fff" stroke-width="2" />
-            <circle cx="12" cy="12" r="5" stroke="#fff" stroke-width="2" />
-          </svg></a>
-        <a href="#" class="si yt"><svg width="16" height="12" viewBox="0 0 18 14">
-            <rect width="18" height="14" rx="3" fill="red" />
-            <polygon points="7,3 7,11 13,7" fill="#fff" />
-          </svg></a>
-        <a href="#" class="si fb">f</a>
-      </div>
-    </div>
-    <div class="footer-privacy">
-      <p>Choose Privacy. Choose World.</p>
-      <div class="cert-badges">
-        <div class="cert-badge">
-          <div class="cbt">bsi.</div>
-          <div class="cbs">ISO/IEC 27001</div>
-        </div>
-        <div class="cert-badge">
-          <div class="cbt">bsi.</div>
-          <div class="cbs">ISO/IEC 27017</div>
-        </div>
-        <div class="cert-badge aicpa">
-          <div class="cbt">AICPA<br>SOC</div>
-        </div>
-        <div class="cert-badge gdpr">
-          <div class="cbt">★★★<br>GDPR</div>
-        </div>
-        <div class="cert-badge hipaa">
-          <div class="cbt">HIPAA</div>
-          <div class="cbs">Compliant</div>
-        </div>
-      </div>
-    </div>
-    <div class="footer-legal">
-      <div class="footer-legal-links">
-        <a href="#">Contact Us</a><a href="#">Security</a><a href="#">Terms of Service</a><a href="#">Privacy
-          Policy</a><a href="#" class="blue">GDPR Compliance</a>
-      </div>
-      <div class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</div>
-    </div>
-  </footer>
-<script id="site-footer-sync-js">
-/* Footer accordion — collapses "Explore CRM / Resources / Get Started" on mobile */
-    (function () {
-      var cols = document.querySelectorAll('.footer-col');
-      if (!cols.length) return;
-      var mq = window.matchMedia('(max-width: 700px)');
-
-      function closeCol(col) {
-        var ul = col.querySelector('ul');
-        col.classList.remove('open');
-        if (ul) ul.style.maxHeight = '0px';
-      }
-      function openCol(col) {
-        var ul = col.querySelector('ul');
-        col.classList.add('open');
-        if (ul) ul.style.maxHeight = ul.scrollHeight + 'px';
-      }
-
-      Array.prototype.forEach.call(cols, function (col) {
-        var h4 = col.querySelector('h4');
-        if (!h4) return;
-        h4.addEventListener('click', function () {
-          if (!mq.matches) return;
-          var isOpen = col.classList.contains('open');
-          Array.prototype.forEach.call(cols, closeCol);
-          if (!isOpen) openCol(col);
-        });
-      });
-
-      var onFooterChange = function () {
-        if (!mq.matches) {
-          Array.prototype.forEach.call(cols, function (col) {
-            col.classList.remove('open');
-            var ul = col.querySelector('ul');
-            if (ul) ul.style.maxHeight = '';
-          });
-        } else {
-          Array.prototype.forEach.call(cols, closeCol);
-        }
-      };
-      if (mq.addEventListener) mq.addEventListener('change', onFooterChange); else mq.addListener(onFooterChange);
-      onFooterChange();
-    })();
-</script>
-
-
-<script>
-const PRICES = {
-  standard:{annually:800,monthly:1000},
-  professional:{annually:1400,monthly:1700},
-  enterprise:{annually:2400,monthly:3000},
-  ultimate:{annually:2600,monthly:3200}
-};
-function fmt(n){return n.toLocaleString('en-IN')}
-function setBilling(m){
-  document.getElementById('btA').classList.toggle('active',m==='annually');
-  document.getElementById('btM').classList.toggle('active',m==='monthly');
-  Object.keys(PRICES).forEach(k=>{
-    document.getElementById('price-'+k).textContent=fmt(PRICES[k][m]);
-  });
-}
-function toggleCat(cat){
-  const rows = document.querySelectorAll('tr.feat-row[data-cat="'+cat+'"]');
-  const header = document.querySelector('tr.cat-row[data-cat="'+cat+'"] .cat-toggle');
-  const hidden = rows[0].classList.contains('row-hidden');
-  rows.forEach(r=>r.classList.toggle('row-hidden', !hidden));
-  header.classList.toggle('collapsed', !hidden);
-}
-function filterFeatures(){
-  const q = document.getElementById('featSearch').value.toLowerCase();
-  document.querySelectorAll('tr.feat-row').forEach(row=>{
-    const txt = row.children[0].textContent.toLowerCase();
-    row.style.display = txt.includes(q) ? '' : 'none';
-  });
-  document.querySelectorAll('tr.cat-row').forEach(cr=>{
-    const cat = cr.dataset.cat;
-    const anyVisible = Array.from(document.querySelectorAll('tr.feat-row[data-cat="'+cat+'"]')).some(r=>r.style.display!=='none');
-    cr.style.display = anyVisible ? '' : 'none';
-  });
-}
-/* ── Navbar: white always; on scroll → .scrolled adds shadow ── */
-(function initNavScroll() {
-  var nav = document.getElementById('mainNav');
-  if (!nav) return;
-  function update() {
-    if (window.scrollY > 40) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-})();
-
-</script>
-<script>
-// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
-window.__topBarClosers = window.__topBarClosers || [];
-function closeOtherTopBarPanels(exceptFn) {
-  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
-}
-
-(function () {
-  var btn = document.getElementById("accountIconBtn");
-  var dd = document.getElementById("accountDropdown");
-  if (!btn || !dd) return;
-
-  function close() { dd.classList.remove("show"); }
-  window.__topBarClosers.push(close);
-
-  btn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var willOpen = !dd.classList.contains("show");
-    closeOtherTopBarPanels(close);
-    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
-  });
-  document.addEventListener("click", function (e) {
-    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
-  });
-})();
-</script>
-
-<div class="search-panel-overlay" id="searchOverlay"></div>
-<div class="search-panel" id="searchPanel">
-  <div class="search-panel-inner">
-    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
-    <i class="fas fa-search"></i>
-  </div>
-</div>
-
-<script>
-(function () {
-  var icon = document.getElementById("searchToggleIcon");
-  var panel = document.getElementById("searchPanel");
-  var overlay = document.getElementById("searchOverlay");
-  var topBar = document.querySelector(".top-bar");
-  if (!icon || !panel || !overlay) return;
-
-  function positionPanel() {
-    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
-    panel.style.top = rect.bottom + "px";
-    overlay.style.top = rect.bottom + "px";
-  }
-
-  function openSearch() {
-    positionPanel();
-    panel.classList.add("show");
-    overlay.classList.add("show");
-    icon.classList.remove("fa-search");
-    icon.classList.add("fa-times");
-    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
-  }
-
-  function closeSearch() {
-    panel.classList.remove("show");
-    overlay.classList.remove("show");
-    icon.classList.remove("fa-times");
-    icon.classList.add("fa-search");
-  }
-
-  window.__topBarClosers = window.__topBarClosers || [];
-  window.__topBarClosers.push(closeSearch);
-
-  icon.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var willOpen = !panel.classList.contains("show");
-    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
-    if (willOpen) openSearch();
-  });
-  overlay.addEventListener("click", closeSearch);
-  window.addEventListener("resize", positionPanel);
-})();
-
-(function () {
-  var langWrap = document.getElementById("langWrap");
-  var langBtn = document.getElementById("langBtn");
-  var langDd = document.getElementById("langDropdown");
-  var langLabel = document.getElementById("langBtnLabel");
-  if (!langBtn || !langDd || !langWrap) return;
-
-  function closeLang() { langDd.classList.remove("show"); }
-  function openLang() {
-    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
-    langDd.classList.add("show");
-  }
-
-  window.__topBarClosers = window.__topBarClosers || [];
-  window.__topBarClosers.push(closeLang);
-
-  // Hover to open (desktop), click still works as a fallback/for touch devices.
-  var hoverCloseTimer = null;
-  langWrap.addEventListener("mouseenter", function () {
-    clearTimeout(hoverCloseTimer);
-    openLang();
-  });
-  langWrap.addEventListener("mouseleave", function () {
-    hoverCloseTimer = setTimeout(closeLang, 150);
-  });
-
-  langBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (langDd.classList.contains("show")) closeLang(); else openLang();
-  });
-  document.addEventListener("click", function (e) {
-    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
-  });
-
-  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
-  var items = langDd.querySelectorAll(".lang-item");
-  for (var i = 0; i < items.length; i++) {
-    items[i].addEventListener("click", function (e) {
-      e.preventDefault();
-      if (langLabel) langLabel.innerHTML = this.innerHTML;
-      closeLang();
-    });
-  }
-})();
-</script>
-
+<!-- responsive + mobile styles: kept in <head> so the first paint already has the final mobile design -->
 <style id="rwd-compare">
 /* =====================================================================
    RESPONSIVE LAYER — shared by the marketing pages
@@ -1300,15 +699,68 @@ body{overflow-wrap:break-word}
 
 /* ---------- tablets & phones: bottom-sheet menu ---------- */
 @media (max-width:900px){
-  .main-nav{gap:12px}
-  .main-nav .nav-actions{margin-left:auto}
+  
+  
   /* Prevent the page behind the open mobile menu from scrolling/jumping.
      Plain "overflow:hidden" on body does not reliably stop background
      scroll on mobile browsers (notably iOS Safari), so the body is also
      pinned with position:fixed while the sheet is open; the JS restores
      the exact scroll position on close. Scoped to mobile only. */
-  body.nav-scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
-  .main-nav .nav-links{
+  
+  
+  
+  /* .main-nav is its own stacking context (position:sticky + z-index:200), so
+     .nav-links (z-index:600) only stacked *inside* that context and never
+     actually beat the page-level .nav-backdrop (590) / .mobile-nav-bar (610).
+     Raising the whole context above both fixes clicks + visual dimming. */
+  
+  
+  
+  
+  /* mobile: active link keeps the normal light row divider (no dark underline) */
+  
+  
+  /* submenu panel: sits statically right below the tapped item and slides
+     open/closed smoothly instead of an instant display:none/flex swap */
+  
+  
+  
+  
+  
+  
+  
+  /* nested (level-2) accordion: tap a category head to reveal its links,
+     arrow flips instantly, only one open at a time */
+  
+  
+  
+  
+  
+  
+  
+  
+  /* mobile-only search row inside the sheet */
+  
+  
+  
+  
+  /* mobile-only Sign In / All Products rows */
+  
+  
+  
+  
+  
+  /* fixed bottom bar */
+  
+  
+  
+  
+  body{padding-bottom:60px}
+}@media (max-width:900px) and (min-width:768px){
+.main-nav{gap:12px}
+.main-nav .nav-actions{margin-left:auto}
+body.nav-scroll-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.main-nav .nav-links{
     justify-content:flex-start;
     display:flex;position:fixed;left:0;right:0;bottom:60px;top:auto;
     flex-direction:column;align-items:stretch;gap:0;
@@ -1318,30 +770,20 @@ body{overflow-wrap:break-word}
     transform:translateY(18px);opacity:0;visibility:hidden;
     transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .18s ease,visibility 0s linear .22s;
   }
-  .main-nav.nav-open .nav-links{
+.main-nav.nav-open .nav-links{
     transform:translateY(0);opacity:1;visibility:visible;
     transition:transform .22s cubic-bezier(.4,0,.2,1),opacity .18s ease;
   }
-  /* .main-nav is its own stacking context (position:sticky + z-index:200), so
-     .nav-links (z-index:600) only stacked *inside* that context and never
-     actually beat the page-level .nav-backdrop (590) / .mobile-nav-bar (610).
-     Raising the whole context above both fixes clicks + visual dimming. */
-  .main-nav.nav-open{z-index:650}
-  .main-nav.nav-open .nav-links,
-  .main-nav.nav-open .nav-links>li>a,
-  .main-nav.nav-open .nav-links button,
-  .main-nav.nav-open .nav-links .nd-head{pointer-events:auto}
-  .main-nav .nav-links>li{width:100%}
-  .main-nav .nav-links>li>a{
+.main-nav.nav-open{z-index:650}
+.main-nav.nav-open .nav-links,.main-nav.nav-open .nav-links>li>a,.main-nav.nav-open .nav-links button,.main-nav.nav-open .nav-links .nd-head{pointer-events:auto}
+.main-nav .nav-links>li{width:100%}
+.main-nav .nav-links>li>a{
     width:100%;justify-content:space-between;
     padding:15px 8px;font-size:16px;font-weight:600;border-radius:0;border-bottom:1px solid #f0f0f0;
   }
-  /* mobile: active link keeps the normal light row divider (no dark underline) */
-  .main-nav .nav-links a.active{font-weight:700;border-bottom-color:#f0f0f0}
-  .main-nav .nav-item.has-drop::after{display:none}
-  /* submenu panel: sits statically right below the tapped item and slides
-     open/closed smoothly instead of an instant display:none/flex swap */
-  .main-nav .nav-links .nav-item.has-drop .nav-drop{
+.main-nav .nav-links a.active{font-weight:700;border-bottom-color:#f0f0f0}
+.main-nav .nav-item.has-drop::after{display:none}
+.main-nav .nav-links .nav-item.has-drop .nav-drop{
     display:flex!important;position:static!important;transform:none!important;
     min-width:0!important;width:100%;pointer-events:none;
     flex-direction:column;background:#fff;border:0;border-radius:14px;box-shadow:none;
@@ -1349,86 +791,66 @@ body{overflow-wrap:break-word}
     max-height:0;opacity:0;overflow:hidden;
     transition:max-height .32s cubic-bezier(.4,0,.2,1),opacity .22s ease,padding .32s ease;
   }
-  .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{
+.main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{
     max-height:2400px;opacity:1;pointer-events:auto;padding:4px 0 10px 4px;
     transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease .04s,padding .38s ease;
   }
-  .main-nav .nav-drop::before{display:none!important}
-  .main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:4px;border-bottom:1px solid #f0f0f0}
-  .main-nav .nd-col:last-child{border-bottom:0;margin-bottom:0}
-  .main-nav .nav-item.has-drop.m-open>a .chev i{transform:rotate(180deg)}
-  .main-nav .nav-item.has-drop>a .chev i{transition:transform .2s ease}
-  /* nested (level-2) accordion: tap a category head to reveal its links,
-     arrow flips instantly, only one open at a time */
-  .main-nav .nd-col .nd-head{
+.main-nav .nav-drop::before{display:none!important}
+.main-nav .nd-col{min-width:0!important;padding:0!important;border-left:0!important;margin-bottom:4px;border-bottom:1px solid #f0f0f0}
+.main-nav .nd-col:last-child{border-bottom:0;margin-bottom:0}
+.main-nav .nav-item.has-drop.m-open>a .chev i{transform:rotate(180deg)}
+.main-nav .nav-item.has-drop>a .chev i{transition:transform .2s ease}
+.main-nav .nd-col .nd-head{
     display:flex;align-items:center;justify-content:space-between;
     font-size:15px;font-weight:700;text-transform:none;letter-spacing:normal;color:#111;
     margin-bottom:0;padding:13px 6px;border-bottom:0;cursor:pointer;
     -webkit-tap-highlight-color:transparent;user-select:none;
   }
-  .main-nav .nd-col .nd-head::after{
+.main-nav .nd-col .nd-head::after{
     content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;font-size:13px;color:#9aa0b4;
     margin-left:10px;flex-shrink:0;transition:transform .2s ease,color .2s ease;
   }
-  .main-nav .nd-col.nd-open>.nd-head::after{transform:rotate(90deg);color:#226DB4}
-  .main-nav .nd-col .nd-link{
+.main-nav .nd-col.nd-open>.nd-head::after{transform:rotate(90deg);color:#226DB4}
+.main-nav .nd-col .nd-link{
     display:flex;align-items:center;gap:8px;margin-left:6px;padding:0 6px;font-size:14px;
     max-height:0;opacity:0;overflow:hidden;pointer-events:none;
     transition:max-height .22s ease,opacity .16s ease,padding .22s ease;
   }
-  .main-nav .nd-col .nd-link::before{content:"\2022";color:#c6cad6;font-size:16px;line-height:1;flex-shrink:0}
-  .main-nav .nd-col .nd-link i{display:none}
-  .main-nav .nd-col .nd-link::after{content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;font-size:11px;color:#c7cad4;margin-left:auto;flex-shrink:0}
-  .main-nav .nd-col.nd-open .nd-link{max-height:48px;opacity:1;padding:11px 6px;pointer-events:auto}
-  /* mobile-only search row inside the sheet */
-  .nav-search-item{display:block!important;padding:2px 4px 12px}
-  .nav-search-box{display:flex;align-items:center;gap:10px;background:#f2f3f6;border-radius:10px;padding:0 14px;height:46px}
-  .nav-search-box input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:15px;font-family:inherit;color:#111}
-  .nav-search-box i{color:#9aa0b4;font-size:14px}
-  /* mobile-only Sign In / All Products rows */
-  .nav-mobile-extra{display:flex!important;flex-direction:column;padding-top:4px}
-  .nav-mobile-extra a{padding:14px 8px;font-size:16px;font-weight:700;border-bottom:1px solid #f0f0f0}
-  .nav-mobile-extra a:last-child{border-bottom:none}
-  .nav-mobile-extra .nav-mobile-signin,
-  .main-nav .nav-links .nav-mobile-extra a.nav-mobile-signin{color:#e53935}
-  .nav-mobile-extra .nav-mobile-allproducts{color:#111}
-  /* fixed bottom bar */
-  .mobile-nav-bar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:610;background:#181818}
-  .mobile-nav-bar .nav-burger{display:inline-flex;margin:9px;border-color:#3a3a3a;background:#242424}
-  .mobile-nav-bar .nav-burger span{background:#fff}
-  .mobile-nav-signup{flex:1;display:flex;align-items:center;justify-content:center;background:#e53935;color:#fff;font-weight:700;font-size:15px;letter-spacing:.4px}
-  body{padding-bottom:60px}
+.main-nav .nd-col .nd-link::before{content:"\2022";color:#c6cad6;font-size:16px;line-height:1;flex-shrink:0}
+.main-nav .nd-col .nd-link i{display:none}
+.main-nav .nd-col .nd-link::after{content:"\f105";font-family:"Font Awesome 6 Free";font-weight:900;font-size:11px;color:#c7cad4;margin-left:auto;flex-shrink:0}
+.main-nav .nd-col.nd-open .nd-link{max-height:48px;opacity:1;padding:11px 6px;pointer-events:auto}
+.nav-search-item{display:block!important;padding:2px 4px 12px}
+.nav-search-box{display:flex;align-items:center;gap:10px;background:#f2f3f6;border-radius:10px;padding:0 14px;height:46px}
+.nav-search-box input{flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:15px;font-family:inherit;color:#111}
+.nav-search-box i{color:#9aa0b4;font-size:14px}
+.nav-mobile-extra{display:flex!important;flex-direction:column;padding-top:4px}
+.nav-mobile-extra a{padding:14px 8px;font-size:16px;font-weight:700;border-bottom:1px solid #f0f0f0}
+.nav-mobile-extra a:last-child{border-bottom:none}
+.nav-mobile-extra .nav-mobile-signin,.main-nav .nav-links .nav-mobile-extra a.nav-mobile-signin{color:#e53935}
+.nav-mobile-extra .nav-mobile-allproducts{color:#111}
+.mobile-nav-bar{display:flex;align-items:stretch;position:fixed;left:0;right:0;bottom:0;height:60px;z-index:610;background:#181818}
+.mobile-nav-bar .nav-burger{display:inline-flex;margin:9px;border-color:#3a3a3a;background:#242424}
+.mobile-nav-bar .nav-burger span{background:#fff}
+.mobile-nav-signup{flex:1;display:flex;align-items:center;justify-content:center;background:#e53935;color:#fff;font-weight:700;font-size:15px;letter-spacing:.4px}
 }
+
 
 /* Desktop & tablet only: nav-search-item / nav-mobile-extra (Sign In, All Products)
    stay mobile-only. Desktop already hides them by default; this covers the tablet
    range, overriding the mobile "show" rules above for widths > 640px. */
-@media (min-width:641px){
-  .nav-search-item,
-  .nav-mobile-extra,
-  .nav-mobile-extra .nav-mobile-signin,
-  .nav-mobile-extra .nav-mobile-allproducts{display:none!important}
+
+@media (min-width:768px){
+.nav-search-item,.nav-mobile-extra,.nav-mobile-extra .nav-mobile-signin,.nav-mobile-extra .nav-mobile-allproducts{display:none!important}
 }
 
-@media (max-width:480px){
-  .main-nav{padding-left:14px!important;padding-right:14px!important}
-  .main-nav .btn-nav-start{padding:8px 12px;font-size:13px}
-  .main-nav .logo-label{margin-left:6px}
-}
+
+
+
 
 /* ---------- mobile top bar: logo centred lockup, matches the reference ---------- */
-@media (max-width:640px){
-  .top-bar{display:none}
-  .main-nav{flex-wrap:wrap;justify-content:center;align-items:center;row-gap:14px;height:auto;padding:14px 16px 12px}
-  .main-nav .nav-actions{display:none!important}
-  .main-nav .logo{order:2;margin:0 auto;gap:10px;justify-content:center}
-  .main-nav .nav-links{order:3}
-  .main-nav.scrolled .btn-nav-start{width:100%;justify-content:center}
-  .main-nav .logo-svg{width:42px;height:26px}
-  .main-nav .logo-label{margin-left:0}
-  .main-nav .logo-world{font-size:12px;font-weight:500;letter-spacing:.3px}
-  .main-nav .logo-crm{font-size:24px}
-}
+
+
 
 /* ---------- shared dark footer ---------- */
 
@@ -1442,112 +864,6 @@ html, body{overflow-x:hidden;max-width:100vw}
 /* ===== compare ===== */
 
 </style>
-<script id="rwd-compare-js">
-/* Mobile menu for the shared World CRM navigation bar */
-(function () {
-  var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
-  var links = nav && nav.querySelector('.nav-links');
-  var btn = document.getElementById('navBurgerBtn');
-  var backdrop = document.getElementById('navBackdrop');
-  if (!nav || !links || !btn) return;
-  var mq = window.matchMedia('(max-width: 900px)');
-
-  function closeAllSubmenus() {
-    Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) {i.classList.remove('m-open');});
-    Array.prototype.forEach.call(links.querySelectorAll('.nd-open'), function (i) {i.classList.remove('nd-open');});
-  }
-
-  var scrollLockY = 0;
-  var isScrollLocked = false;
-  function lockBackgroundScroll() {
-    if (isScrollLocked) return;
-    scrollLockY = window.scrollY || window.pageYOffset || 0;
-    document.body.style.top = (-scrollLockY) + 'px';
-    document.body.classList.add('nav-scroll-lock');
-    isScrollLocked = true;
-  }
-  function unlockBackgroundScroll() {
-    if (!isScrollLocked) return;
-    document.body.classList.remove('nav-scroll-lock');
-    document.body.style.top = '';
-    window.scrollTo(0, scrollLockY);
-    isScrollLocked = false;
-  }
-
-  function setOpen(open) {
-    nav.classList.toggle('nav-open', open);
-    btn.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (backdrop) backdrop.classList.toggle('show', open);
-    if (open && mq.matches) {
-      lockBackgroundScroll();
-      links.scrollTop = 0;
-    } else {
-      unlockBackgroundScroll();
-    }
-    if (!open) closeAllSubmenus();
-  }
-  btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});
-  if (backdrop) backdrop.addEventListener('click', function () {setOpen(false);});
-
-  /* Level 1: Features / Platform / Customers / Resources / Free Tools */
-  Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
-    a.addEventListener('click', function (e) {
-      if (!mq.matches) return;
-      e.preventDefault();
-      var li = a.parentElement, was = li.classList.contains('m-open');
-      closeAllSubmenus();
-      if (!was) li.classList.add('m-open');
-    });
-  });
-
-  /* Level 2: nested category headers (e.g. "AI") inside an open dropdown panel.
-     Each .nd-col is one collapsible group: its .nd-head is the toggle, the
-     .nd-link rows that follow are its children. Only one group per panel
-     stays open at a time, and it opens/closes instantly + animates smoothly
-     via the .nd-open CSS transition. */
-  Array.prototype.forEach.call(links.querySelectorAll('.nd-col'), function (col) {
-    var head = col.querySelector('.nd-head');
-    if (!head) return;
-    head.setAttribute('role', 'button');
-    head.setAttribute('tabindex', '0');
-    head.setAttribute('aria-expanded', 'false');
-    function toggleCol() {
-      if (!mq.matches) return;
-      var panel = col.closest('.nav-drop');
-      var was = col.classList.contains('nd-open');
-      if (panel) {
-        Array.prototype.forEach.call(panel.querySelectorAll('.nd-col.nd-open'), function (c) {
-          c.classList.remove('nd-open');
-          var h = c.querySelector('.nd-head');
-          if (h) h.setAttribute('aria-expanded', 'false');
-        });
-      }
-      if (!was) {
-        col.classList.add('nd-open');
-        head.setAttribute('aria-expanded', 'true');
-      }
-    }
-    head.addEventListener('click', function (e) {e.preventDefault(); e.stopPropagation(); toggleCol();});
-    head.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); toggleCol();}
-    });
-  });
-
-  links.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a');
-    if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {if (e.key === 'Escape') setOpen(false);});
-  document.addEventListener('click', function (e) {
-    if (mq.matches && !nav.contains(e.target) && e.target !== btn && !btn.contains(e.target)) setOpen(false);
-  });
-  var onChange = function () {if (!mq.matches) setOpen(false);};
-  if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
-})();
-
-
-</script>
 <style id="site-footer-sync">
 /* ===== SITE FOOTER SYNC — single source of truth: home.html footer =====
    Dependencies the footer relied on in home.html, scoped to the footer so they
@@ -2037,38 +1353,17 @@ html, body{overflow-x:hidden;max-width:100vw}
   tr.feat-row td,.cat-row td{padding:11px 10px}
 }
 </style>
-<!-- MOBILE-REF:START -->
 <style id="mobile-ref">
-/* ===== MOBILE REFERENCE UI (phones only, <=767px) — shared =====
-   Everything below lives inside @media (max-width:767px): desktop and tablet are untouched. */
-.zia-fab{display:none}
+/* ===== MOBILE REFERENCE UI (phones only, <=767px) — page content only.
+   Navbar, Zia and the bottom bar are NOT styled here: they come from the shared home.html implementation (see nav-sync). ===== */
 @media (max-width:767px){
-  :root{--m-red:#e42527;--m-blue:#0b6bff;--m-ink:#111;--m-cream:#fdf2e3;--m-bar:47px;
-        --m-safe-b:env(safe-area-inset-bottom,0px)}
-  html{-webkit-text-size-adjust:100%}
-  /* ---- fixed bottom bar: black burger square + red CTA ---- */
-  .mobile-nav-bar{height:calc(var(--m-bar) + var(--m-safe-b));padding-bottom:var(--m-safe-b);background:var(--m-red);box-sizing:border-box}
-  .mobile-nav-bar .nav-burger{flex:0 0 var(--m-bar);width:var(--m-bar);height:var(--m-bar);margin:0;padding:0;border:0;border-radius:0;background:#000;
-    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-  .mobile-nav-bar .nav-burger span{width:24px;height:2px;border-radius:0;background:#fff}
-  .mobile-nav-signup{height:var(--m-bar);background:var(--m-red);font-size:16px;font-weight:600;letter-spacing:.2px;text-transform:uppercase}
-  body{padding-bottom:calc(var(--m-bar) + var(--m-safe-b))}
-  .main-nav .nav-links{bottom:calc(var(--m-bar) + var(--m-safe-b))}
-  /* ---- floating Zia button ---- */
-  .zia-fab{display:flex;align-items:center;justify-content:center;position:fixed;z-index:605;right:14px;
-    bottom:calc(var(--m-bar) + var(--m-safe-b) + 14px);width:39px;height:39px;padding:0;border-radius:50%;
-    background:#fff;border:1px solid #86d3dc;box-shadow:0 2px 8px rgba(20,40,80,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .zia-fab svg{width:21px;height:21px;display:block}
-  .zia-fab.no-bar{bottom:calc(16px + var(--m-safe-b))}
+  :root{--m-red:#e42527;--m-blue:#0b6bff;--m-ink:#111;--m-cream:#fdf2e3}
 }
 
 /* ===== compare — mobile reference (<=767px) ===== */
 .m-sticky,.m-chk,.m-help-link,.m-clear{display:none}
 @media (max-width:767px){
   body{background:#fff}
-  .main-nav{position:relative;background:#0a69ff!important;box-shadow:none!important;border:0!important;padding:10px 14px 0!important}
-  .main-nav .logo-svg{filter:brightness(0) invert(1)}
-  .main-nav .logo-world,.main-nav .logo-crm,.main-nav .logo-label{color:#fff!important}
   .hero{background:#0a69ff!important;padding:16px 20px 100px!important}
   .hero h1{color:#fff!important;font-size:clamp(26px,8.6vw,33px)!important;font-weight:500!important;letter-spacing:-.4px!important;line-height:1.2!important;margin:14px 0 12px!important}
   .hero p{color:rgba(255,255,255,.92)!important;font-size:15px!important;line-height:1.5!important;max-width:22em}
@@ -2127,11 +1422,1593 @@ html, body{overflow-x:hidden;max-width:100vw}
 }
 
 </style>
-<button type="button" class="zia-fab" id="ziaFab" aria-label="Ask Zia"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ziaG" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#3f8cff"/></linearGradient></defs><path d="M10 3.2l1.9 5.4 5.4 1.9-5.4 1.9L10 17.8l-1.9-5.4L2.7 10.5l5.4-1.9z" fill="url(#ziaG)"/><path d="M18.2 2.4l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="url(#ziaG)"/><path d="M17.6 14.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="url(#ziaG)" opacity=".85"/></svg></button>
-<script>
-(function(){var f=document.getElementById('ziaFab');if(!f)return;
-  f.addEventListener('click',function(){var z=document.querySelector('.btn-zia,.zia-btn,.zia-trigger');if(z&&z!==f)z.click();});})();
+<style id="nav-sync">
+/* ===== NAV SYNC — mobile navbar copied from home.html (phones only, <=767px) =====
+   Selectors (prefixed html:not(#nv) only to out-rank page rules), declarations and order come straight from home.html's own stylesheet; home.html is the single source of truth.
+   Tablet/desktop styles of this page are untouched: every rule below is inside @media (max-width:767px). */
+.btn-zia-icon-box,.btn-zia-mobile-text,.btn-zia-spark{display:none}   /* home's base rule: these only exist on phones */
+@media (max-width:767px){
+  .top-bar,.main-nav,.mobile-nav-bar,.nav-backdrop{
+    --red:#E42527;--green:#089949;--blue:#226DB4;--blue-bright:rgb(0,103,255);--yellow:#F9B21D;--dark:#1a1a1a;
+    --gray-1:#f5f5f5;--gray-2:#e8e8e8;--gray-3:#999;--white:#ffffff;
+    --font:"ZohoPuvi","Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+    font-family:var(--font);color:var(--dark);font-size:16px;line-height:normal;font-weight:400;letter-spacing:normal;-webkit-font-smoothing:antialiased}
+  .main-nav ul,.top-bar ul{list-style:none}
+  :where(.top-bar,.main-nav,.mobile-nav-bar) a{color:inherit;text-decoration:none}                 /* home: a{color:inherit} */
+  :where(.top-bar,.main-nav,.mobile-nav-bar,.nav-backdrop) button{font-family:var(--font);cursor:pointer}   /* home: button{font-family:var(--font)} */
+  /* neutralise this page's own desktop-flavoured link/list defaults so home's phone rules apply on a clean base */
+  html:not(#nv) .main-nav .nav-links{flex:0 1 auto;justify-content:normal}
+  html:not(#nv) .main-nav .nav-links a{height:auto;border-bottom:0 none;padding:0;gap:0;font-size:inherit;font-weight:inherit;line-height:normal}
+  body{padding-bottom:60px}
+}
+
+@media (max-width:767px){
+  html:not(#nv) .main-nav{
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  html:not(#nv) .main-nav.scrolled{
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  }
+  html:not(#nv) .top-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    padding: 35px 35px;
+    height: 58px;
+  }
+  html:not(#nv) .top-bar-left{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  html:not(#nv) .top-bar-logo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .top-bar-spelled{
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  html:not(#nv) .top-bar-links{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  html:not(#nv) .top-bar-links li a{
+    font-family: "ZohoPuvi", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #010101;
+  }
+  html:not(#nv) .top-bar-links li a i{
+    font-size: 11px;
+    margin-left: 3px;
+    color: #111;
+  }
+  html:not(#nv) .top-bar-actions{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .top-bar-icon{
+    color: #444;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  html:not(#nv) .top-bar-lang{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "ZohoPuvi", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #010101;
+    font-size: 17px;
+    font-weight: 400;
+  }
+  html:not(#nv) .top-bar-lang-wrap{
+    position: relative;
+    display: inline-flex;
+  }
+  html:not(#nv) .top-bar-account-icon{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+  html:not(#nv) .top-bar-account-wrap{
+    position: relative;
+    display: inline-flex;
+  }
+  html:not(#nv) .top-bar-signin{
+    font-family: "ZohoPuvi", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #e53935;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  html:not(#nv) .top-bar-links,
+  html:not(#nv) .top-bar-lang{
+    display: none;
+  }
+  html:not(#nv) .logo{
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  html:not(#nv) .logo-svg{
+    width: 50px;
+    height: 28px;
+    display: block;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .logo-label{
+    line-height: 1;
+    margin-left: 8px;
+  }
+  html:not(#nv) .logo-world{
+    font-size: 10px;
+    color: #666;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    display: block;
+  }
+  html:not(#nv) .logo-crm{
+    font-size: 19px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.3px;
+    display: block;
+  }
+  html:not(#nv) .logo-img{
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+  html:not(#nv) .logo-label{
+    line-height: 1;
+    margin-left: 8px;
+  }
+  html:not(#nv) .logo-world{
+    font-size: 18px;
+    color: #111;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    display: block;
+  }
+  html:not(#nv) .logo-crm{
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.3px;
+    display: block;
+  }
+  html:not(#nv) .nav-links{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  html:not(#nv) .main-nav .nav-links a.active{
+    font-weight: 700;
+  }
+  html:not(#nv) .nav-search-item,
+  html:not(#nv) .nav-mobile-extra{
+    display: none;
+  }
+  html:not(#nv) .nav-links li a{
+    font-family: "ZohoPuvi", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #010101;
+    font-size: 17px;
+    font-weight: 400;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  html:not(#nv) .nav-links li a .chev{
+    font-size: 12px;
+    color: #111;
+  }
+  html:not(#nv) .nav-actions{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  html:not(#nv) .btn-zia{
+    background: var(--white);
+    border: 1.5px solid #c084fc;
+    color: #7c3aed;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  html:not(#nv) .btn-zia-icon-box,
+  html:not(#nv) .btn-zia-mobile-text,
+  html:not(#nv) .btn-zia-spark{
+    display: none;
+  }
+  html:not(#nv) .btn-nav-start{
+    display: none;
+    background: var(--red);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    border: none;
+    letter-spacing: .2px;
+    cursor: pointer;
+    font-family: var(--font);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  html:not(#nv) .main-nav.scrolled .btn-nav-start{
+    display: inline-flex;
+    align-items: center;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+  }
+  html:not(#nv) .nav-links{
+    display: none;
+  }
+}
+@media (max-width:640px){
+  html:not(#nv) .main-nav{
+    padding: 0 20px;
+    height: 60px;
+  }
+}
+@media (max-width:767px){
+  html:not(#nv) .nav-item{
+    position: relative;
+  }
+  html:not(#nv) .nav-item>a{
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  html:not(#nv) .nav-item.has-drop>a .chev i{
+    transition: transform .2s ease;
+    display: inline-block;
+  }
+  html:not(#nv) .nav-item.has-drop:hover>a .chev i{
+    transform: rotate(180deg);
+  }
+  html:not(#nv) .nav-item.has-drop::after{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+  }
+  html:not(#nv) .nav-drop{
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    min-width: 560px;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 5px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 20px 20px 16px;
+    display: none;
+    gap: 0;
+    opacity: 0;
+    transition: opacity .18s ease, transform .18s ease;
+    z-index: 500;
+    pointer-events: none;
+  }
+  html:not(#nv) .nav-drop::before{
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-top: 1px solid #e4e4e4;
+    border-left: 1px solid #e4e4e4;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 20px;
+  }
+  html:not(#nv) .nav-item.has-drop:hover .nav-drop{
+    display: flex;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+  }
+  html:not(#nv) .nd-col{
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 160px;
+    flex: 1;
+    padding-right: 16px;
+  }
+  html:not(#nv) .nd-col:last-child{
+    padding-right: 0;
+  }
+  html:not(#nv) .nd-col+.nd-col{
+    border-left: 1px solid #f0f0f0;
+    padding-left: 16px;
+  }
+  html:not(#nv) .nd-head{
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: black;
+    margin-bottom: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #f2f2f2;
+  }
+  html:not(#nv) .nd-link{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2d2d2d;
+    padding: 7px 8px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  html:not(#nv) .nd-link i{
+    font-size: 13px;
+    color: black;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .nd-link:hover{
+    background: #f0f5ff;
+    color: #226DB4;
+  }
+}
+@media (max-width:420px){
+  html:not(#nv) .nav-drop{
+    min-width: 90vw;
+  }
+}
+@media (max-width:767px){
+  html:not(#nv) .nav-burger{
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #e3e3e3;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+  html:not(#nv) .nav-burger span{
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #111;
+    border-radius: 2px;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  html:not(#nv) .nav-burger.open span:nth-child(1){
+    transform: translateY(7px) rotate(45deg);
+  }
+  html:not(#nv) .nav-burger.open span:nth-child(2){
+    opacity: 0;
+  }
+  html:not(#nv) .nav-burger.open span:nth-child(3){
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  html:not(#nv) .mobile-nav-bar{
+    display: none;
+  }
+  html:not(#nv) .nav-backdrop{
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 15, 20, .45);
+    z-index: 590;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  html:not(#nv) .nav-backdrop.show{
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html:not(#nv) .main-nav{
+    gap: 12px;
+  }
+  html:not(#nv) .main-nav .nav-actions{
+    margin-left: auto;
+  }
+  html:not(#nv) body.nav-scroll-lock{
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  html:not(#nv) .main-nav .nav-links{
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    top: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #fff;
+    padding: 10px 16px 18px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, .18);
+    max-height: 75vh;
+    max-height: 75dvh;
+    overflow-y: auto;
+    z-index: 600;
+    transform: translateY(18px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease, visibility 0s linear .22s;
+  }
+  html:not(#nv) .main-nav.nav-open .nav-links{
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s ease;
+  }
+  html:not(#nv) .main-nav.nav-open{
+    z-index: 650;
+  }
+  html:not(#nv) .main-nav.nav-open .nav-links,
+  html:not(#nv) .main-nav.nav-open .nav-links > li > a,
+  html:not(#nv) .main-nav.nav-open .nav-links button,
+  html:not(#nv) .main-nav.nav-open .nav-links .nd-head{
+    pointer-events: auto;
+  }
+  html:not(#nv) .main-nav .nav-links>li{
+    width: 100%;
+  }
+  html:not(#nv) .main-nav .nav-links>li>a{
+    width: 100%;
+    justify-content: space-between;
+    padding: 15px 8px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  html:not(#nv) .main-nav .nav-links a.active{
+    font-weight:700;
+    border-bottom-color:#f0f0f0;
+  }
+  html:not(#nv) .main-nav .nav-item.has-drop::after{
+    display: none;
+  }
+  html:not(#nv) .main-nav .nav-links .nav-item.has-drop .nav-drop{
+    display: flex !important;
+    position: static !important;
+    transform: none !important;
+    min-width: 0 !important;
+    width: 100%;
+    pointer-events: none;
+    flex-direction: column;
+    background: #fff;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+    padding: 0 0 0 4px;
+    gap: 0;
+    margin: 0 0 0 4px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .32s cubic-bezier(.4, 0, .2, 1), opacity .22s ease, padding .32s ease;
+  }
+  html:not(#nv) .main-nav .nav-links .nav-item.has-drop.m-open .nav-drop{
+    max-height: 2400px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 4px 0 10px 4px;
+    transition: max-height .38s cubic-bezier(.4, 0, .2, 1), opacity .28s ease .04s, padding .38s ease;
+  }
+  html:not(#nv) .main-nav .nav-drop::before{
+    display: none !important;
+  }
+  html:not(#nv) .main-nav .nd-col{
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-left: 0 !important;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  html:not(#nv) .main-nav .nd-col:last-child{
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+  html:not(#nv) .main-nav .nav-item.has-drop.m-open>a .chev i{
+    transform: rotate(180deg);
+  }
+  html:not(#nv) .main-nav .nav-item.has-drop>a .chev i{
+    transition: transform .2s ease;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #111;
+    margin-bottom: 0;
+    padding: 13px 6px;
+    border-bottom: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-head::after{
+    content: "";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 13px;
+    color: #9aa0b4;
+    margin-left: 10px;
+    flex-shrink: 0;
+    transition: transform .2s ease, color .2s ease;
+  }
+  html:not(#nv) .main-nav .nd-col.nd-open>.nd-head::after{
+    transform: rotate(90deg);
+    color: #226DB4;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-link{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 6px;
+    padding: 0 6px;
+    font-size: 14px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: max-height .22s ease, opacity .16s ease, padding .22s ease;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-link::before{
+    content: "•";
+    color: #c6cad6;
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-link i{
+    display: none;
+  }
+  html:not(#nv) .main-nav .nd-col .nd-link::after{
+    content: "";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 11px;
+    color: #c7cad4;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  html:not(#nv) .main-nav .nd-col.nd-open .nd-link{
+    max-height: 48px;
+    opacity: 1;
+    padding: 11px 6px;
+    pointer-events: auto;
+  }
+  html:not(#nv) .nav-search-item{
+    display: block !important;
+    padding: 2px 4px 12px;
+  }
+  html:not(#nv) .nav-search-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f2f3f6;
+    border-radius: 10px;
+    padding: 0 14px;
+    height: 46px;
+  }
+  html:not(#nv) .nav-search-box input{
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    color: #111;
+  }
+  html:not(#nv) .nav-search-box i{
+    color: #9aa0b4;
+    font-size: 14px;
+  }
+  html:not(#nv) .nav-mobile-extra{
+    display: flex !important;
+    flex-direction: column;
+    padding-top: 4px;
+  }
+  html:not(#nv) .nav-mobile-extra a{
+    padding: 14px 8px;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  html:not(#nv) .nav-mobile-extra a:last-child{
+    border-bottom: none;
+  }
+  html:not(#nv) .nav-mobile-extra .nav-mobile-signin{
+    color: #e53935;
+  }
+  html:not(#nv) .nav-mobile-extra .nav-mobile-allproducts{
+    color: #111;
+  }
+  html:not(#nv) .mobile-nav-bar{
+    display: flex;
+    align-items: stretch;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60px;
+    z-index: 610;
+    background: #181818;
+  }
+  html:not(#nv) .mobile-nav-bar .nav-burger{
+    display: inline-flex;
+    margin: 9px;
+    border-color: #3a3a3a;
+    background: #242424;
+  }
+  html:not(#nv) .mobile-nav-bar .nav-burger span{
+    background: #fff;
+  }
+  html:not(#nv) .mobile-nav-signup{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .4px;
+  }
+}
+@media (min-width:641px) and (max-width:767px){
+  html:not(#nv) .nav-search-item,
+  html:not(#nv) .nav-mobile-extra,
+  html:not(#nv) .nav-mobile-extra .nav-mobile-signin,
+  html:not(#nv) .nav-mobile-extra .nav-mobile-allproducts{
+    display: none !important;
+  }
+}
+@media (max-width:480px){
+  html:not(#nv) .main-nav{
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  html:not(#nv) .main-nav .nav-actions{
+    gap: 8px;
+  }
+  html:not(#nv) .main-nav .btn-zia{
+    padding: 7px 12px;
+  }
+  html:not(#nv) .main-nav .btn-nav-start{
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  html:not(#nv) .main-nav .logo-label{
+    margin-left: 6px;
+  }
+}
+@media (max-width:359px){
+  html:not(#nv) .main-nav .btn-zia{
+    padding: 7px 10px 7px 6px;
+    gap: 8px;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-icon-box{
+    width: 30px;
+    height: 30px;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-mobile-text{
+    font-size: 13px;
+  }
+}
+@media (max-width:640px){
+  html:not(#nv) .logo-world{
+    color: #111;
+  }
+  html:not(#nv) .top-bar{
+    display: none;
+  }
+  html:not(#nv) .main-nav{
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    row-gap: 14px;
+    height: auto;
+    padding: 14px 16px 12px;
+  }
+  html:not(#nv) .main-nav .nav-actions{
+    display: flex;
+    order: 1;
+    width: 100%;
+    flex-basis: 100%;
+  }
+  html:not(#nv) .main-nav .btn-nav-start{
+    display: none;
+  }
+  html:not(#nv) .main-nav .logo{
+    order: 2;
+    margin: 0 auto;
+    gap: 10px;
+    justify-content: center;
+  }
+  html:not(#nv) .main-nav .nav-links{
+    order: 3;
+  }
+  html:not(#nv) .main-nav .btn-zia{
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid #a3e2ea;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 160, 190, 0.10);
+    text-align: left;
+    color: #111;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 8px 14px 8px 8px;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-label{
+    display: none;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-icon-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #eaf6ff;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-icon-svg{
+    width: 30px;
+    height: 15px;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-mobile-text{
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #111;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-spark{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+  }
+  html:not(#nv) .main-nav .btn-zia .btn-zia-spark svg{
+    width: 100%;
+    height: 100%;
+  }
+  html:not(#nv) .main-nav.scrolled .btn-nav-start{
+    width: 100%;
+    justify-content: center;
+  }
+  html:not(#nv) .main-nav .logo-svg{
+    width: 42px;
+    height: 26px;
+  }
+  html:not(#nv) .main-nav .logo-label{
+    margin-left: 0;
+  }
+  html:not(#nv) .logo-world{
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .3px;
+  }
+  html:not(#nv) .logo-crm{
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="{% url 'home' %}" class="top-bar-logo">
+        <svg viewBox="0 0 92 46" fill="none" width="38" height="19">
+          <rect x="3" y="8" width="26" height="26" rx="8" stroke="#e53935" stroke-width="4" />
+          <rect x="23" y="8" width="26" height="26" rx="8" stroke="#43a047" stroke-width="4" />
+          <rect x="43" y="8" width="26" height="26" rx="8" stroke="#1e88e5" stroke-width="4" />
+          <rect x="63" y="8" width="26" height="26" rx="8" stroke="#fdbb2d" stroke-width="4" />
+        </svg>
+        <span class="top-bar-spelled">W&nbsp;O&nbsp;R&nbsp;L&nbsp;D</span>
+      </a>
+
+      <ul class="top-bar-links">
+        <li><a href="#">Bigin</a></li>
+        <li><a href="#">CRM Plus</a></li>
+        <li><a href="#">Desk</a></li>
+        <li><a href="#">Campaigns</a></li>
+        <li><a href="#">FSM</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">All Products <i class="fas fa-chevron-down"></i></a></li>
+      </ul>
+    </div>
+
+    <div class="top-bar-actions">
+      <i class="fas fa-search top-bar-icon" id="searchToggleIcon" style="cursor:pointer;"></i>
+      <div class="top-bar-lang-wrap" id="langWrap"><a href="#" class="top-bar-lang" id="langBtn" onclick="return false;"><span id="langBtnLabel"><i class="fas fa-globe lang-flag-icon"></i> English (India)</span></a><div class="lang-dropdown" id="langDropdown"><div class="lang-col"><a href="#" class="lang-item"><i class="fas fa-globe lang-flag-icon"></i> English (Global)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/br.png" class="lang-flag-icon" alt=""> Português (Brasil)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/fr.png" class="lang-flag-icon" alt=""> Français</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/jp.png" class="lang-flag-icon" alt=""> 日本語</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/id.png" class="lang-flag-icon" alt=""> Bahasa Indonesia</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/vn.png" class="lang-flag-icon" alt=""> Tiếng Việt</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/ca.png" class="lang-flag-icon" alt=""> Français (Canada)</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/il.png" class="lang-flag-icon" alt=""> עברית</a></div><div class="lang-col"><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/es.png" class="lang-flag-icon" alt=""> Español</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/de.png" class="lang-flag-icon" alt=""> Deutsch</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/nl.png" class="lang-flag-icon" alt=""> Nederlands</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/sa.png" class="lang-flag-icon" alt=""> العربية</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/th.png" class="lang-flag-icon" alt=""> ภาษาไทย</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/cn.png" class="lang-flag-icon" alt=""> 简体中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/tw.png" class="lang-flag-icon" alt=""> 繁體中文</a><a href="#" class="lang-item"><img src="https://flagcdn.com/w40/kr.png" class="lang-flag-icon" alt=""> 한국어</a></div></div></div>
+      {% if user.is_authenticated %}<div class="top-bar-account-wrap" id="accountWrap"><img src="{% static 'pages/img/account-icon.png' %}" class="top-bar-account-icon" alt="Account" id="accountIconBtn" title="{{ user.full_name }}"><div class="account-dropdown" id="accountDropdown"><div class="account-dropdown-head"><img src="{% static 'pages/img/account-icon.png' %}" alt="Account"><div><div class="account-dropdown-name">{{ user.full_name }}</div><div class="account-dropdown-sub">Access World CRM</div></div></div><a href="{% url 'admit_dashboard' %}" class="account-dropdown-link">My Account</a><a href="{% url 'logout' %}" class="account-dropdown-link signout">Sign Out</a></div></div>{% else %}<a href="{% url 'signin' %}" class="top-bar-signin">Sign In</a>{% endif %}
+    </div>
+  </div>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="{% url 'home' %}" class="logo">
+      <svg class="logo-svg" viewBox="0 0 54 36" fill="none">
+        <path
+          d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
+          stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="2.8" stroke-linecap="round" />
+      </svg>
+      <div class="logo-label">
+        <span class="logo-world">World</span>
+        <span class="logo-crm">CRM</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <!-- Mobile-only search row -->
+      <li class="nav-search-item">
+        <div class="nav-search-box">
+          <input type="text" class="nav-search-input" placeholder="Search World CRM" />
+          <i class="fas fa-search"></i>
+        </div>
+      </li>
+
+      <!-- Features -->
+      <li class="nav-item has-drop" data-drop="features">
+        <a href="#">Features <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-features">
+          <div class="nd-col">
+            <div class="nd-head">Sales</div>
+            <a href="#" class="nd-link"><i class="fas fa-funnel-dollar"></i> Pipeline Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-robot"></i> AI Predictions</a>
+            <a href="#" class="nd-link"><i class="fas fa-bolt"></i> Workflow Automation</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope"></i> Email Intelligence</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Marketing</div>
+            <a href="#" class="nd-link"><i class="fas fa-bullhorn"></i> Campaign Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-users"></i> Lead Segmentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-bar"></i> Marketing Analytics</a>
+            <a href="#" class="nd-link"><i class="fas fa-share-nodes"></i> Social Media</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-headset"></i> Customer Portal</a>
+            <a href="#" class="nd-link"><i class="fas fa-ticket"></i> Case Management</a>
+            <a href="#" class="nd-link"><i class="fas fa-comment-dots"></i> Live Chat</a>
+            <a href="#" class="nd-link"><i class="fas fa-star"></i> Customer Satisfaction</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Pricing — no dropdown -->
+      <li class="nav-item"><a href="{% url 'pricing' %}">Pricing</a></li>
+
+      <!-- Platform -->
+      <li class="nav-item has-drop" data-drop="platform">
+        <a href="#">Platform <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-platform">
+          <div class="nd-col">
+            <div class="nd-head">Build & Extend</div>
+            <a href="#" class="nd-link"><i class="fas fa-code"></i> Developer APIs</a>
+            <a href="#" class="nd-link"><i class="fas fa-puzzle-piece"></i> Custom Modules</a>
+            <a href="#" class="nd-link"><i class="fas fa-palette"></i> Canvas Design Studio</a>
+            <a href="#" class="nd-link"><i class="fas fa-plug"></i> Marketplace</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Intelligence</div>
+            <a href="#" class="nd-link"><i class="fas fa-wand-magic-sparkles"></i> Zia AI</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-line"></i> Analytics & BI</a>
+            <a href="#" class="nd-link"><i class="fas fa-shield-halved"></i> Security & Compliance</a>
+            <a href="#" class="nd-link"><i class="fas fa-mobile-screen"></i> Mobile CRM</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Customers -->
+      <li class="nav-item has-drop" data-drop="customers">
+        <a href="#">Customers <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-customers">
+          <div class="nd-col">
+            <div class="nd-head">Success Stories</div>
+            <a href="#" class="nd-link"><i class="fas fa-building"></i> Enterprise Case Studies</a>
+            <a href="#" class="nd-link"><i class="fas fa-store"></i> SMB Success Stories</a>
+            <a href="#" class="nd-link"><i class="fas fa-globe"></i> Global Customers</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Community</div>
+            <a href="#" class="nd-link"><i class="fas fa-comments"></i> Customer Forum</a>
+            <a href="#" class="nd-link"><i class="fas fa-trophy"></i> Awards & Recognition</a>
+            <a href="#" class="nd-link"><i class="fas fa-handshake"></i> Partner Network</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Resources -->
+      <li class="nav-item has-drop" data-drop="resources">
+        <a href="#">Resources <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-resources">
+          <div class="nd-col">
+            <div class="nd-head">Learn</div>
+            <a href="#" class="nd-link"><i class="fas fa-book"></i> Documentation</a>
+            <a href="#" class="nd-link"><i class="fas fa-graduation-cap"></i> Training & Certification</a>
+            <a href="#" class="nd-link"><i class="fas fa-video"></i> Webinars</a>
+            <a href="#" class="nd-link"><i class="fas fa-rss"></i> Blog</a>
+          </div>
+          <div class="nd-col">
+            <div class="nd-head">Support</div>
+            <a href="#" class="nd-link"><i class="fas fa-circle-question"></i> Help Center</a>
+            <a href="#" class="nd-link"><i class="fas fa-user-tie"></i> Find a Partner</a>
+            <a href="#" class="nd-link"><i class="fas fa-file-alt"></i> Release Notes</a>
+            <a href="#" class="nd-link"><i class="fas fa-calculator"></i> ROI Calculator</a>
+          </div>
+        </div>
+      </li>
+
+      <!-- Free Tools -->
+      <li class="nav-item has-drop" data-drop="freetools">
+        <a href="#">Free Tools <span class="chev"><i class="fas fa-chevron-down"></i></span></a>
+        <div class="nav-drop" id="drop-freetools">
+          <div class="nd-col">
+            <div class="nd-head">Free Tools</div>
+            <a href="#" class="nd-link"><i class="fas fa-gift"></i> Free CRM</a>
+            <a href="#" class="nd-link"><i class="fas fa-envelope-open-text"></i> Email Templates</a>
+            <a href="#" class="nd-link"><i class="fas fa-chart-pie"></i> Sales Forecasting</a>
+            <a href="#" class="nd-link"><i class="fas fa-dollar-sign"></i> Price Quote Tool</a>
+          </div>
+        </div>
+      </li>
+    
+      <!-- Mobile-only: Sign In + All Products -->
+      <li class="nav-mobile-extra">
+        {% if not user.is_authenticated %}
+        <a href="{% url 'signin' %}" class="nav-mobile-signin">Sign In</a>
+        {% endif %}
+        <a href="{% url 'home' %}" class="nav-mobile-allproducts">All Products</a>
+      </li>
+</ul>
+
+    <div class="nav-actions">
+      <button class="btn-zia">
+        <span class="btn-zia-icon-box" aria-hidden="true">
+          <svg class="btn-zia-icon-svg" viewBox="0 0 54 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M42 30H14C7.925 30 3 25.075 3 19C3 12.925 7.925 8 14 8C14.38 8 14.756 8.018 15.128 8.054C17.23 4.575 21.04 2.25 25.5 2.25C32.128 2.25 37.5 7.622 37.5 14.25C37.5 14.63 37.482 15.006 37.446 15.378C40.046 15.688 42.326 17.038 43.876 19.03C44.98 18.254 46.33 17.8 47.79 17.8C51.568 17.8 54.63 20.862 54.63 24.64C54.63 28.418 51.568 31.48 47.79 31.48"
+              stroke="#1a56db" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="21" y1="19" x2="33" y2="19" stroke="#1a56db" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="27" y1="13" x2="27" y2="25" stroke="#1a56db" stroke-width="4.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="btn-zia-label">Ask Zia ✦</span>
+        <span class="btn-zia-mobile-text" aria-hidden="true">Ask Zia&nbsp;: About products, fea...</span>
+        <span class="btn-zia-spark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ziaSparkGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#7c3aed" />
+                <stop offset="1" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <path d="M9 3C9.4 7 10 9 11.5 10.5C13 12 15 12.6 19 13C15 13.4 13 14 11.5 15.5C10 17 9.4 19 9 23C8.6 19 8 17 6.5 15.5C5 14 3 13.4 -1 13C3 12.6 5 12 6.5 10.5C8 9 8.6 7 9 3Z" fill="url(#ziaSparkGrad)" />
+            <path d="M20 15C20.24 17.2 20.6 18.4 21.5 19.3C22.4 20.2 23.6 20.56 25.8 20.8C23.6 21.04 22.4 21.4 21.5 22.3C20.6 23.2 20.24 24.4 20 26.6C19.76 24.4 19.4 23.2 18.5 22.3C17.6 21.4 16.4 21.04 14.2 20.8C16.4 20.56 17.6 20.2 18.5 19.3C19.4 18.4 19.76 17.2 20 15Z" fill="url(#ziaSparkGrad)" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu backdrop -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Fixed mobile bottom bar: menu toggle + Sign Up CTA (matches reference mobile layout) -->
+  <div class="mobile-nav-bar" id="mobileNavBar">
+    <button type="button" class="nav-burger" id="navBurgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    {% if user.is_authenticated %}
+    <a href="{% url 'admit_dashboard' %}" class="mobile-nav-signup">DASHBOARD</a>
+    {% else %}
+    <a href="{% url 'signup' %}" class="mobile-nav-signup">SIGN UP</a>
+    {% endif %}
+  </div>
+
+<section class="hero">
+  <h1>Compare World CRM Editions</h1>
+  <p>Find the right plan for your business. Compare features across Standard, Professional, Enterprise, and Ultimate editions side by side.</p>
+</section>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4" stroke-linecap="round"/></svg>
+    <input type="text" id="featSearch" placeholder="Search features..." oninput="filterFeatures()">
+  </div>
+  <div class="billing-toggle">
+    <button class="bt-opt active" id="btA" onclick="setBilling('annually')">Annually</button>
+    <button class="bt-opt" id="btM" onclick="setBilling('monthly')">Monthly</button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="cmp" id="cmpTable">
+    <thead>
+      <tr>
+        <th class="feat-col-head"><span>Features</span></th>
+        <th class="plan-head">
+          <div class="ph-name">Standard</div>
+          <div class="ph-price"><sup>₹</sup><span id="price-standard">800</span></div>
+          <div class="ph-per">/user/month</div>
+          <button class="ph-btn outline">START TRIAL</button>
+        </th>
+        <th class="plan-head">
+          <div class="ph-name">Professional</div>
+          <div class="ph-price"><sup>₹</sup><span id="price-professional">1,400</span></div>
+          <div class="ph-per">/user/month</div>
+          <button class="ph-btn outline">START TRIAL</button>
+        </th>
+        <th class="plan-head popular">
+          <div class="ph-badge">MOST POPULAR</div>
+          <div class="ph-name">Enterprise</div>
+          <div class="ph-price"><sup>₹</sup><span id="price-enterprise">2,400</span></div>
+          <div class="ph-per">/user/month</div>
+          <button class="ph-btn solid">START TRIAL</button>
+        </th>
+        <th class="plan-head">
+          <div class="ph-name">Ultimate</div>
+          <div class="ph-price"><sup>₹</sup><span id="price-ultimate">2,600</span></div>
+          <div class="ph-per">/user/month</div>
+          <button class="ph-btn outline">START TRIAL</button>
+        </th>
+      </tr>
+    </thead>
+    <tbody id="cmpBody">
+
+      <tr class="cat-row" data-cat="core"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('core')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Core Sales Features</div></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Leads, Contacts &amp; Accounts</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Deal &amp; Sales Pipeline</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Workflow Rules</td><td><span class="feat-val">10 / module</span></td><td><span class="feat-val">20 / module</span></td><td><span class="feat-val">50 / module</span></td><td><span class="feat-val">200 / module</span></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Custom Fields per Module</td><td><span class="feat-val">160</span></td><td><span class="feat-val">285</span></td><td><span class="feat-val">585</span></td><td><span class="feat-val">885</span></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Sales Forecasting</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="core"><td>Self-Service Kiosks</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+
+      <tr class="cat-row" data-cat="ai"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('ai')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI &amp; Automation</div></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>Zia AI Agents</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>Email Intelligence</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>Process Automation (Blueprint)</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>AI Sales Assistant</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>Custom AI / ML Models</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="ai"><td>Cadences</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+
+      <tr class="cat-row" data-cat="reports"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('reports')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Reports &amp; Dashboards</div></td></tr>
+      <tr class="feat-row" data-cat="reports"><td>Standard Reports</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="reports"><td>Custom Dashboards</td><td><span class="feat-val">3 / org</span></td><td><span class="feat-val">10 / org</span></td><td><span class="feat-val">25 / org</span></td><td><span class="feat-val">Unlimited</span></td></tr>
+      <tr class="feat-row" data-cat="reports"><td>Custom Reports</td><td><span class="feat-val">100</span></td><td><span class="feat-val">300</span></td><td><span class="feat-val">500</span></td><td><span class="feat-val">Unlimited</span></td></tr>
+      <tr class="feat-row" data-cat="reports"><td>Territory Management</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+
+      <tr class="cat-row" data-cat="custom"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('custom')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Customization &amp; Developer</div></td></tr>
+      <tr class="feat-row" data-cat="custom"><td>CPQ (Configure Price Quote)</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="custom"><td>Custom Functions</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="custom"><td>Sandbox Environment</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="custom"><td>API Requests / Day</td><td><span class="feat-val">5,000</span></td><td><span class="feat-val">10,000</span></td><td><span class="feat-val">20,000</span></td><td><span class="feat-val">25,000</span></td></tr>
+      <tr class="feat-row" data-cat="custom"><td>Customer Portals</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+
+      <tr class="cat-row" data-cat="support"><td colspan="5"><div class="cat-toggle" onclick="toggleCat('support')"><svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Support &amp; Services</div></td></tr>
+      <tr class="feat-row" data-cat="support"><td>Email &amp; Phone Support</td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="support"><td>Migration Assistance</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="support"><td>Dedicated Onboarding Consultant</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+      <tr class="feat-row" data-cat="support"><td>Data Preparation Service</td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-no"><svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></span></td><td><span class="ck-yes"><svg viewBox="0 0 12 12"><polyline points="1,6 4,9 11,2"/></svg></span></td></tr>
+
+    </tbody>
+  </table>
+</div>
+
+<div class="bottom-note">
+  <p>Need help choosing the right plan? <a href="#">Request a free demo</a> or use our <a href="{% url 'calculator' %}">price calculator</a> to get a custom estimate.</p>
+</div>
+
+<!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-webinar">
+        <div class="wb-tag">Live Webinars</div>
+        <div class="wb-sub">Register for engaging live sessions with our CRM experts</div>
+        <button class="wb-btn">SAVE A SEAT <svg viewBox="0 0 14 14">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></button>
+      </div>
+      <div class="footer-col">
+        <h4>Explore CRM <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">CRM Essentials</a></li>
+          <li><a href="#">CRM for Free</a></li>
+          <li><a href="#">CRM for SMB</a></li>
+          <li><a href="#">AI-Powered CRM</a></li>
+          <li><a href="#">Google Workspace CRM</a></li>
+          <li><a href="#">Social CRM</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">What is CRM?</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Find a Partner</a></li>
+          <li><a href="#">Customer Forum</a></li>
+          <li><a href="#">Release Notes</a></li>
+          <li><a href="#">Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Started <i class="fas fa-chevron-down footer-col-chev"></i></h4>
+        <ul>
+          <li><a href="#">Request Demo</a></li>
+          <li><a href="#">Why World CRM?</a></li>
+          <li><a href="#">Compare CRMs</a></li>
+          <li><a href="#">Get Price Quote</a></li>
+          <li><a href="#">Contact Sales</a></li>
+          <li><a href="#">ROI Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-email">
+        <svg viewBox="0 0 20 20" fill="none">
+          <rect x="2" y="4" width="16" height="12" rx="2" stroke="#f5c842" stroke-width="1.8" />
+          <polyline points="2,4 10,12 18,4" stroke="#f5c842" stroke-width="1.8" />
+        </svg>
+        sales@zohocorp.com
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="si li">in</a>
+        <a href="#" class="si tw">✕</a>
+        <a href="#" class="si ig"><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" stroke="#fff" stroke-width="2" />
+            <circle cx="12" cy="12" r="5" stroke="#fff" stroke-width="2" />
+          </svg></a>
+        <a href="#" class="si yt"><svg width="16" height="12" viewBox="0 0 18 14">
+            <rect width="18" height="14" rx="3" fill="red" />
+            <polygon points="7,3 7,11 13,7" fill="#fff" />
+          </svg></a>
+        <a href="#" class="si fb">f</a>
+      </div>
+    </div>
+    <div class="footer-privacy">
+      <p>Choose Privacy. Choose World.</p>
+      <div class="cert-badges">
+        <div class="cert-badge">
+          <div class="cbt">bsi.</div>
+          <div class="cbs">ISO/IEC 27001</div>
+        </div>
+        <div class="cert-badge">
+          <div class="cbt">bsi.</div>
+          <div class="cbs">ISO/IEC 27017</div>
+        </div>
+        <div class="cert-badge aicpa">
+          <div class="cbt">AICPA<br>SOC</div>
+        </div>
+        <div class="cert-badge gdpr">
+          <div class="cbt">★★★<br>GDPR</div>
+        </div>
+        <div class="cert-badge hipaa">
+          <div class="cbt">HIPAA</div>
+          <div class="cbs">Compliant</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <div class="footer-legal-links">
+        <a href="#">Contact Us</a><a href="#">Security</a><a href="#">Terms of Service</a><a href="#">Privacy
+          Policy</a><a href="#" class="blue">GDPR Compliance</a>
+      </div>
+      <div class="footer-copy">© 2026, World Corporation Pvt. Ltd. All Rights Reserved.</div>
+    </div>
+  </footer>
+<script id="site-footer-sync-js">
+/* Footer accordion — collapses "Explore CRM / Resources / Get Started" on mobile */
+    (function () {
+      var cols = document.querySelectorAll('.footer-col');
+      if (!cols.length) return;
+      var mq = window.matchMedia('(max-width: 700px)');
+
+      function closeCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.remove('open');
+        if (ul) ul.style.maxHeight = '0px';
+      }
+      function openCol(col) {
+        var ul = col.querySelector('ul');
+        col.classList.add('open');
+        if (ul) ul.style.maxHeight = ul.scrollHeight + 'px';
+      }
+
+      Array.prototype.forEach.call(cols, function (col) {
+        var h4 = col.querySelector('h4');
+        if (!h4) return;
+        h4.addEventListener('click', function () {
+          if (!mq.matches) return;
+          var isOpen = col.classList.contains('open');
+          Array.prototype.forEach.call(cols, closeCol);
+          if (!isOpen) openCol(col);
+        });
+      });
+
+      var onFooterChange = function () {
+        if (!mq.matches) {
+          Array.prototype.forEach.call(cols, function (col) {
+            col.classList.remove('open');
+            var ul = col.querySelector('ul');
+            if (ul) ul.style.maxHeight = '';
+          });
+        } else {
+          Array.prototype.forEach.call(cols, closeCol);
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onFooterChange); else mq.addListener(onFooterChange);
+      onFooterChange();
+    })();
 </script>
+
+
+<script>
+const PRICES = {
+  standard:{annually:800,monthly:1000},
+  professional:{annually:1400,monthly:1700},
+  enterprise:{annually:2400,monthly:3000},
+  ultimate:{annually:2600,monthly:3200}
+};
+function fmt(n){return n.toLocaleString('en-IN')}
+function setBilling(m){
+  document.getElementById('btA').classList.toggle('active',m==='annually');
+  document.getElementById('btM').classList.toggle('active',m==='monthly');
+  Object.keys(PRICES).forEach(k=>{
+    document.getElementById('price-'+k).textContent=fmt(PRICES[k][m]);
+  });
+}
+function toggleCat(cat){
+  const rows = document.querySelectorAll('tr.feat-row[data-cat="'+cat+'"]');
+  const header = document.querySelector('tr.cat-row[data-cat="'+cat+'"] .cat-toggle');
+  const hidden = rows[0].classList.contains('row-hidden');
+  rows.forEach(r=>r.classList.toggle('row-hidden', !hidden));
+  header.classList.toggle('collapsed', !hidden);
+}
+function filterFeatures(){
+  const q = document.getElementById('featSearch').value.toLowerCase();
+  document.querySelectorAll('tr.feat-row').forEach(row=>{
+    const txt = row.children[0].textContent.toLowerCase();
+    row.style.display = txt.includes(q) ? '' : 'none';
+  });
+  document.querySelectorAll('tr.cat-row').forEach(cr=>{
+    const cat = cr.dataset.cat;
+    const anyVisible = Array.from(document.querySelectorAll('tr.feat-row[data-cat="'+cat+'"]')).some(r=>r.style.display!=='none');
+    cr.style.display = anyVisible ? '' : 'none';
+  });
+}
+/* ── Navbar: white always; on scroll → .scrolled adds shadow ── */
+(function initNavScroll() {
+  var nav = document.getElementById('mainNav');
+  if (!nav) return;
+  function update() {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+</script>
+<script>
+// Shared registry so only one top-bar panel (account menu, search, language) is ever open at a time.
+window.__topBarClosers = window.__topBarClosers || [];
+function closeOtherTopBarPanels(exceptFn) {
+  window.__topBarClosers.forEach(function (fn) { if (fn !== exceptFn) fn(); });
+}
+
+(function () {
+  var btn = document.getElementById("accountIconBtn");
+  var dd = document.getElementById("accountDropdown");
+  if (!btn || !dd) return;
+
+  function close() { dd.classList.remove("show"); }
+  window.__topBarClosers.push(close);
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !dd.classList.contains("show");
+    closeOtherTopBarPanels(close);
+    if (willOpen) dd.classList.add("show"); else dd.classList.remove("show");
+  });
+  document.addEventListener("click", function (e) {
+    if (!dd.contains(e.target) && e.target !== btn) dd.classList.remove("show");
+  });
+})();
+</script>
+
+<div class="search-panel-overlay" id="searchOverlay"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-panel-inner">
+    <input type="text" class="search-panel-input" id="searchPanelInput" placeholder="Search for product overviews, FAQs, and more...">
+    <i class="fas fa-search"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  var icon = document.getElementById("searchToggleIcon");
+  var panel = document.getElementById("searchPanel");
+  var overlay = document.getElementById("searchOverlay");
+  var topBar = document.querySelector(".top-bar");
+  if (!icon || !panel || !overlay) return;
+
+  function positionPanel() {
+    var rect = topBar ? topBar.getBoundingClientRect() : { bottom: 70 };
+    panel.style.top = rect.bottom + "px";
+    overlay.style.top = rect.bottom + "px";
+  }
+
+  function openSearch() {
+    positionPanel();
+    panel.classList.add("show");
+    overlay.classList.add("show");
+    icon.classList.remove("fa-search");
+    icon.classList.add("fa-times");
+    setTimeout(function () { document.getElementById("searchPanelInput").focus(); }, 50);
+  }
+
+  function closeSearch() {
+    panel.classList.remove("show");
+    overlay.classList.remove("show");
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeSearch);
+
+  icon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = !panel.classList.contains("show");
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeSearch); else closeSearch();
+    if (willOpen) openSearch();
+  });
+  overlay.addEventListener("click", closeSearch);
+  window.addEventListener("resize", positionPanel);
+})();
+
+(function () {
+  var langWrap = document.getElementById("langWrap");
+  var langBtn = document.getElementById("langBtn");
+  var langDd = document.getElementById("langDropdown");
+  var langLabel = document.getElementById("langBtnLabel");
+  if (!langBtn || !langDd || !langWrap) return;
+
+  function closeLang() { langDd.classList.remove("show"); }
+  function openLang() {
+    if (typeof closeOtherTopBarPanels === "function") closeOtherTopBarPanels(closeLang);
+    langDd.classList.add("show");
+  }
+
+  window.__topBarClosers = window.__topBarClosers || [];
+  window.__topBarClosers.push(closeLang);
+
+  // Hover to open (desktop), click still works as a fallback/for touch devices.
+  var hoverCloseTimer = null;
+  langWrap.addEventListener("mouseenter", function () {
+    clearTimeout(hoverCloseTimer);
+    openLang();
+  });
+  langWrap.addEventListener("mouseleave", function () {
+    hoverCloseTimer = setTimeout(closeLang, 150);
+  });
+
+  langBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (langDd.classList.contains("show")) closeLang(); else openLang();
+  });
+  document.addEventListener("click", function (e) {
+    if (!langDd.contains(e.target) && e.target !== langBtn) closeLang();
+  });
+
+  // Selecting a language updates the top-bar label (cosmetic — matches the reference site's behavior).
+  var items = langDd.querySelectorAll(".lang-item");
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      if (langLabel) langLabel.innerHTML = this.innerHTML;
+      closeLang();
+    });
+  }
+})();
+</script>
+
+<script id="rwd-compare-js">
+/* Mobile menu for the shared World CRM navigation bar */
+(function () {
+  var nav = document.getElementById('mainNav') || document.querySelector('.main-nav');
+  var links = nav && nav.querySelector('.nav-links');
+  var btn = document.getElementById('navBurgerBtn');
+  var backdrop = document.getElementById('navBackdrop');
+  if (!nav || !links || !btn) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+
+  function closeAllSubmenus() {
+    Array.prototype.forEach.call(links.querySelectorAll('.m-open'), function (i) {i.classList.remove('m-open');});
+    Array.prototype.forEach.call(links.querySelectorAll('.nd-open'), function (i) {i.classList.remove('nd-open');});
+  }
+
+  var scrollLockY = 0;
+  var isScrollLocked = false;
+  function lockBackgroundScroll() {
+    if (isScrollLocked) return;
+    scrollLockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = (-scrollLockY) + 'px';
+    document.body.classList.add('nav-scroll-lock');
+    isScrollLocked = true;
+  }
+  function unlockBackgroundScroll() {
+    if (!isScrollLocked) return;
+    document.body.classList.remove('nav-scroll-lock');
+    document.body.style.top = '';
+    window.scrollTo(0, scrollLockY);
+    isScrollLocked = false;
+  }
+
+  function setOpen(open) {
+    nav.classList.toggle('nav-open', open);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (backdrop) backdrop.classList.toggle('show', open);
+    if (open && mq.matches) {
+      lockBackgroundScroll();
+      links.scrollTop = 0;
+    } else {
+      unlockBackgroundScroll();
+    }
+    if (!open) closeAllSubmenus();
+  }
+  btn.addEventListener('click', function () {setOpen(!nav.classList.contains('nav-open'));});
+  if (backdrop) backdrop.addEventListener('click', function () {setOpen(false);});
+
+  /* Level 1: Features / Platform / Customers / Resources / Free Tools */
+  Array.prototype.forEach.call(links.querySelectorAll('.has-drop > a'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!mq.matches) return;
+      e.preventDefault();
+      var li = a.parentElement, was = li.classList.contains('m-open');
+      closeAllSubmenus();
+      if (!was) li.classList.add('m-open');
+    });
+  });
+
+  /* Level 2: nested category headers (e.g. "AI") inside an open dropdown panel.
+     Each .nd-col is one collapsible group: its .nd-head is the toggle, the
+     .nd-link rows that follow are its children. Only one group per panel
+     stays open at a time, and it opens/closes instantly + animates smoothly
+     via the .nd-open CSS transition. */
+  Array.prototype.forEach.call(links.querySelectorAll('.nd-col'), function (col) {
+    var head = col.querySelector('.nd-head');
+    if (!head) return;
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'false');
+    function toggleCol() {
+      if (!mq.matches) return;
+      var panel = col.closest('.nav-drop');
+      var was = col.classList.contains('nd-open');
+      if (panel) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.nd-col.nd-open'), function (c) {
+          c.classList.remove('nd-open');
+          var h = c.querySelector('.nd-head');
+          if (h) h.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (!was) {
+        col.classList.add('nd-open');
+        head.setAttribute('aria-expanded', 'true');
+      }
+    }
+    head.addEventListener('click', function (e) {e.preventDefault(); e.stopPropagation(); toggleCol();});
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); toggleCol();}
+    });
+  });
+
+  links.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (a && mq.matches && !a.parentElement.classList.contains('has-drop')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {if (e.key === 'Escape') setOpen(false);});
+  document.addEventListener('click', function (e) {
+    if (mq.matches && !nav.contains(e.target) && e.target !== btn && !btn.contains(e.target)) setOpen(false);
+  });
+  var onChange = function () {if (!mq.matches) setOpen(false);};
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
+})();
+
+
+</script>
+<!-- MOBILE-REF:START -->
 <script id="mobile-ref-js">
 /* compare — mobile: checkboxes (hide common / expand all), clear-search, help link, sticky header clone, default-collapsed groups */
 (function(){
@@ -2190,5 +3067,7 @@ html, body{overflow-x:hidden;max-width:100vw}
 
 </script>
 <!-- MOBILE-REF:END -->
+<!-- NAV-SYNC:START -->
+<!-- NAV-SYNC:END -->
 </body>
 </html>
